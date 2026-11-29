@@ -2,25 +2,35 @@
    Bump VERSION on every release: a new name makes phones install the new files and drop the old cache.
    Pages: network first, cache fallback. Code (js/css/json): served from cache, refreshed in the background.
    Fonts and images: cache first. Everything in SHELL is stored on first visit, so the app works with no signal. */
-var VERSION = 'n34-v2.0.0';
+var VERSION = 'n34-v2.1.0';
 var SHELL = [
-  './', './index.html', './assets/app.js', './assets/data.js', './assets/app.css', './manifest.webmanifest',
+  './', './index.html', './assets/app.js', './assets/data.js', './assets/app.css', './manifest.webmanifest', './assets/img/credits.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './assets/fonts/almendra-400-normal.woff2', './assets/fonts/almendra-400-italic.woff2', './assets/fonts/almendra-700-normal.woff2',
   './assets/fonts/crimson-pro-400-normal.woff2', './assets/fonts/crimson-pro-400-italic.woff2', './assets/fonts/crimson-pro-500-normal.woff2',
-  './assets/fonts/crimson-pro-600-normal.woff2', './assets/fonts/homemade-apple-400-normal.woff2',
-  './assets/img/day1-harbor.webp',
-  './assets/img/day2-village.webp',
-  './assets/img/day3-alley.webp',
-  './assets/img/day4-paris.webp',
-  './assets/img/day5-train.webp',
-  './assets/img/quincy-library.webp',
-  './assets/img/staci-common.webp',
-  './assets/img/baby-nursery.webp'
+  './assets/fonts/crimson-pro-600-normal.woff2', './assets/fonts/homemade-apple-400-normal.woff2'
 ];
+/* Pictures to keep for offline use, read from credits.json: every thumbnail (the Gallery grid and the stop
+   photos), plus the mid-size copy each page shows. Full-size pictures (the viewer) are kept once they've been opened. */
+function pictures() {
+  return fetch('./assets/img/credits.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+    var out = [];
+    Object.keys(j.slots).forEach(function (id) {
+      var s = j.slots[id], k = s.pick && s[s.pick] ? s.pick : s.photo ? 'photo' : s.art ? 'art' : null;
+      ['photo', 'art'].forEach(function (x) { if (s[x]) out.push('./' + s[x].thumb); });
+      if (k) out.push('./' + s[k].mid);
+    });
+    return out;
+  }).catch(function () { return []; });
+}
 self.addEventListener('install', function (e) {
   self.skipWaiting();
-  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }));
+  e.waitUntil(caches.open(VERSION).then(function (c) {
+    return c.addAll(SHELL).then(pictures).then(function (list) {
+      // one failed picture must not block the install
+      return Promise.all(list.map(function (u) { return c.add(u).catch(function () {}); }));
+    });
+  }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {

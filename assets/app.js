@@ -1,10 +1,10 @@
 /* Nine & Three-Quarters — app engine (Spellbook). Content lives in assets/data.js. */
 'use strict';
 (function () {
-var VERSION = '2.0.0';
+var VERSION = '2.1.0';
 var KEY = 'n34', OLD_KEY = 'hogwarts-companion-trackers';
 var TRK_SIZES = { bb: 4, worlds: 3, spells: 6, eggs: 6, baby: 6 };
-var PLATES = window.PLATES || {}; // filled in Phase 3: { day1: {src, alt, credit} ... }
+var IMG = { slots: {} }; // loaded at boot from assets/img/credits.json: files, captions, credits per slot id
 
 /* ---------- storage (with migration from the v1 key) ---------- */
 function blankTrk() { var t = {}; Object.keys(TRK_SIZES).forEach(function (g) { t[g] = new Array(TRK_SIZES[g]).fill(0); }); return t; }
@@ -82,9 +82,29 @@ function crest(house, size) {
     + '<defs><radialGradient id="g' + id + '" cx="35%" cy="25%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs>'
     + inner + '<path d="' + SHIELD + '" fill="url(#g' + id + ')" opacity=".5"/><path d="' + SHIELD + '" fill="none" stroke="' + rim + '" stroke-width="4"/></svg>';
 }
-function plate(id, cap) {
-  var p = PLATES[id]; if (!p) return '';
-  return '<figure class="plate"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" width="' + (p.w || 1600) + '" height="' + (p.h || 1067) + '" loading="lazy" decoding="async"><figcaption>' + esc(cap || p.alt) + '</figcaption></figure>';
+/* ---------- images: every picture is looked up by slot id; a missing one gets a themed tile ---------- */
+var LANDS = { hogsmeade: 'Hogsmeade', diagon: 'Diagon Alley', ministry: 'Ministry of Magic', epic: 'Epic Universe', portofino: 'Portofino Bay', citywalk: 'CityWalk', travel: 'On the way', wing: 'The Wings' };
+function chosen(id) {
+  var sl = IMG.slots[id]; if (!sl) return null;
+  var k = sl.pick && sl[sl.pick] ? sl.pick : sl.photo ? 'photo' : sl.art ? 'art' : null;
+  return k ? { key: id + '.' + k, id: id, k: k, s: sl, v: sl[k] } : null;
+}
+var NOPIC = '<svg viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#6e4b2c" stroke-width="1.4" stroke-linecap="round"><path d="M12 46 C22 40 26 30 30 14 C34 30 38 40 48 46"/><path d="M30 14 V50 M21 34 C25 34 28 32 30 29 M39 34 C35 34 32 32 30 29 M17 43 C23 43 27 41 30 37 M43 43 C37 43 33 41 30 37"/></g><circle cx="30" cy="11" r="2.4" fill="#8f1d1c"/></svg>';
+function pic(id, shape, cap) { // shape: hero | band | snap
+  var c = chosen(id), title = (IMG.slots[id] || {}).title || cap || '';
+  if (!c) return shape === 'hero' ? '<figure class="plate"><div class="nopic">' + NOPIC + '</div><figcaption>' + esc(cap || title) + '</figcaption></figure>' : '<span class="' + shape + ' nopic" role="img" aria-label="No picture yet">' + NOPIC + '</span>';
+  var small = shape === 'snap', v = c.v;
+  var img = '<img class="' + c.k + '" src="' + esc(small ? v.thumb : v.mid) + '" alt="" width="' + (small ? 400 : v.mw) + '" height="' + (small ? 400 : v.mh) + '" loading="lazy" decoding="async">';
+  var btn = '<button type="button" class="' + (shape === 'hero' ? 'pz' : shape) + '" data-act="view" data-key="' + c.key + '" aria-label="Open picture: ' + esc(v.caption || title) + '">' + img + '</button>';
+  return shape === 'hero' ? '<figure class="plate">' + btn + '<figcaption>' + esc(cap || title) + '</figcaption></figure>' : btn;
+}
+function allPics() {
+  var out = []; Object.keys(IMG.slots).forEach(function (id) { var sl = IMG.slots[id]; ['photo', 'art'].forEach(function (k) { if (sl[k]) out.push({ key: id + '.' + k, id: id, k: k, s: sl, v: sl[k] }); }); });
+  return out;
+}
+function creditLine(c) {
+  if (c.k === 'art') return esc(c.v.credit || 'AI art, Gemini');
+  return 'Photo: ' + esc(c.v.author || 'unknown') + ' · ' + (c.v.licenseUrl ? '<a href="' + esc(c.v.licenseUrl) + '" target="_blank" rel="noopener">' + esc(c.v.license) + '</a>' : esc(c.v.license || '')) + (c.v.source ? ' · <a href="' + esc(c.v.source) + '" target="_blank" rel="noopener">source</a>' : '');
 }
 function checkTag(x) { return x && x.check ? '<span class="check-tag">Check before trip</span>' : ''; }
 function top(back, label) { return '<div class="top"><a class="back" href="' + back + '">‹ ' + esc(label) + '</a></div>'; }
@@ -97,17 +117,17 @@ function todayHTML() {
     + '<div class="by">A field book for ' + esc(META.travelers) + '</div>' + SPRIG + '</header>';
   if (st.preview) h += '<div class="preview" role="status"><span>Preview · Day ' + st.day.n + ', ' + clock(st.mins) + '</span><button type="button" data-act="end-preview">End preview</button></div>';
   if (st.mode === 'nodates') {
-    h += '<section class="card"><div class="k"><b>Before the journey</b><span>No dates yet</span></div><h2>When do we leave?</h2>'
+    h += '<section class="card">' + pic('day1', 'band') + '<div class="k"><b>Before the journey</b><span>No dates yet</span></div><h2>When do we leave?</h2>'
       + '<p>Set the first day of the trip and this page turns into a countdown, then a live guide to each day in park time.</p>'
       + '<a class="go" href="#/settings">Set the dates <span aria-hidden="true">›</span></a></section>';
   } else if (st.mode === 'before') {
-    h += '<section class="card" data-testid="countdown" data-days="' + st.days + '"><div class="k"><b>The countdown</b><span>' + fmtDate(S.start) + '</span></div>'
+    h += '<section class="card" data-testid="countdown" data-days="' + st.days + '">' + pic('day1', 'band') + '<div class="k"><b>The countdown</b><span>' + fmtDate(S.start) + '</span></div>'
       + '<div class="cd"><span class="big">' + st.days + '</span><small>' + (st.days === 1 ? 'sleep until the platform' : 'sleeps until the platform') + '</small></div>'
       + '<a class="go" href="#/day/1">Read Chapter I: ' + esc(DAYS[0].name) + ' <span aria-hidden="true">›</span></a></section>';
   } else if (st.mode === 'during') {
     var d = st.day, nn = nowNext(d, st.mins), upNext = false;
     if (nn.cur && S.checks[nn.cur.id] && nn.next) { upNext = true; } // current stop already ticked: look ahead
-    h += '<section class="card" data-testid="today-day" data-day="' + d.id + '"><div class="k"><b>' + (upNext ? 'Up next' : nn.cur ? 'This very moment' : 'Good morning') + '</b><span>Ch. ' + d.n + ' · ' + esc(d.name) + '</span></div>'
+    h += '<section class="card" data-testid="today-day" data-day="' + d.id + '">' + pic((upNext ? nn.next.img : nn.cur ? nn.cur.img : d.img), 'band') + '<div class="k"><b>' + (upNext ? 'Up next' : nn.cur ? 'This very moment' : 'Good morning') + '</b><span>Ch. ' + d.n + ' · ' + esc(d.name) + '</span></div>'
       + '<div data-testid="now-next">';
     if (upNext) { h += '<h2>' + esc(nn.next.title) + '</h2><p>' + clock(nn.next.at) + ', in ' + inWords(nn.next.at - st.mins) + '. ' + esc(nn.next.note) + '</p>'; nn = { cur: nn.next, next: d.stops[d.stops.indexOf(nn.next) + 1] }; }
     else if (nn.cur) h +='<h2>' + esc(nn.cur.title) + '</h2><p>' + esc(nn.cur.note) + '</p>';
@@ -116,7 +136,7 @@ function todayHTML() {
     else h += '<div class="nx"><div><span class="lab">Then</span>That’s the chapter. Rest up.</div></div>';
     h += '</div><a class="go" href="#/day/' + d.id + '">Open Chapter ' + d.n + ' · ' + doneCount(d) + ' of ' + d.stops.length + ' done <span aria-hidden="true">›</span></a></section>';
   } else {
-    h += '<section class="card"><div class="k"><b>Mischief managed</b><span>The trip is over</span></div><h2>The book is full.</h2><p>Every chapter read. See what you collected in Trackers.</p><a class="go" href="#/trackers">Open the trackers <span aria-hidden="true">›</span></a></section>';
+    h += '<section class="card">' + pic('day5', 'band') + '<div class="k"><b>Mischief managed</b><span>The trip is over</span></div><h2>The book is full.</h2><p>Every chapter read. See what you collected in Trackers.</p><a class="go" href="#/trackers">Open the trackers <span aria-hidden="true">›</span></a></section>';
   }
   h += '<nav class="toc" aria-label="Chapters"><h2 class="disp">~ Contents ~</h2>' + tocRows(st) + '</nav>';
   h += '<div class="seals">' + Object.keys(WINGS).map(function (k) { var w = WINGS[k]; return '<a class="seal" href="#/wing/' + k + '"><span class="wx">' + crest(w.crest, 26) + '</span><span class="who">' + esc(w.who) + '</span><span class="h">' + esc(w.house) + '</span></a>'; }).join('') + '</div>';
@@ -155,12 +175,12 @@ function dayHTML(id) {
   var h = top('#/chapters', 'Contents') + '<div class="ribbon" style="height:76px"></div>'
     + '<div class="dh"><div class="kick">Chapter ' + d.n + ' · ' + esc(d.place) + '</div><h1 class="ink">' + esc(d.name) + '</h1></div>'
     + '<div class="prog">' + (S.start ? '<span>' + fmtDate(S.start, id - 1) + ' ·</span>' : '') + '<span data-prog>' + dc + ' of ' + d.stops.length + ' done</span><span class="bar"><i data-bar style="width:' + Math.round(100 * dc / d.stops.length) + '%"></i></span></div>'
-    + '<p class="lede drop">' + esc(d.lede) + '</p>' + plate(d.plate, 'Chapter ' + d.n + ' · ' + d.name)
+    + '<p class="lede drop">' + esc(d.lede) + '</p>' + pic(d.img, 'hero', 'Chapter ' + d.n + ' · ' + d.name)
     + '<div class="must"><b>Must-do</b>' + esc(d.must) + '</div><div class="steps">';
   d.stops.forEach(function (s) {
     var on = !!S.checks[s.id], cur = live && nn.cur && nn.cur.id === s.id;
     h += '<div class="st' + (on ? ' done' : '') + (cur ? ' cur' : '') + '" data-stop="' + s.id + '"><button type="button" class="bx" data-act="check" data-id="' + s.id + '" aria-pressed="' + on + '" aria-label="Done: ' + esc(s.title) + '">' + BOX + '</button>'
-      + '<div><div class="tm">' + esc(s.time) + (cur ? '<span class="nowmark">now!</span>' : '') + '</div><h2 class="sh">' + esc(s.title) + '</h2><p>' + esc(s.note) + '</p>'
+      + '<div>' + pic(s.img, 'snap') + '<div class="tm">' + esc(s.time) + (cur ? '<span class="nowmark">now!</span>' : '') + '</div><h2 class="sh">' + esc(s.title) + '</h2><p>' + esc(s.note) + '</p>'
       + '<div class="tags">' + (s.tags || []).map(function (t) { return '<span class="tg' + (t === 'Signature' ? ' sig' : '') + '">' + esc(t) + '</span>'; }).join('') + checkTag(s) + '</div></div></div>';
   });
   h += '</div><div class="pager">' + (id > 1 ? '<a href="#/day/' + (id - 1) + '"><span>‹ Chapter ' + DAYS[id - 2].n + '</span><b>' + esc(DAYS[id - 2].name) + '</b></a>' : '<span></span>')
@@ -187,14 +207,14 @@ function head(b) { return (b.kicker ? '<span class="kick">' + esc(b.kicker) + '<
 function block(b, w, k, bi) {
   switch (b.type) {
     case 'cover': return '<header class="wcover"><span class="wx lg" style="margin:0 auto">' + crest(w.crest, 40) + '</span><div class="kick" style="margin-top:12px">' + esc(b.kicker) + ' · for ' + esc(w.who) + '</div>'
-      + '<h1 class="ink">' + esc(b.title) + ' <i>' + esc(b.em) + '</i></h1><p class="dek">' + esc(b.deck) + '</p><div class="meta">' + esc(b.meta) + '</div>' + SPRIG + '</header>' + plate(b.plate, w.who + '’s wing');
+      + '<h1 class="ink">' + esc(b.title) + ' <i>' + esc(b.em) + '</i></h1><p class="dek">' + esc(b.deck) + '</p><div class="meta">' + esc(b.meta) + '</div>' + SPRIG + '</header>' + pic(b.img, 'hero', w.who + '’s wing');
     case 'prose': return '<section class="blk">' + head(b) + paras(b.paras, b.dropcap) + (b.pull ? '<p class="pull">' + esc(b.pull) + '</p>' : '') + (b.sign ? '<p class="sign">— ' + esc(b.sign) + '</p>' : '') + '</section>';
-    case 'worlds': return '<section class="blk">' + head(b) + '<div style="margin-top:12px">' + b.items.map(function (x) { return '<div class="world"><div class="n">' + x.n + '</div><div><h3>' + esc(x.t) + '</h3><div class="meta">' + esc(x.park) + ' · ' + esc(x.meta) + '</div>' + x.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></div>'; }).join('') + '</div></section>';
-    case 'cards': return '<section class="blk">' + head(b) + b.items.map(function (x) { return '<article class="cardx">' + (x.tag ? '<div class="tag">' + esc(x.tag) + '</div>' : '') + '<h3>' + esc(x.t) + '</h3>' + (x.meta ? '<div class="meta">' + esc(x.meta) + '</div>' : '') + '<p>' + esc(x.body) + '</p>'
+    case 'worlds': return '<section class="blk">' + head(b) + '<div style="margin-top:12px">' + b.items.map(function (x) { return '<div class="world"><div class="n">' + x.n + '</div><div><h3>' + esc(x.t) + '</h3><div class="meta">' + esc(x.park) + ' · ' + esc(x.meta) + '</div>' + x.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></div>' + pic(x.img, 'hero', x.t); }).join('') + '</div></section>';
+    case 'cards': return '<section class="blk">' + head(b) + b.items.map(function (x) { return '<article class="cardx">' + (x.img ? pic(x.img, 'band') : '') + (x.tag ? '<div class="tag">' + esc(x.tag) + '</div>' : '') + '<h3>' + esc(x.t) + '</h3>' + (x.meta ? '<div class="meta">' + esc(x.meta) + '</div>' : '') + '<p>' + esc(x.body) + '</p>'
       + (x.order ? '<p class="note order"><b>Order</b>' + esc(x.order) + '</p>' : '') + (x.note ? '<p class="note">' + esc(x.note) + '</p>' : '') + checkTag(x) + '</article>'; }).join('') + (b.foot ? '<p class="footnote">' + esc(b.foot) + '</p>' : '') + '</section>';
     case 'list': return '<section class="blk">' + head(b) + '<div class="lst">' + b.items.map(function (x) { return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' + checkTag(b) + '</section>';
-    case 'plates': return '<section class="blk">' + head(b) + b.items.map(function (x) { return '<article class="cardx platecard"><span class="num">' + x.n + '</span><h3>' + esc(x.t) + '</h3><div class="meta">' + esc(x.place) + '</div><p>' + esc(x.body) + '</p></article>'; }).join('') + '</section>';
-    case 'tips': return '<section class="blk">' + head(b) + '<div style="margin-top:8px">' + b.items.map(function (x) { return '<div class="tip"><h3>' + esc(x.t) + '</h3><p>' + esc(x.body) + '</p>' + checkTag(x) + '</div>'; }).join('') + '</div>' + (k === 'baby' ? '<p class="footnote"><a href="#/trackers" style="display:inline-flex;min-height:44px;align-items:center">Tick off the baby’s firsts in Trackers ›</a></p>' : '') + '</section>';
+    case 'plates': return '<section class="blk">' + head(b) + b.items.map(function (x) { return '<article class="cardx platecard">' + pic(x.img, 'band') + '<span class="num">' + x.n + '</span><h3>' + esc(x.t) + '</h3><div class="meta">' + esc(x.place) + '</div><p>' + esc(x.body) + '</p></article>'; }).join('') + '</section>';
+    case 'tips': return '<section class="blk">' + head(b) + '<div style="margin-top:8px">' + b.items.map(function (x) { return '<div class="tip">' + (x.img ? pic(x.img, 'snap') : '') + '<h3>' + esc(x.t) + '</h3><p>' + esc(x.body) + '</p>' + checkTag(x) + '</div>'; }).join('') + '</div>' + (k === 'baby' ? '<p class="footnote"><a href="#/trackers" style="display:inline-flex;min-height:44px;align-items:center">Tick off the baby’s firsts in Trackers ›</a></p>' : '') + '</section>';
     case 'letter': return '<section class="blk">' + head({ kicker: b.kicker }) + '<div class="letter sealed" id="letter-' + k + '">'
       + '<h2 class="disp" style="text-align:center;font-size:28px">' + esc(b.title) + '</h2><div class="from">' + esc(b.from) + '</div>'
       + '<button type="button" class="unseal" data-act="unseal" data-k="' + k + '" aria-expanded="false" aria-controls="letter-body-' + k + '"><span class="wx lg">' + crest(b.seal, 36) + '</span><span>Break the seal</span></button>'
@@ -234,8 +254,52 @@ function settingsHTML() {
 }
 function notFound() { return top('#/today', 'Today') + '<div class="dh"><h1>Page torn out</h1></div><p class="lede">That page isn’t in this book. <a href="#/today">Back to today</a>.</p>'; }
 
+/* ---------- gallery ---------- */
+var G = { mode: 'all' }, V = { list: [], i: 0, from: null };
+var GMODES = [['all', 'All'], ['day', 'By day'], ['land', 'By land'], ['photo', 'Photos'], ['art', 'Art']];
+function gTile(c) { return '<button type="button" class="gt" data-act="view" data-scope="g" data-key="' + c.key + '" aria-label="' + (c.k === 'art' ? 'Art: ' : 'Photo: ') + esc(c.v.caption || c.s.title) + '"><img class="' + c.k + '" src="' + esc(c.v.thumb) + '" alt="" width="400" height="400" loading="lazy" decoding="async">' + (c.k === 'art' ? '<span class="badge">Art</span>' : '') + '</button>'; }
+function gGroups() {
+  var all = allPics(), m = G.mode;
+  if (m === 'photo' || m === 'art') return [{ t: '', items: all.filter(function (c) { return c.k === m; }) }];
+  if (m === 'day') return DAYS.map(function (d) { return { t: 'Chapter ' + d.n + ' · ' + d.name, items: all.filter(function (c) { return (c.s.days || []).indexOf(d.id) >= 0; }) }; });
+  if (m === 'land') return Object.keys(LANDS).map(function (l) { return { t: LANDS[l], items: all.filter(function (c) { return c.s.land === l; }) }; });
+  return [{ t: '', items: all }];
+}
+function galleryHTML() {
+  var groups = gGroups().filter(function (g) { return g.items.length; }), n = allPics().length;
+  var h = top('#/today', 'Today') + '<div class="dh"><div class="kick">The plates & photographs</div><h1 class="ink">Gallery</h1></div>'
+    + '<p class="lede">' + (n ? n + ' pictures. Tap one to open it; swipe to turn the page.' : 'No pictures yet.') + '</p>'
+    + '<div class="chips" role="group" aria-label="Filter pictures">' + GMODES.map(function (m) { return '<button type="button" class="chip" data-act="gmode" data-m="' + m[0] + '" aria-pressed="' + (G.mode === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div>';
+  groups.forEach(function (g) { h += (g.t ? '<h2 class="gh">' + esc(g.t) + '</h2>' : '') + '<div class="grid">' + g.items.map(gTile).join('') + '</div>'; });
+  if (n && !groups.length) h += '<p class="lede">Nothing under this filter yet.</p>';
+  return h;
+}
+function viewerOpen(key, scoped, from) {
+  var list = scoped ? [].concat.apply([], gGroups().map(function (g) { return g.items; })) : allPics();
+  V.list = list; V.i = Math.max(0, list.map(function (c) { return c.key; }).indexOf(key)); V.from = from || null;
+  var el = document.getElementById('viewer'); if (!el) { el = document.createElement('div'); el.id = 'viewer'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Picture viewer'); document.getElementById('app').appendChild(el); }
+  var x0 = null;
+  el.ontouchstart = function (e) { x0 = e.touches[0].clientX; };
+  el.ontouchend = function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) viewerStep(dx < 0 ? 1 : -1); };
+  document.documentElement.classList.add('viewing'); viewerDraw(); el.querySelector('[data-act="vclose"]').focus();
+}
+function viewerDraw() {
+  var el = document.getElementById('viewer'), c = V.list[V.i]; if (!el || !c) return;
+  el.innerHTML = '<div class="vbar"><span data-testid="vcount">' + (V.i + 1) + ' of ' + V.list.length + '</span><button type="button" class="vx" data-act="vclose" aria-label="Close picture">Close ✕</button></div>'
+    + '<div class="vstage"><button type="button" class="vnav prev" data-act="vprev" aria-label="Previous picture">‹</button>'
+    + '<img data-testid="vimg" src="' + esc(c.v.file) + '" data-mid="' + esc(c.v.mid) + '" alt="' + esc(c.v.caption || c.s.title) + '" width="' + c.v.w + '" height="' + c.v.h + '">'
+    + '<button type="button" class="vnav next" data-act="vnext" aria-label="Next picture">›</button></div>'
+    + '<div class="vcap"><p class="vt">' + (c.k === 'art' ? '<span class="badge">Art</span> ' : '') + esc(c.v.caption || c.s.title) + '</p><p class="vc" data-testid="vcredit">' + creditLine(c) + '</p></div>';
+}
+function viewerStep(d) { if (!V.list.length) return; V.i = (V.i + d + V.list.length) % V.list.length; viewerDraw(); }
+function viewerClose() { var el = document.getElementById('viewer'); if (el) el.parentNode.removeChild(el); document.documentElement.classList.remove('viewing'); if (V.from && document.body.contains(V.from)) V.from.focus(); }
+document.addEventListener('keydown', function (e) { if (!document.getElementById('viewer')) return; if (e.key === 'Escape') viewerClose(); else if (e.key === 'ArrowRight') viewerStep(1); else if (e.key === 'ArrowLeft') viewerStep(-1); });
+// A picture that fails to load is swapped for the themed tile, never left as a broken icon.
+document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.getAttribute('data-mid')) { var m = t.getAttribute('data-mid'); t.removeAttribute('data-mid'); t.src = m; return; } // viewer offline: fall back to the stored mid-size copy
+  if (t && t.tagName === 'IMG' && t.closest && t.closest('#view')) { var b = t.parentNode; b.classList.add('nopic'); b.innerHTML = NOPIC; } }, true);
+
 /* ---------- router ---------- */
-var TABS = [['today', 'Today'], ['chapters', 'Chapters'], ['wings', 'Wings'], ['trackers', 'Trackers']];
+var TABS = [['today', 'Today'], ['chapters', 'Chapters'], ['wings', 'Wings'], ['gallery', 'Gallery'], ['trackers', 'Trackers']];
 function route(quiet) {
   var parts = (location.hash || '#/today').replace(/^#\/?/, '').split('/'), r = parts[0] || 'today', html, tab = r;
   if (r === 'today') html = todayHTML();
@@ -243,9 +307,11 @@ function route(quiet) {
   else if (r === 'day') { html = dayHTML(+parts[1]); tab = 'chapters'; }
   else if (r === 'wings') html = wingsHTML();
   else if (r === 'wing') { html = wingHTML(parts[1]); tab = 'wings'; }
+  else if (r === 'gallery') html = galleryHTML();
   else if (r === 'trackers') html = trackersHTML();
   else if (r === 'settings') { html = settingsHTML(); tab = ''; }
   else { html = notFound(); tab = ''; }
+  viewerClose();
   var v = document.getElementById('view');
   v.innerHTML = '<div data-route="' + esc(parts.join('/')) + '"' + (rm() || quiet ? '' : ' class="turn"') + '>' + html + '</div>';
   document.getElementById('tabs').innerHTML = TABS.map(function (t) { return '<a href="#/' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('');
@@ -259,6 +325,10 @@ function setPressed(el, on) { el.setAttribute('aria-pressed', String(on)); if (!
 function onClick(e) {
   var t = e.target.closest('[data-act]'); if (!t) return;
   var a = t.getAttribute('data-act');
+  if (a === 'view') { viewerOpen(t.getAttribute('data-key'), t.getAttribute('data-scope') === 'g', t); return; }
+  if (a === 'vclose') { viewerClose(); return; }
+  if (a === 'vnext' || a === 'vprev') { viewerStep(a === 'vnext' ? 1 : -1); return; }
+  if (a === 'gmode') { G.mode = t.getAttribute('data-m'); var y = window.scrollY; route(true); window.scrollTo(0, y); return; }
   if (a === 'check') {
     var id = t.getAttribute('data-id'), on = !S.checks[id];
     if (on) S.checks[id] = 1; else delete S.checks[id];
@@ -351,11 +421,14 @@ function arrival() {
 }
 
 /* ---------- boot ---------- */
-window.N34 = { version: VERSION, magicRunning: function () { return magic.running(); }, _status: status, _parkNow: parkNow };
+window.N34 = { version: VERSION, images: function () { return IMG; }, magicRunning: function () { return magic.running(); }, _status: status, _parkNow: parkNow };
 function boot() {
   document.getElementById('app').addEventListener('click', onClick);
   window.addEventListener('hashchange', function () { route(); });
-  arrival(); route();
+  arrival();
+  var go = function () { route(); };
+  // Pictures are described in one file; the app still opens (with fallback tiles) if it can't be read.
+  fetch('assets/img/credits.json').then(function (r) { return r.json(); }).then(function (j) { if (j && j.slots) IMG = j; }).catch(function () {}).then(go);
   setInterval(function () { var r = (location.hash || '#/today').split('/')[1] || 'today'; if (r === 'today' && !document.hidden) route(true); }, 60000);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
