@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), os = require('os');
 const serve = require('./serve');
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 8132, BASE = `http://127.0.0.1:${PORT}/`;
-const PAGES = ['#/today', '#/day/2', '#/wing/staci', '#/trackers', '#/settings'];
+const PAGES = ['#/today', '#/day/2', '#/wing/staci', '#/gallery', '#/trackers', '#/settings'];
 function chromePath() {
   const cache = path.join(os.homedir(), 'Library/Caches/ms-playwright');
   for (const d of fs.readdirSync(cache).filter(d => /^chromium-\d+$/.test(d)).sort((a, b) => +b.split('-')[1] - +a.split('-')[1])) { const p = path.join(cache, d, 'chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing'); if (fs.existsSync(p)) return p; }

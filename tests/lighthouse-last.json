@@ -1,17 +1,44 @@
 {
-  "at": "2026-11-29T22:51:14.332Z",
+  "at": "2026-11-29T23:55:35.487Z",
   "rows": [
     {
       "page": "#/today",
-      "performance": 94,
+      "performance": 88,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcp": "2.9 s",
+      "lcp": "3.6 s",
       "a11yIssues": [],
       "ok": true
     },
     {
       "page": "#/day/2",
+      "performance": 87,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcp": "3.8 s",
+      "a11yIssues": [],
+      "ok": true
+    },
+    {
+      "page": "#/wing/staci",
+      "performance": 83,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcp": "4.1 s",
+      "a11yIssues": [],
+      "ok": true
+    },
+    {
+      "page": "#/gallery",
+      "performance": 88,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcp": "3.7 s",
+      "a11yIssues": [],
+      "ok": true
+    },
+    {
+      "page": "#/trackers",
       "performance": 90,
       "accessibility": 100,
       "bestPractices": 100,
@@ -20,29 +47,11 @@
       "ok": true
     },
     {
-      "page": "#/wing/staci",
-      "performance": 86,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "lcp": "3.8 s",
-      "a11yIssues": [],
-      "ok": true
-    },
-    {
-      "page": "#/trackers",
-      "performance": 94,
-      "accessibility": 100,
-      "bestPractices": 100,
-      "lcp": "2.9 s",
-      "a11yIssues": [],
-      "ok": true
-    },
-    {
       "page": "#/settings",
-      "performance": 94,
+      "performance": 92,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcp": "2.9 s",
+      "lcp": "3.2 s",
       "a11yIssues": [],
       "ok": true
     }

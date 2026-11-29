@@ -6,7 +6,7 @@ const serve = require('./serve');
 const ROOT = path.resolve(__dirname, '..');
 const PORT = 8130, BASE = `http://127.0.0.1:${PORT}/`;
 const SIZES = { iphone: { viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, desktop: { viewport: { width: 1440, height: 900 } } };
-const ROUTES = ['#/today', '#/chapters', '#/day/1', '#/day/2', '#/day/3', '#/day/4', '#/day/5', '#/wings', '#/wing/quincy', '#/wing/staci', '#/wing/baby', '#/trackers', '#/settings'];
+const ROUTES = ['#/today', '#/chapters', '#/day/1', '#/day/2', '#/day/3', '#/day/4', '#/day/5', '#/wings', '#/wing/quincy', '#/wing/staci', '#/wing/baby', '#/gallery', '#/trackers', '#/settings'];
 const PHX = 'America/Phoenix';
 const SKIP_ARRIVAL = () => { try { sessionStorage.setItem('n34-arrived', '1'); } catch (e) {} };
 
@@ -126,6 +126,50 @@ async function settle(p, ms = 400) { await p.waitForLoadState('load'); await p.w
       small.push(...await p.evaluate(r => [...document.querySelectorAll('#app a[href], #app button, #app [data-act], #app input')].filter(e => { const b = e.getBoundingClientRect(); return b.width && b.height && (b.width < 44 || b.height < 44); }).map(e => r + ' ' + (e.dataset.act || e.tagName) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height)), r));
     }
     check('tap targets ≥ 44px', 'controls too small to hit in the park', small.length === 0, small.slice(0, 8));
+    await c.close();
+  });
+
+  // 9. Gallery. Catches: filters, full-screen view, swipe or credit lines not working at phone size.
+  await section('gallery', 'gallery works', async () => {
+    const c = await ctxFor('iphone'); const p = await c.newPage(); await p.goto(BASE + '#/gallery'); await settle(p, 600);
+    const total = await p.evaluate(() => { const j = window.N34.images().slots; return Object.values(j).reduce((n, s) => n + (s.photo ? 1 : 0) + (s.art ? 1 : 0), 0); });
+    const tiles = await p.locator('.gt').count();
+    await p.click('[data-m="land"]'); const heads = await p.locator('.gh').count();
+    await p.click('[data-m="art"]'); const artOnly = await p.evaluate(() => [...document.querySelectorAll('.gt')].every(t => t.querySelector('.badge')) && document.querySelectorAll('.gt').length);
+    await p.click('[data-m="all"]'); await p.click('.gt >> nth=0'); await p.waitForTimeout(300);
+    const open = await p.locator('#viewer').count(), cap = (await p.locator('.vt').innerText()).trim(), credit = (await p.locator('[data-testid="vcredit"]').innerText()).trim();
+    const c1 = await p.locator('[data-testid="vcount"]').innerText(); await p.click('[data-act="vnext"]'); const c2 = await p.locator('[data-testid="vcount"]').innerText();
+    await p.evaluate(() => { const v = document.getElementById('viewer'); v.ontouchstart({ touches: [{ clientX: 320 }] }); v.ontouchend({ changedTouches: [{ clientX: 80 }] }); }); // swipe left
+    const c3 = await p.locator('[data-testid="vcount"]').innerText();
+    await p.evaluate(() => { const v = document.getElementById('viewer'); v.ontouchstart({ touches: [{ clientX: 80 }] }); v.ontouchend({ changedTouches: [{ clientX: 320 }] }); }); // swipe right
+    const c4 = await p.locator('[data-testid="vcount"]').innerText();
+    const loaded = await p.evaluate(() => { const i = document.querySelector('[data-testid="vimg"]'); return i.decode().then(() => i.naturalWidth > 0, () => false); });
+    await p.click('[data-act="vclose"]'); const closed = await p.locator('#viewer').count();
+    const ok = total > 0 && tiles === total && heads >= 2 && artOnly > 0 && open === 1 && cap.length > 3 && credit.length > 8 && c1 !== c2 && c2 !== c3 && c4 === c2 && loaded && closed === 0;
+    check('gallery: filters, viewer, swipe, credits', 'Gallery unusable on a phone', ok, { total, tiles, heads, artOnly, open, cap, credit, c1, c2, c3, c4, loaded, closed });
+    await c.close();
+  });
+
+  // 10. Pictures. Catches: a broken image anywhere, a card pointing at a slot that doesn't exist, a shown image with no credit entry.
+  await section('images', 'pictures intact', async () => {
+    const c = await ctxFor('iphone'); const p = await c.newPage(); const bad = [];
+    for (const r of ROUTES) {
+      await p.goto(BASE + r); await settle(p, 400);
+      await p.evaluate(async () => { for (const i of document.images) i.loading = 'eager'; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); });
+      bad.push(...await p.evaluate(r => [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => r + ' ' + i.getAttribute('src')), r));
+    }
+    const data = await p.evaluate(() => {
+      const slots = window.N34.images().slots, ids = []; DAYS.forEach(d => { ids.push(d.img); d.stops.forEach(s => ids.push(s.img)); });
+      Object.values(WINGS).forEach(w => w.blocks.forEach(b => { if (b.img) ids.push(b.img); (b.items || []).forEach(x => { if (x && x.img) ids.push(x.img); }); }));
+      const unknown = ids.filter(i => !i || !slots[i]);
+      const nocredit = Object.entries(slots).flatMap(([k, s]) => [s.photo && !(s.photo.source && s.photo.license && s.photo.author) ? k + '.photo' : null, s.art && !s.art.credit ? k + '.art' : null]).filter(Boolean);
+      const empty = Object.entries(slots).filter(([k, s]) => !s.photo && !s.art).map(([k]) => k);
+      return { linked: ids.length, unknown, nocredit, empty };
+    });
+    // The app hides a failed picture behind a fallback tile, so ask for every file by name too.
+    const missing = await p.evaluate(async () => { const out = []; for (const [k, s] of Object.entries(window.N34.images().slots)) for (const kind of ['photo', 'art']) if (s[kind]) for (const f of ['file', 'mid', 'thumb']) { const r = await fetch(s[kind][f], { method: 'HEAD' }).catch(() => null); if (!r || !r.ok) out.push(s[kind][f]); } return out; });
+    const tiles = await p.evaluate(() => document.querySelectorAll('#view .nopic').length); data.missing = missing; data.fallbackTilesOnLastPage = tiles;
+    check('pictures: none broken, every slot known and credited', 'broken images or uncredited pictures', bad.length === 0 && data.unknown.length === 0 && data.nocredit.length === 0 && missing.length === 0, { broken: bad.slice(0, 5), ...data });
     await c.close();
   });
 

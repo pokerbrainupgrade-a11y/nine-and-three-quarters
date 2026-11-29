@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-29T22:50:38.866Z",
-  "passed": 12,
+  "at": "2026-11-29T23:54:53.780Z",
+  "passed": 14,
   "failed": 0,
   "results": [
     {
@@ -107,6 +107,40 @@
       "catches": "controls too small to hit in the park",
       "ok": true,
       "detail": []
+    },
+    {
+      "name": "gallery: filters, viewer, swipe, credits",
+      "catches": "Gallery unusable on a phone",
+      "ok": true,
+      "detail": {
+        "total": 76,
+        "tiles": 76,
+        "heads": 8,
+        "artOnly": 28,
+        "open": 1,
+        "cap": "Pastel waterfront buildings of Loews Portofino Bay Hotel at dusk with a water taxi crossing the harbor.",
+        "credit": "Photo: Miosotis Jade · CC BY-SA 4.0 · source",
+        "c1": "1 of 76",
+        "c2": "2 of 76",
+        "c3": "3 of 76",
+        "c4": "2 of 76",
+        "loaded": true,
+        "closed": 0
+      }
+    },
+    {
+      "name": "pictures: none broken, every slot known and credited",
+      "catches": "broken images or uncredited pictures",
+      "ok": true,
+      "detail": {
+        "broken": [],
+        "linked": 81,
+        "unknown": [],
+        "nocredit": [],
+        "empty": [],
+        "missing": [],
+        "fallbackTilesOnLastPage": 0
+      }
     },
     {
       "name": "works offline after first visit",
