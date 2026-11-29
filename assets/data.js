@@ -8,12 +8,21 @@ var META = {
   resort: 'Universal Orlando',
   travelers: 'Quincy, Staci & the baby',
   parkTimeZone: 'America/New_York',
-  factsVerified: null, // set to 'YYYY-MM-DD' once Phase 3 verification is done
+  factsVerified: '2026-11-29', // see design/facts-verified.md for sources
   universalApp: { label: 'Universal Orlando app', note: 'Wait times · maps · showtimes', href: 'https://apps.apple.com/us/app/universal-orlando-resort/id878217080' }
 };
 
-/* Illustration plates, filled in Phase 3: id → { src, alt }. Ids: day1–day5, quincy, staci, baby. */
-var PLATES = {};
+/* Illustration plates: original art generated in Gemini (see design/image-prompts.md). */
+var PLATES = {
+  day1: { src: 'assets/img/day1-harbor.webp', w: 1000, h: 671, alt: 'An engraved harbor village at dusk, boats on still water' },
+  day2: { src: 'assets/img/day2-village.webp', w: 1000, h: 671, alt: 'A snowy highland village street below a towered castle' },
+  day3: { src: 'assets/img/day3-alley.webp', w: 1000, h: 671, alt: 'A crooked wizarding market street with a dragon on the bank' },
+  day4: { src: 'assets/img/day4-paris.webp', w: 1000, h: 671, alt: 'A hidden 1920s Paris square with a green-flamed doorway' },
+  day5: { src: 'assets/img/day5-train.webp', w: 1000, h: 671, alt: 'A red steam train on a viaduct, an owl flying alongside' },
+  quincy: { src: 'assets/img/quincy-library.webp', w: 1000, h: 671, alt: 'A candlelit library under the lake, green light through a round window' },
+  staci: { src: 'assets/img/staci-common.webp', w: 1000, h: 671, alt: 'A honey-lit cellar room with a round door and a striped scarf' },
+  baby: { src: 'assets/img/baby-nursery.webp', w: 1000, h: 671, alt: 'A tower nursery with a cradle and a mobile of paper stars' }
+};
 
 /* at = minutes after midnight, park time. Used only to work out "now" and "next". */
 var DAYS = [
@@ -22,22 +31,22 @@ var DAYS = [
     must: 'An early dinner with strolling musicians', plate: 'day1',
     stops: [
       { id: 'd1-fly', at: 600, time: 'Morning', title: 'Fly PHX → MCO', note: 'A nonstop that lands early afternoon. Gate-check the stroller and car seat. Wear layers: the humidity meets you at the jet bridge.' },
-      { id: 'd1-hotel', at: 900, time: '3:00 PM', title: 'Check in at the hotel', note: 'Suggested home base: Loews Portofino Bay. Ask for a crib when you book. Premier hotels have included Express Unlimited — confirm the current perk before booking.', tags: ['Suggested'], check: true },
-      { id: 'd1-harbor', at: 1020, time: '5:00 PM', title: 'Sunset on the harbor', note: 'Walk the piazza and the waterfront while the baby naps in the stroller. A drink at Bar American, then watch the boats come in.' },
-      { id: 'd1-dinner', at: 1110, time: '6:30 PM', title: 'Mama Della’s Ristorante', note: 'Strolling musicians, hand-rolled pasta, a room like a grandmother’s cottage. Book ahead; an early table suits a baby.', tags: ['To book'], check: true }
+      { id: 'd1-hotel', at: 960, time: '4:00 PM', title: 'Check in at the hotel', note: 'Suggested home base: Loews Portofino Bay (check-in 4 PM). Ask for a crib when you book. Its room key works as Express Unlimited at Universal Studios and Islands of Adventure until the parks close on check-out day — not at Epic Universe.', tags: ['Suggested', 'To book'] },
+      { id: 'd1-harbor', at: 1050, time: '5:30 PM', title: 'Sunset on the harbor', note: 'Walk the piazza and the waterfront while the baby naps in the stroller. A drink at The Thirsty Fish, then watch the boats come in.' },
+      { id: 'd1-dinner', at: 1110, time: '6:30 PM', title: 'Mama Della’s Ristorante', note: 'Strolling musicians, hand-rolled pasta, a room like a grandmother’s cottage. Book ahead; an early table suits a baby. Musica della Notte starts on the piazza around 7:30.', tags: ['To book'] }
     ] },
   { n: 'II', id: 2, name: 'Hogsmeade', place: 'Islands of Adventure', park: 'Islands of Adventure',
     lede: 'Snow on the roofs in the Florida heat, chimneys crooked on purpose, and the castle up the hill. Start early; the creatures are waiting.',
     must: 'Hagrid’s at opening, with Child Swap', plate: 'day2',
     stops: [
-      { id: 'd2-epa', at: 450, time: '7:30 AM', title: 'Early Park Admission', note: 'Hotel guests get in before the gates open. Check which park has early entry this day, and go straight to the back of Hogsmeade.', tags: ['Early entry'], check: true },
-      { id: 'd2-hagrid', at: 480, time: '8:00 AM', title: 'Hagrid’s Magical Creatures Motorbike Adventure', note: 'No Express on this one. Child Swap: one of you rides while the other waits with the baby in the swap room, then you trade without queuing again.', tags: ['Child Swap'], check: true },
+      { id: 'd2-epa', at: 450, time: '7:30 AM', title: 'Early Park Admission', note: 'Hotel guests with a park ticket get in up to an hour early at select rides. Which parks offer it changes week to week — check the calendar for your dates, then go straight to the back of Hogsmeade.', tags: ['Early entry'], check: true },
+      { id: 'd2-hagrid', at: 480, time: '8:00 AM', title: 'Hagrid’s Magical Creatures Motorbike Adventure', note: 'No Express on this one, so ride it first. Child Swap: one of you rides while the other waits with the baby in the swap area, then you trade without queuing again.', tags: ['Child Swap'] },
       { id: 'd2-fj', at: 555, time: '9:15 AM', title: 'Forbidden Journey', note: 'Walk the full castle queue once: the greenhouse, the talking portraits, the headmaster’s office. Child Swap again at the end.', tags: ['Child Swap'] },
       { id: 'd2-wand', at: 630, time: '10:30 AM', title: 'Ollivanders wand ceremony', note: 'The wand chooses the wizard. Stand near the front so the baby can see the light find someone.', tags: ['Signature'] },
-      { id: 'd2-lunch', at: 690, time: '11:30 AM', title: 'Three Broomsticks', note: 'The Great Feast platter under the cast-iron chandeliers. Frozen Butterbeer first; the Hog’s Head bar is next door.' },
+      { id: 'd2-lunch', at: 690, time: '11:30 AM', title: 'Three Broomsticks', note: 'The Great Feast platter under the cast-iron chandeliers. Frozen Butterbeer first; Hog’s Head Brew and Dragon’s Scale at the bar next door.' },
       { id: 'd2-nap', at: 780, time: '1:00 PM', title: 'Nap & pool reset', note: 'Boat or walk back to the hotel in the worst of the heat. Everyone naps, including you.', tags: ['Baby'] },
-      { id: 'd2-dinner', at: 1080, time: '6:00 PM', title: 'Early dinner at the hotel', note: 'Something easy at Portofino: Trattoria del Porto or the pizzeria on the piazza.', check: true },
-      { id: 'd2-dusk', at: 1230, time: 'After dark', title: 'The castle after dark', note: 'The castle becomes a projection screen most evenings. Check tonight’s showtime in the Universal app. Ear protection for the baby.', tags: ['Signature'], check: true }
+      { id: 'd2-dinner', at: 1080, time: '6:00 PM', title: 'Early dinner at the hotel', note: 'Something easy at Portofino: Trattoria del Porto, or pizza from Sal’s Market Deli.' },
+      { id: 'd2-dusk', at: 1230, time: 'After dark', title: 'Hogwarts Always', note: 'The projection show on the castle runs on select nights only — check the calendar in the Universal app. Ear protection for the baby.', tags: ['Signature', 'Select nights'] }
     ] },
   { n: 'III', id: 3, name: 'Diagon Alley', place: 'Universal Studios Florida', park: 'Universal Studios Florida',
     lede: 'London first, then the brick wall gives way. Take twenty quiet minutes to just walk the alley before you ride anything.',
@@ -45,22 +54,22 @@ var DAYS = [
     stops: [
       { id: 'd3-london', at: 480, time: '8:00 AM', title: 'Through the brick wall', note: 'The London waterfront: the Knight Bus, Grimmauld Place, King’s Cross. Then the hidden way in, and the dragon on the bank overhead.' },
       { id: 'd3-gringotts', at: 510, time: '8:30 AM', title: 'Escape from Gringotts', note: 'Do the full queue once: the marble lobby of goblins at their desks is the show. Child Swap.', tags: ['Child Swap'] },
-      { id: 'd3-knockturn', at: 585, time: '9:45 AM', title: 'Knockturn Alley & spell spots', note: 'Permanent night in a side street. Find Borgin and Burkes, then cast at the medallions in the cobbles.' },
-      { id: 'd3-lunch', at: 690, time: '11:30 AM', title: 'Leaky Cauldron', note: 'Wooden booths and hanging lanterns. Ploughman’s platter to share, Toad in the Hole, and a Fishy Green Ale for whoever’s not driving the stroller.' },
-      { id: 'd3-express', at: 765, time: '12:45 PM', title: 'Hogwarts Express, both ways', note: 'King’s Cross to Hogsmeade and back. A different show in each direction. Needs a park-to-park ticket.', tags: ['Signature'], check: true },
+      { id: 'd3-knockturn', at: 585, time: '9:45 AM', title: 'Knockturn Alley & spell spots', note: 'Permanent night in a side street. Find Borgin and Burkes and listen at the Vanishing Cabinet, then cast at the medallions in the cobbles.' },
+      { id: 'd3-lunch', at: 690, time: '11:30 AM', title: 'Leaky Cauldron', note: 'Wooden booths and hanging lanterns. Ploughman’s platter to share and Toad in the Hole. Fishy Green Ale from The Hopping Pot for whoever’s not pushing the stroller.' },
+      { id: 'd3-express', at: 765, time: '12:45 PM', title: 'Hogwarts Express, both ways', note: 'King’s Cross to Hogsmeade and back. A different show in each direction. Needs a Park-to-Park ticket; no minimum height.', tags: ['Signature'] },
       { id: 'd3-nap', at: 870, time: '2:30 PM', title: 'Nap & pool reset', note: 'Back to the hotel through the hottest hours.', tags: ['Baby'] },
-      { id: 'd3-dragon', at: 1110, time: '6:30 PM', title: 'Diagon after dark', note: 'The dragon on Gringotts breathes fire every so often; stand back from the bank with the baby, it’s loud and hot.', check: true },
-      { id: 'd3-dinner', at: 1170, time: '7:30 PM', title: 'Toothsome Chocolate Emporium', note: 'CityWalk. Bacon cheeseburger egg rolls and one enormous shared milkshake.', tags: ['To book'], check: true }
+      { id: 'd3-dragon', at: 1110, time: '6:30 PM', title: 'Diagon after dark', note: 'The dragon on Gringotts breathes fire every so often; stand back from the bank with the baby, it’s loud and hot.' },
+      { id: 'd3-dinner', at: 1170, time: '7:30 PM', title: 'Toothsome Chocolate Emporium', note: 'CityWalk. Reserve online. Bacon cheeseburger egg rolls and one enormous shared milkshake.', tags: ['To book'] }
     ] },
   { n: 'IV', id: 4, name: 'Ministry of Magic', place: 'Epic Universe', park: 'Epic Universe',
-    lede: 'Wizarding Paris in the 1920s, a Floo into the Ministry, and a park that feels newly minted. A separate ticket and a separate plan.',
+    lede: 'Wizarding Paris in the 1920s, a Métro-Floo into the Ministry, and a park that feels newly minted.',
     must: 'Battle at the Ministry, first thing', plate: 'day4',
     stops: [
-      { id: 'd4-arrive', at: 450, time: '7:30 AM', title: 'To Epic Universe', note: 'Epic needs its own ticket day, and hotel Express hasn’t covered it — check both before the trip. Aim to be there for opening.', tags: ['Plan ahead'], check: true },
-      { id: 'd4-ministry', at: 480, time: '8:00 AM', title: 'Battle at the Ministry', note: 'Through the Floo network and down into the Ministry. Ride it first, while the line is short. Child Swap.', tags: ['Signature', 'Child Swap'], check: true },
-      { id: 'd4-paris', at: 570, time: '9:30 AM', title: 'Wander wizarding Paris', note: 'Wrought iron, café awnings, shopfronts that never appear on screen. Coffee and pastries at the café on the square.', check: true },
-      { id: 'd4-cirque', at: 660, time: '11:00 AM', title: 'Le Cirque Arcanus', note: 'A live circus of fantastic beasts, sit-down and shaded. Check the showtimes in the app.', tags: ['Show'], check: true },
-      { id: 'd4-lunch', at: 735, time: '12:15 PM', title: 'Lunch & a quiet hour', note: 'Find shade and the baby care room. Epic is a drive from the hotel, so the nap happens in the stroller today.', tags: ['Baby'], check: true },
+      { id: 'd4-arrive', at: 450, time: '7:30 AM', title: 'To Epic Universe', note: 'Make sure your ticket includes Epic (newer multi-day Park-to-Park tickets cover all four parks). Hotel Express doesn’t work here; Epic Express is sold separately. Aim to be there for opening.', tags: ['Plan ahead'] },
+      { id: 'd4-ministry', at: 480, time: '8:00 AM', title: 'Harry Potter and the Battle at the Ministry', note: 'Travel by Métro-Floo, then down in the lift to the Ministry. 40-inch minimum, so Child Swap. Ride it first, while the line is short.', tags: ['Signature', 'Child Swap'] },
+      { id: 'd4-paris', at: 570, time: '9:30 AM', title: 'Wander Place Cachée', note: 'Wizarding Paris: wrought iron, café awnings, shopfronts that never appear on screen. Pastries and coffee at Café L’air De La Sirène.' },
+      { id: 'd4-cirque', at: 660, time: '11:00 AM', title: 'Le Cirque Arcanus', note: 'A live show of puppetry and fantastic beasts, sit-down and shaded. Showtimes are in the app.', tags: ['Show'] },
+      { id: 'd4-lunch', at: 735, time: '12:15 PM', title: 'Lunch & a quiet hour', note: 'The Family Care Center for feeding and changing is right next to the Ministry of Magic land. Epic is a drive from the hotel, so the nap happens in the stroller today.', tags: ['Baby'] },
       { id: 'd4-other', at: 900, time: '3:00 PM', title: 'One more world', note: 'Pick one other land for the afternoon. Keep it gentle; you’ve had a big morning.' },
       { id: 'd4-dusk', at: 1140, time: '7:00 PM', title: 'Celestial Park at dusk', note: 'Fountains and lights as the park switches to night. Then home.' }
     ] },
@@ -69,9 +78,9 @@ var DAYS = [
     must: 'One last Butterbeer', plate: 'day5',
     stops: [
       { id: 'd5-breakfast', at: 510, time: '8:30 AM', title: 'Slow breakfast on the piazza', note: 'No rope drop today.' },
-      { id: 'd5-checkout', at: 660, time: '11:00 AM', title: 'Check out, bags held', note: 'The bell desk holds luggage for the day.', check: true },
+      { id: 'd5-checkout', at: 660, time: '11:00 AM', title: 'Check out, bags held', note: 'Check-out is 11 AM. Ask the bell desk to hold the bags for the afternoon; your room key still works as Express until the parks close.', check: true },
       { id: 'd5-last', at: 720, time: '12:00 PM', title: 'One last Butterbeer', note: 'Back to whichever land hit hardest. One re-ride, one last walk, one last mug.' },
-      { id: 'd5-owl', at: 810, time: '1:30 PM', title: 'Owl Post', note: 'Send a postcard home from Hogsmeade. It goes out with a Hogsmeade postmark.', check: true },
+      { id: 'd5-owl', at: 810, time: '1:30 PM', title: 'Owl Post', note: 'Send a postcard home from Hogsmeade. It goes out with a Hogsmeade postmark.' },
       { id: 'd5-fly', at: 960, time: 'Afternoon', title: 'To MCO and home', note: 'Allow 30–40 minutes by car, more at rush hour. Window seat on the left for the sunset heading west.' }
     ] }
 ];
@@ -99,22 +108,22 @@ var WINGS = {
       { n: 'II', park: 'Universal Studios Florida', t: 'Diagon Alley & Knockturn Alley', meta: 'Opened 2014 · the masterpiece', body: ['Widely considered the finest themed land ever built. You enter through a hidden London waterfront — Grimmauld Place, the Knight Bus, the Leaky Cauldron front — then the brick wall parts and the fire-breathing dragon is overhead.', 'Escape from Gringotts anchors it, but the real reward is Knockturn Alley: a permanently darkened side street with Borgin and Burkes in it. The darker, denser, more novelistic Wizarding World, built for readers.'] },
       { n: 'III', park: 'Epic Universe', t: 'Ministry of Magic & 1920s Paris', meta: 'Opened 2025 · the new frontier', body: ['The newest and most ambitious Wizarding World yet — and the first to reach into the Fantastic Beasts era. Wizarding Paris of the 1920s, with a Floo network that drops you into the Ministry of Magic for Battle at the Ministry.', 'For a superfan this is the frontier — the part of the canon you’ve never been able to visit until now.'] }] },
     { type: 'cards', kicker: 'The details only you will notice', title: 'The Easter eggs earn the pilgrimage.', lede: 'Anyone can ride the rides. The reward for reading the books forty times is that this world is stuffed with things only you will catch.', items: [
-      { tag: 'Diagon Alley · deep cut', t: 'The Vanishing Cabinet in Borgin and Burkes', body: 'In the Knockturn Alley window sits the twin of the cabinet Draco mended. Listen closely and you may hear a bird inside — a nod to the one he tested it on.', check: true },
+      { tag: 'Diagon Alley · deep cut', t: 'The Vanishing Cabinet in Borgin and Burkes', body: 'In the Knockturn Alley window sits the twin of the cabinet Draco mended. Listen closely and you may hear a bird inside — a nod to the one he tested it on.' },
       { tag: 'London · interactive', t: 'The talking shrunken head on the Knight Bus', body: 'The shrunken head by the Knight Bus will banter with you if you linger. Improvised, and different every time. Most people walk past. You won’t.' },
-      { tag: 'Set craft', t: 'Moaning Myrtle in the restrooms', body: 'Her sighing and splashing are piped into the restrooms. The greatest use of a restroom audio budget in themed-entertainment history.', check: true },
+      { tag: 'Set craft', t: 'Moaning Myrtle in the restrooms', body: 'Her sighing and splashing are piped into the Hogsmeade restrooms beside the Three Broomsticks. The greatest use of a restroom audio budget in themed-entertainment history.' },
       { tag: 'Diagon Alley · storefronts', t: 'The unwritten shops', body: 'Wiseacre’s, Scribbulus and others — shopfronts invented to fill the canon’s gaps. Peer in the windows: brooms on display, self-writing quills mid-scribble.' },
       { tag: 'Ministry · Fantastic Beasts', t: 'Newt’s-era details', body: 'The Ministry land is layered with Fantastic Beasts references — set dressing that assumes you’ve seen the spin-offs and read the screenplays. You have.' },
       { tag: 'Everywhere · interactive wands', t: 'The hidden spell spots', body: 'Beyond the marked medallions, fans have mapped a few unmarked spots the wand will answer. Finding one nobody told you about is the purest superfan high there is.', check: true }], foot: 'These feed the Easter-Egg Hunt in Trackers.' },
     { type: 'cards', kicker: 'A technical appreciation', title: 'The machines behind the magic.', lede: 'Because knowing how the trick works has never once ruined it for you — it only ever made it better.', items: [
       { tag: 'Robotic arm on a track', t: 'Harry Potter and the Forbidden Journey', meta: 'Hogwarts Castle · Islands of Adventure', body: 'An industrial robot arm — the same class of machine that builds cars — mounted on a track and choreographed to swoop, pitch and dive through practical sets and dome projection. When it opened in 2010 it redefined what a dark ride could physically do.', note: 'The talking portraits are a Pepper’s Ghost cousin. The founders’ argument loops longer than anyone stands to hear.' },
       { tag: 'Coaster + motion + 3D', t: 'Escape from Gringotts', meta: 'Diagon Alley · Universal Studios Florida', body: 'Part coaster, part motion simulator, part 3D projection, wrapped in a queue through the marble Gringotts lobby past goblins so detailed you’ll stop to watch them work. The drop is real; the dragon is screen. The seam is nearly invisible — finding it is half the fun.' },
-      { tag: 'Trackless + motion base', t: 'Battle at the Ministry', meta: 'Ministry of Magic · Epic Universe', body: 'Trackless ride vehicles that move freely through the scenes, fused with motion for the big beats, and a Floo-network pre-show that drops you from 1920s Paris into the Ministry. The technical ceiling of the whole franchise.', check: true },
+      { tag: 'Métro-Floo + motion simulation', t: 'Harry Potter and the Battle at the Ministry', meta: 'Ministry of Magic · Epic Universe', body: 'You travel by Métro-Floo out of 1920s Paris, ride a lift down into the Ministry, then motion simulation carries the big beats. The newest Harry Potter ride, and the technical ceiling of the franchise so far.' },
       { tag: 'Projection compartment', t: 'Hogwarts Express', meta: 'King’s Cross ↔ Hogsmeade', body: 'Genius disguised as transit. The train really moves you between two parks, but the windows are screens and the corridor door is where the show happens. Each direction is a different film. Ride both; it needs a park-to-park ticket.', note: 'Watch the frosted corridor glass for silhouettes passing by.' }] },
     { type: 'cards', kicker: 'The Butterbeer canon', title: 'The food is lore you can taste.', lede: 'The park’s genius is that it made the pages edible, down to the foam. Your mission is completionist.', items: [
-      { t: 'Butterbeer, every form', meta: 'Frozen · cold · hot · ice cream', body: 'The hot version isn’t always on the menu — chase it if it is. Ice cream lives at Florean Fortescue’s in Diagon Alley.', check: true },
+      { t: 'Butterbeer, every form', meta: 'Frozen · cold · hot · ice cream', body: 'Cold, frozen and hot were all on the menus in late 2026; whether hot is pouring in your month is the one to check. Ice cream lives at Florean Fortescue’s in Diagon Alley.', check: true },
       { t: 'The Great Feast', meta: 'Three Broomsticks · Hogsmeade', body: 'The family platter straight out of the feast — ribs, chicken, corn, potatoes. The most on-the-nose meal of the trip, and that’s the point.' },
-      { t: 'Exclusive brews', meta: 'Hog’s Head · Leaky Cauldron', body: 'Park-only drinks that never appeared in the books: Fishy Green Ale and Tongue-Tying Lemon Squash in Diagon Alley, house brews at the Hog’s Head.', check: true }] },
-    { type: 'list', kicker: 'Wandlore & spellcasting', title: 'The wand chooses the wizard.', lede: 'At Ollivanders you’ll live the line you know by heart. Then the real game begins: an interactive wand that answers at marked medallions across all three lands. Get the motion right and the world responds.', items: [['Alohomora', 'Unlock what was locked — drawers, gates, chained boxes.'], ['Incendio', 'Light lamps, torches and hidden flames.'], ['Wingardium Leviosa', 'Lift objects in shop windows. Say it right.'], ['Aguamenti', 'Conjure water from fountains and spouts.'], ['Reparo', 'Mend the broken behind the glass.'], ['Descendo', 'Lower what hangs above — a rare, satisfying one.']], check: true },
+      { t: 'Exclusive brews', meta: 'Hog’s Head · Leaky Cauldron', body: 'Park-only drinks that never appeared in the books: Fishy Green Ale and Tongue Tying Lemon Squash at The Hopping Pot in Diagon Alley; Hog’s Head Brew and Dragon’s Scale at the Hog’s Head.' }] },
+    { type: 'list', kicker: 'Wandlore & spellcasting', title: 'The wand chooses the wizard.', lede: 'At Ollivanders you’ll live the line you know by heart. Then the real game begins: an interactive wand that answers at marked medallions across all three lands. Get the motion right and the world responds.', items: [['Alohomora', 'Unlock what was locked — drawers, gates, chained boxes.'], ['Incendio', 'Light lamps, torches and hidden flames.'], ['Wingardium Leviosa', 'Lift objects in shop windows. Say it right.'], ['Aguamenti', 'Conjure water from fountains and spouts.'], ['Reparo', 'Mend the broken behind the glass.'], ['Descendo', 'Lower what hangs above — a rare, satisfying one.']] },
     { type: 'prose', kicker: 'Between the magic', title: 'Home base is a reconstructed Italian harbor.', paras: ['The suggested base is Loews Portofino Bay — a boat to the parks, a spritz on the piazza, a spa for the one non-wizarding indulgence. Nothing is booked yet; see Chapter I.'], small: true },
     { type: 'letter', kicker: 'A word from the Sorting Hat', title: 'Ah. You again.', from: 'As dictated to the brim, in the old tradition', seal: 'sly', paras: [
       'Sit down, sit down. Let me have a proper look at you. Oh, I know this head. I’ve been waiting on this head for the better part of thirty years — ever since a certain someone first cracked a spine and fell in, flashlight and all, and never quite climbed back out.',
@@ -142,25 +151,25 @@ var WINGS = {
       { n: '03', t: 'Wizarding Paris', place: 'Epic Universe', body: 'The 1920s rebuilt on a Florida field. Café awnings, wrought iron, Art Deco moldings. Bring an actual camera.' },
       { n: '04', t: 'The harbor at sunset', place: 'Portofino Bay', body: 'The pastel village, the boats bobbing, music drifting over the water. You will not want to leave the balcony.' }] },
     { type: 'cards', kicker: 'Dining & Butterbeer', title: 'Tables for the girl who wondered.', lede: 'Rustic Italian on the first night. A wooden pub inside a wizarding village. A steampunk chocolate empire. You are going to eat so beautifully.', items: [
-      { t: 'Mama Della’s Ristorante', meta: 'First night · rustic Italian', body: 'The moment the strolling musicians start, the trip officially begins. Hand-rolled pasta in a room made to look like a Tuscan grandmother’s cottage.', order: 'Osso buco. Lobster ravioli. Tiramisu, obviously.', check: true },
+      { t: 'Mama Della’s Ristorante', meta: 'First night · rustic Italian', body: 'The moment the strolling musicians start, the trip officially begins. Hand-rolled pasta in a room made to look like a Tuscan grandmother’s cottage.', order: 'Osso buco. Lobster ravioli. Tiramisu, obviously.' },
       { t: 'The Leaky Cauldron', meta: 'Diagon Alley · British', body: 'Wooden booths, hanging lanterns, Toad in the Hole. The flagship inside the alley itself. Sit upstairs if you can.', order: 'Ploughman’s platter to share. Butterbeer frozen and cold.' },
-      { t: 'Toothsome Chocolate Emporium', meta: 'CityWalk · steampunk', body: 'A Victorian-industrial fantasia with milkshakes dressed like small monuments. Ridiculously photogenic.', order: 'A milkshake to share. Bacon cheeseburger egg rolls.', check: true },
+      { t: 'Toothsome Chocolate Emporium', meta: 'CityWalk · steampunk', body: 'A Victorian-industrial fantasia with milkshakes dressed like small monuments. Ridiculously photogenic.', order: 'A milkshake to share. Bacon cheeseburger egg rolls.' },
       { t: 'The Three Broomsticks', meta: 'Hogsmeade · country pub', body: 'Cast-iron chandeliers, exposed beams, sunbeams through old glass. The Great Feast is what the movies made you crave.', order: 'Shepherd’s pie or the Great Feast.' }], foot: 'A Hufflepuff is never far from the kitchens.' },
     { type: 'prose', kicker: 'The Ollivanders moment', title: 'The wand chooses her.', paras: [
       'Somewhere between the fifth and eighth box, Mr. Ollivander will place one in your hands, and the shop will darken, and one candle will flicker, and a single beam of light will find you. You have been waiting for this since the very first time you read chapter five.',
       'You’ll pick your wand out afterward. You’ll use it in every land, at every spell-casting station, and by the end of the trip it will feel like a small heirloom — the first one the baby will ever reach for.'] },
     { type: 'list', kicker: 'Small wonders', title: 'Shops worth the detour.', items: [['Weasleys’ Wizard Wheezes', 'Moving windows, Pygmy Puffs, a whole floor of nonsense.'], ['Owl Post', 'Send a letter home, postmarked from Hogsmeade. It really arrives.'], ['Madam Malkin’s', 'Robes, ties, scarves. The house-scarf photo in Hogsmeade is required.']], check: true },
     { type: 'cards', kicker: 'Shows & spectacle', title: 'The moments staged just for the light.', lede: 'You’ll be somewhere in a crowd looking up when it happens. None of these need a reservation. All of them need your attention.', items: [
-      { tag: '01', t: 'The castle at night', meta: 'Islands of Adventure · after dark', body: 'The castle face becomes a moving canvas. It runs a few minutes and hits you square in the chest.', check: true },
+      { tag: '01', t: 'Hogwarts Always', meta: 'Islands of Adventure · select nights', body: 'The castle face becomes a moving canvas. It runs a few minutes and hits you square in the chest. Check the calendar for which nights.' },
       { tag: '02', t: 'Celestial Park at dusk', meta: 'Epic Universe', body: 'Lit fountains and astronomy-themed gardens as the park turns to night.' },
-      { tag: '03', t: 'Music on the piazza', meta: 'Portofino Bay · evenings', body: 'Live music drifting over the harbor some evenings. Sit outside with a spritz and let time slow down.', check: true },
+      { tag: '03', t: 'Musica della Notte', meta: 'Portofino Bay · sunset', body: 'Live music on the harbor piazza around 7:30 most evenings, weather permitting. Sit outside with a spritz and let time slow down.' },
       { tag: '04', t: 'A sit-down show', meta: 'Universal Studios Florida', body: 'When legs and the baby need forty minutes of air conditioning, pick a stage show from the day’s list in the app.' }] },
     { type: 'cards', kicker: 'The rides she’ll fall for', title: 'The rides that write themselves into memory.', lede: 'Ones that leave marks on your heart, not your neck. Presented gently, because thrill is not really the point.', items: [
       { tag: 'Signature', t: 'Forbidden Journey', meta: 'Hogwarts Castle', body: 'You walk the inside of Hogwarts to get to it. Portraits, greenhouses, the headmaster’s office. Then you fly. Non-negotiable.' },
       { tag: 'Signature', t: 'Escape from Gringotts', meta: 'Diagon Alley', body: 'The marble lobby full of goblins at their desks, then a plunge into the vaults. Ride it twice.' },
       { tag: 'Signature', t: 'Battle at the Ministry', meta: 'Epic Universe', body: 'The newest one: down through the Floo and into the Ministry.' },
-      { tag: 'Hidden gem', t: 'Hogwarts Express', meta: 'King’s Cross ↔ Hogsmeade', body: 'A ride disguised as transit. Shadows on the corridor glass, the trolley, the dementors. Different each way. The baby can come too.', check: true },
-      { tag: 'Hidden gem', t: 'Flight of the Hippogriff', meta: 'Hogsmeade', body: 'The gentle coaster. The best view of the castle is from the top of the first hill.' }] },
+      { tag: 'Hidden gem', t: 'Hogwarts Express', meta: 'King’s Cross ↔ Hogsmeade', body: 'A ride disguised as transit. Shadows on the corridor glass, the trolley, the dementors. Different each way. No minimum height, so the baby can come too.', check: true },
+      { tag: 'Hidden gem', t: 'Flight of the Hippogriff', meta: 'Hogsmeade', body: 'The gentle coaster. The best view of the castle is from the top of the first hill. 36-inch minimum, so it’s a Child Swap.' }] },
     { type: 'letter', kicker: 'A note from the one who loves you', title: 'Staci —', from: 'From Quincy, with all the magic he can conjure', seal: 'huf', paras: [
       'I have watched you carry these books around for as long as I’ve known you. The dog-eared corners. The way you go quiet when the movies are on. The way your face does the thing it does when someone says the word “Butterbeer.”',
       'I couldn’t build you Hogwarts. But I could get us on a plane, and I could get you a wand from Ollivanders, and I could stand behind you while you press your palm to the brick wall and it opens.',
@@ -176,14 +185,14 @@ var WINGS = {
       'You’ll ride through London in a stroller, nap in Hogsmeade, and hear a dragon before you can say the word. Your first train will be a magic one. Someone will hand you a wand and you’ll try to eat it.',
       'This wing is the grown-ups’ plan for keeping you cool, fed, rested and close, so that they can each have their moment too.'], sign: 'Mom & Dad' },
     { type: 'tips', kicker: 'How the day works', title: 'The plan, with a baby along.', items: [
-      { t: 'Child Swap', body: 'On rides the baby can’t go on, tell the attendant at the entrance you need Child Swap. You queue together, one of you rides while the other waits with the baby in the swap area, then you trade without queuing again.', check: true },
-      { t: 'Baby care rooms', body: 'Each park has a quiet room for feeding and changing, usually near First Aid or Guest Services. Find it on the map in the app on arrival.', check: true },
-      { t: 'Strollers', body: 'Bring your own or rent one inside the gates. Stroller parking sits near each ride entrance; take valuables with you.', check: true },
+      { t: 'Child Swap', body: 'On rides the baby can’t go on, tell the attendant at the entrance you need Child Swap. You queue together, one of you rides while the other waits with the baby in the swap area, then you trade without queuing again.' },
+      { t: 'Nursing facilities', body: 'Universal calls them Nursing Facilities. Universal Studios: First Aid at Family Services. Islands of Adventure: First Aid inside Guest Services, right of the entrance. Epic Universe: the Family Care Center, right next to the Ministry of Magic land.' },
+      { t: 'Strollers', body: 'Bring your own, or rent one inside the gates for about $40 a day while they last. Stroller parking sits near each ride entrance; take valuables with you.' },
       { t: 'Heat and naps', body: 'May in Orlando is hot and storms often roll in mid-afternoon. Every park day in this plan has a midday hotel break. Shade, water, a fan clip and a sun hat.' },
       { t: 'Noise', body: 'The dragon, the castle show and fireworks are loud. Pack baby ear defenders.' },
-      { t: 'Tickets', body: 'Very young children have traditionally entered free. Confirm the current age rule when you buy tickets.', check: true }] },
+      { t: 'Tickets', body: 'Children 2 and under get in free and don’t need a ticket.' }] },
     { type: 'cards', kicker: 'What the baby can do', title: 'Magic at any height.', lede: 'No height requirement, no queue drama. Check each one in the app on the day.', items: [
-      { t: 'Hogwarts Express', meta: 'Both directions', body: 'A seated compartment with a show outside the window. A lap is a fine seat.', check: true },
+      { t: 'Hogwarts Express', meta: 'Both directions', body: 'A seated compartment with a show outside the window. No minimum height; ask the attendant about the baby riding on a lap.', check: true },
       { t: 'Ollivanders', meta: 'Wand ceremony', body: 'A short show in a dim, candlelit shop. Front of the group so they can see the light.', check: true },
       { t: 'The lands themselves', meta: 'Hogsmeade · Diagon · Paris', body: 'Snowy roofs, the dragon, the Knight Bus, shop windows that move. Most of the magic is free to look at.' },
       { t: 'Spell spots', meta: 'Interactive wands', body: 'Hold their hand on the wand. The world answers anyway.' }] },
