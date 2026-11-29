@@ -1,0 +1,434 @@
+{
+  "day1": {
+    "file": "assets/img/src/stock/day1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Portofino_Bay_Hotel,_Universal.JPG",
+    "author": "Miosotis Jade",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pulled": "2026-11-29",
+    "caption": "Pastel waterfront buildings of Loews Portofino Bay Hotel at dusk with a water taxi crossing the harbor."
+  },
+  "day2": {
+    "file": "assets/img/src/stock/day2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hogsmeade_(43334650981).jpg",
+    "author": "HarshLight from San Jose, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "Snow-capped rooftops and crooked chimneys of Hogsmeade at Islands of Adventure under a blue sky."
+  },
+  "day3": {
+    "file": "assets/img/src/stock/day3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Diagon_Alley14.jpg",
+    "author": "Eden, Janine and Jim",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "Diagon Alley street at Universal Studios Florida, lined with leaning shopfronts and the Gringotts dragon at the far end, with a crowd below."
+  },
+  "day4": {
+    "file": "assets/img/src/stock/day4.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Skylineof_Wizarding_World_Ministry_of_Magic_at_night.jpg",
+    "author": "Gfgbeach",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "The 1920s wizarding Paris street in the Ministry of Magic land at Epic Universe, lit up at night."
+  },
+  "day5": {
+    "file": "assets/img/src/stock/day5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hogsmeade_(Islands_of_Adventure)_Train_May_2023.JPG",
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "The red Hogwarts Express locomotive on display beside the Hogsmeade sign at Islands of Adventure."
+  },
+  "land-hogsmeade": {
+    "file": "assets/img/src/stock/land-hogsmeade.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wizarding_World_of_Harry_Potter_Castle.jpg",
+    "author": "Carlos Cruz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pulled": "2026-11-29",
+    "caption": "Hogwarts Castle on its rocky crag above the trees at Islands of Adventure on a clear day."
+  },
+  "land-diagon": {
+    "file": "assets/img/src/stock/land-diagon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Diagon_Alley2.jpg",
+    "author": "osseous from Oakland Park, U.S.A.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The Gringotts bank facade with the dragon perched on its dome in Diagon Alley."
+  },
+  "land-ministry": {
+    "file": "assets/img/src/stock/land-ministry.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wizarding_World_Ministry_of_Magic_portal_night.jpg",
+    "author": "Gfgbeach",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "The glowing portal entrance to the Ministry of Magic land at Epic Universe at night."
+  },
+  "fly": {
+    "file": "assets/img/src/stock/fly.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:In_flight_above_scattered_clouds_(Unsplash).jpg",
+    "author": "Harry Knight",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "An airliner wing seen from the cabin window above a layer of cloud under a blue sky."
+  },
+  "portofino-hotel": {
+    "file": "assets/img/src/stock/portofino-hotel.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Portofino_Bay_Hotel_at_Universal.jpeg",
+    "author": "Miosotis Jade",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pulled": "2026-11-29",
+    "caption": "Loews Portofino Bay Hotel's colorful buildings around the harbor with small fishing boats in daylight."
+  },
+  "portofino-harbor": {
+    "file": "assets/img/src/stock/portofino-harbor.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Portofino_Bay_Hotel.JPG",
+    "author": "Miosotis Jade",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pulled": "2026-11-29",
+    "caption": "The Portofino Bay hotel harbor and bell tower under a pink dusk sky, with boats moored along the piazza."
+  },
+  "mama-dellas": {
+    "file": "assets/img/src/stock/mama-dellas.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sausage_Pappardelle_-_Crocodile_Cafe_2024-08-20.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "A plate of pappardelle with sausage ragu on a wooden restaurant table."
+  },
+  "early-entry": {
+    "file": "assets/img/src/stock/early-entry.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pharos_Lighthouse_Universal_Orlando_(May_2023).jpg",
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "The Pharos lighthouse at the entrance of Islands of Adventure under a clear morning-blue sky."
+  },
+  "hagrids": {
+    "file": "assets/img/src/stock/hagrids.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hagrid%27s_Magical_Creatures_Motorbike_Adventure_9.jpg",
+    "author": "Jeremy Thompson",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "A motorbike-and-sidecar ride vehicle of Hagrid's Magical Creatures Motorbike Adventure in the station."
+  },
+  "forbidden-journey": {
+    "file": "assets/img/src/stock/forbidden-journey.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hogwarts_Castle_(15379458178).jpg",
+    "author": "Steven Miller",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "Hogwarts Castle seen from below with the winged-boar gate pillars at the Forbidden Journey entrance."
+  },
+  "ollivanders": {
+    "file": "assets/img/src/stock/ollivanders.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Wizarding_World_of_Harry_Potter_15.jpg",
+    "author": "Jeremy Thompson from United States of America",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "Floor-to-ceiling shelves stacked with wand boxes inside Ollivanders at Islands of Adventure."
+  },
+  "three-broomsticks": {
+    "file": "assets/img/src/stock/three-broomsticks.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wizarding_World_of_Harry_Potter_-_inside_the_Three_Broomsticks_(5014152146).jpg",
+    "author": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The timber-beamed interior and balconies of the Three Broomsticks in Hogsmeade, with diners below."
+  },
+  "pool": {
+    "file": "assets/img/src/stock/pool.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Portofino_Bay_02.JPG",
+    "author": "Miosotis Jade",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pulled": "2026-11-29",
+    "caption": "A pool at Loews Portofino Bay Hotel ringed by palms, loungers and folded umbrellas."
+  },
+  "hotel-dinner": {
+    "file": "assets/img/src/stock/hotel-dinner.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_well_garnished_pizza_(Unsplash).jpg",
+    "author": "David Nuescheler",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "A wood-fired pizza topped with arugula on a wooden board."
+  },
+  "castle-night": {
+    "file": "assets/img/src/stock/castle-night.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal-Islands-of-Adventure-Harry-Potter-Castle-8892i.jpg",
+    "author": "Loadmaster (David R. Tribble)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pulled": "2026-11-29",
+    "caption": "Hogwarts Castle at Islands of Adventure lit in purple and amber at night."
+  },
+  "london-waterfront": {
+    "file": "assets/img/src/stock/london-waterfront.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Knight_Bus_and_Eros_Fountain_at_Universal_Studios_Florida.JPG",
+    "author": "Eliedion",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pulled": "2026-11-29",
+    "caption": "The purple triple-decker Knight Bus parked beside the Eros fountain on the London waterfront at Universal Studios Florida."
+  },
+  "gringotts": {
+    "file": "assets/img/src/stock/gringotts.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_Gringotts_(42428028835).jpg",
+    "author": "HarshLight",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "A goblin teller at his desk beneath a crystal chandelier in the Gringotts bank lobby."
+  },
+  "knockturn": {
+    "file": "assets/img/src/stock/knockturn.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Knockturn_Alley_(41522229560).jpg",
+    "author": "HarshLight from San Jose, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "A dark Knockturn Alley shopfront, Markus Scarrs tattoo parlour, with lamplit windows."
+  },
+  "leaky-cauldron": {
+    "file": "assets/img/src/stock/leaky-cauldron.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Leaky_Cauldron_(29464775458).jpg",
+    "author": "HarshLight from San Jose, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The Leaky Cauldron's high-raftered dining hall lit by iron chandeliers."
+  },
+  "hogwarts-express": {
+    "file": "assets/img/src/stock/hogwarts-express.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal_Orlando_Kings_Cross_at_Night.jpg",
+    "author": "Rain0975",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The Hogwarts Express steaming at Platform 9 3/4 inside King's Cross Station at Universal Studios Florida, with passengers waiting."
+  },
+  "dragon": {
+    "file": "assets/img/src/stock/dragon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gringotts_Dragon_(29464780348).jpg",
+    "author": "HarshLight from San Jose, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The Gringotts dragon over Diagon Alley at night with a burst of fire at its mouth."
+  },
+  "toothsome": {
+    "file": "assets/img/src/stock/toothsome.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Toothsome_Chocolate_Emporium_02.jpg",
+    "author": "Farragutful",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pulled": "2026-11-29",
+    "caption": "The steampunk factory facade and smokestacks of Toothsome Chocolate Emporium at CityWalk Orlando."
+  },
+  "epic-entrance": {
+    "file": "assets/img/src/stock/epic-entrance.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chronos_Tower_Front_Epic_Universe.jpg",
+    "author": "Gfgbeach",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "The Chronos tower and entry arch at the front gate of Epic Universe."
+  },
+  "battle-ministry": {
+    "file": "assets/img/src/stock/battle-ministry.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ministry_of_Magic_Universal_Epic_Universe.jpg",
+    "author": "Martin Lewison",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The Ministry of Magic atrium with its golden statue and tiled arch, at the Battle at the Ministry attraction in Epic Universe."
+  },
+  "place-cachee": {
+    "file": "assets/img/src/stock/place-cachee.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ministry_of_Magic_Metrofloo,_The_Wizarding_World_of_Harry_Potter.jpg",
+    "author": "Martin Lewison",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "An Art Nouveau Paris facade with wrought-iron balconies above the Metrofloo entrance in the Ministry of Magic land, Epic Universe."
+  },
+  "cirque-arcanus": {
+    "file": "assets/img/src/stock/cirque-arcanus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Preshow_tent_Le_Cirque_Arcanus_Epic_Universe.jpg",
+    "author": "Gfgbeach",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "The Le Cirque Arcanus pre-show tent with its marquee and string lights at Epic Universe."
+  },
+  "quiet-hour": {
+    "file": "assets/img/src/stock/quiet-hour.jpg",
+    "source": "https://unsplash.com/photos/a-stroller-sits-on-a-patterned-patio-near-a-bench-7wJD5iCfHJE",
+    "author": "Ruben Mavarez",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "pulled": "2026-11-29",
+    "caption": "A covered baby stroller parked beside a stone bench and climbing plants in a sunlit courtyard."
+  },
+  "other-world": {
+    "file": "assets/img/src/stock/other-world.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Super_Nintendo_World,_Epic_Universe,_Orlando,_Fl%C3%B3rida.jpg",
+    "author": "Brunnofernando",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "pulled": "2026-11-29",
+    "caption": "Super Nintendo World at Epic Universe seen from above, with Bowser's castle and Mushroom Kingdom scenery."
+  },
+  "celestial-park": {
+    "file": "assets/img/src/stock/celestial-park.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Constellation_Carousel.jpg",
+    "author": "Gfgbeach",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "Celestial Park at Epic Universe with the Constellation Carousel dome, fountains and gardens in daylight."
+  },
+  "breakfast": {
+    "file": "assets/img/src/stock/breakfast.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Breakfast_on_a_table_(Unsplash).jpg",
+    "author": "Katerina Pavlickova",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "A cappuccino and a croissant on an outdoor cafe table in soft morning light."
+  },
+  "checkout": {
+    "file": "assets/img/src/stock/checkout.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Stack_of_luggages_(Unsplash).jpg",
+    "author": "Erwan Hesry",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "A stack of vintage leather suitcases with old travel stickers."
+  },
+  "butterbeer": {
+    "file": "assets/img/src/stock/butterbeer.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wizarding_World_of_Harry_Potter_-_a_toast_to_the_giant_Butterbeer_cart_keg_(5014304402).jpg",
+    "author": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "A hand raises a cup of Butterbeer in front of the red Butterbeer barrel cart in Hogsmeade."
+  },
+  "owl-post": {
+    "file": "assets/img/src/stock/owl-post.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wizarding_World_of_Harry_Potter_-_Owl_Post_(5013548881).jpg",
+    "author": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The lamplit bay window of the Owl Post in Hogsmeade, filled with parcels."
+  },
+  "fly-home": {
+    "file": "assets/img/src/stock/fly-home.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_from_a_plane_(Unsplash).jpg",
+    "author": "Paul-Vincent Roll",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "pulled": "2026-11-29",
+    "caption": "An airplane wing glowing orange and pink at sunset, seen from the window."
+  },
+  "borgin-burkes": {
+    "file": "assets/img/src/stock/borgin-burkes.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Borgin_%26_Burkes_(42614353544).jpg",
+    "author": "HarshLight from San Jose, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The Borgin and Burkes shopfront in Knockturn Alley with glowing windows full of dark curiosities."
+  },
+  "shopfronts": {
+    "file": "assets/img/src/stock/shopfronts.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wiseacre%27s_Wizarding_Equipment_Diagon_Alley.JPG",
+    "author": "Eliedion",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pulled": "2026-11-29",
+    "caption": "A giant brass armillary sphere and gold stars under the night-sky ceiling of Wiseacre's Wizarding Equipment in Diagon Alley."
+  },
+  "spell-spot": {
+    "file": "assets/img/src/stock/spell-spot.jpg",
+    "source": "https://unsplash.com/photos/person-holding-wand-on-top-of-bowl-3n7DdlkMfEg",
+    "author": "Artem Maltsev",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "pulled": "2026-11-29",
+    "caption": "A robed hand points a wooden wand over a smoking cauldron surrounded by candles and open books."
+  },
+  "hogs-head": {
+    "file": "assets/img/src/stock/hogs-head.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wizarding_World_of_Harry_Potter_-_behind_the_bar_at_the_Hog%27s_Head_pub_(5014156268).jpg",
+    "author": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The mounted hog's head above Butterbeer barrels behind the bar at the Hog's Head pub."
+  },
+  "florean": {
+    "file": "assets/img/src/stock/florean.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Florean_Fortescue%27s_Ice-Cream_Parlour_(42428013165).jpg",
+    "author": "HarshLight from San Jose, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The Florean Fortescue's Ice-Cream Parlour building in Diagon Alley with a giant ice-cream cone on its corner."
+  },
+  "weasleys": {
+    "file": "assets/img/src/stock/weasleys.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Diagon_Alley1.jpg",
+    "author": "osseous from Oakland Park, U.S.A.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The orange Weasleys' Wizard Wheezes storefront in Diagon Alley with its giant figure lifting a top hat."
+  },
+  "madam-malkins": {
+    "file": "assets/img/src/stock/madam-malkins.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wizarding_World_of_Harry_Potter_-_Dervish_and_Banges_window_-_robes_and_scarves_(5013548837).jpg",
+    "author": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "Hogwarts house robes and scarves displayed in a Hogsmeade shop window (Dervish and Banges, not Madam Malkin's)."
+  },
+  "hippogriff": {
+    "file": "assets/img/src/stock/hippogriff.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Flight_of_the_Hippogriff_at_Islands_of_Adventure.jpg",
+    "author": "popculturegeek.com from Los Angeles, CA, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "pulled": "2026-11-29",
+    "caption": "The wicker coaster train of Flight of the Hippogriff climbing the lift hill past Buckbeak in his nest."
+  },
+  "stroller": {
+    "file": "assets/img/src/stock/stroller.jpg",
+    "source": "https://unsplash.com/photos/woman-pushing-babys-stroller-on-parking-area-xy3iffqI4L0",
+    "author": "Mulberry Digital",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "pulled": "2026-11-29",
+    "caption": "A woman pushes a stroller across sunlit pavement, seen from the side in strong backlight."
+  }
+}

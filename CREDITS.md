@@ -1,9 +1,15 @@
 # Credits
 
-## Illustrations
-All eight plates in `assets/img/` are original artwork generated for this app with Google Gemini on 2026-11-29
-from the prompts in `design/image-prompts.md`. No characters, actor likenesses, film stills, crests, logos or
-park photographs were used. Originals are in `assets/img/src/`.
+## Pictures
+Every picture the app shows is listed in `assets/img/credits.json` with its source page, author, license and the
+date it was pulled; the Gallery reads its credit lines from that file.
+
+- **Photographs (48):** Wikimedia Commons (45: CC BY, CC BY-SA and CC0 files, each license re-checked against the
+  Commons API on 2026-11-29) and Unsplash (3, Unsplash License). Originals in `assets/img/src/stock/`. Shown in the
+  app with a sepia tone and a cropped frame (changes permitted by all of these licenses). Nothing was taken from
+  Universal, Warner Bros, fan sites, news sites or Google Images.
+- **Art (28):** generated with Google Gemini from the prompts in `design/image-prompts.md`; no characters, actor
+  likenesses, film stills, crests or logos. Originals and captures in `assets/img/src/gemini/`.
 
 ## Crests and icon
 The house crests, the unsorted crest and the 9¾ wax-seal icon are original SVG/CSS drawings made for this app.
@@ -12,9 +18,6 @@ The house crests, the unsorted crest and the 9¾ wax-seal icon are original SVG/
 - Almendra — Ana Sanfelippo
 - Crimson Pro — Jacques Le Bailly
 - Homemade Apple — Font Diner
-
-## Photographs
-None. (The five uncredited photos from v1 were removed.)
 
 ## Facts
 Park facts verified 2026-11-29 against universalorlando.com; sources per fact in `design/facts-verified.md`.
