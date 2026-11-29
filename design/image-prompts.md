@@ -41,3 +41,60 @@ All generated 2026-11-29 in one Gemini chat (Q's account, "Pro" plan; model pick
 | baby | first try had legible lettering on a book spine → regenerated once with "no books and no writing"; kept | src/baby-nursery.jpg |
 
 Web copies: WebP q66, 1000×671 px, 87–141 KB each (first pass at 1300–1600 px cost Lighthouse 8–13 points; the plates display ~350 pt wide, so 1000 px stays sharp).
+
+
+## Pass 2 — one art version per slot (prompts #9–#51)
+Plates #1–#8 are the originals above (day1–day5, quincy, staci, baby). Same style lock. Machine copy: `assets/img/src/gemini/prompts.json`.
+Status column: queued → done / regenerated / dropped.
+
+| # | slot | prompt (after the style lock) | status |
+|---|---|---|---|
+| 9 | land-hogsmeade | A vast many-towered castle on a rocky crag above a dark lake and pine forest, wide daytime view from across the water. | done (screen capture) |
+| 10 | land-diagon | A grand white marble wizarding bank with crooked columns at the end of a cobbled street, a pale dragon coiled on its domed roof. | done (screen capture) |
+| 11 | land-ministry | A monumental Art Deco ministry atrium with dark green glazed tiles, golden arches and rows of tall fireplaces glowing green. | done (screen capture) |
+| 12 | fly | View from an aeroplane window over a sea of morning clouds, the wing tip catching the sun. | done (screen capture) |
+| 13 | portofino-hotel | A grand pastel Italian waterfront hotel with shuttered windows and terracotta roofs around a small harbour, bright midday. | done (screen capture) |
+| 14 | portofino-harbor | A harbourside piazza at sunset, café tables and strings of lanterns, small boats rocking on golden water. | done (screen capture) |
+| 15 | mama-dellas | A cosy trattoria table: a wide bowl of hand-rolled pasta, a carafe of red wine, a candle, patterned wallpaper behind. | done (screen capture) |
+| 16 | early-entry | Tall iron park gates beside a stone lighthouse at first light, lamps still lit, an empty path leading in. | done (screen capture) |
+| 17 | hagrids | An old enchanted motorbike with a sidecar parked beside mossy castle ruins at the edge of a dark forest. | done (screen capture) |
+| 18 | forbidden-journey | Looking up at towering castle gates flanked by stone pillars topped with winged boars, the castle rising steeply behind. | done (screen capture) |
+| 19 | ollivanders | The inside of a narrow wand shop: thousands of slim boxes stacked floor to ceiling, a rolling ladder, one lamp on a dusty counter. | done (screen capture) |
+| 20 | three-broomsticks | A timber-beamed country inn hall with iron chandeliers, long tables and three broomsticks crossed above a great fireplace. | done (screen capture) |
+| 21 | pool | A quiet resort swimming pool edged with striped umbrellas and cypress trees in drowsy afternoon sun. | done (screen capture) |
+| 22 | hotel-dinner | A wood-fired pizza on a wooden board on an outdoor table in an Italian piazza at early evening. | done (screen capture) |
+| 23 | castle-night | A great castle at night, its towers washed in coloured light and sparks, seen from a village street below. | done (screen capture) |
+| 24 | london-waterfront | A tall, narrow, purple triple-decker bus parked on a foggy London street beside Georgian townhouses and a gas lamp. | done (screen capture) |
+| 25 | gringotts | A long marble banking hall under huge crystal chandeliers, high clerks' desks down both sides with brass scales and ledgers. | done (screen capture) |
+| 26 | knockturn | A dark, narrow alley of sinister shops under a permanent night sky, crooked lanterns, a hanging sign shaped like a skeletal hand. | done (screen capture) |
+| 27 | leaky-cauldron | A shabby, welcoming old pub interior with a huge fireplace, blackened beams and a cauldron-shaped sign by the door. | done (screen capture) |
+| 28 | hogwarts-express | A red steam locomotive waiting at a brick railway platform under an iron-and-glass roof, steam curling round a luggage trolley. | done (screen capture) |
+| 29 | dragon | A pale dragon on a bank rooftop breathing a plume of fire into the dusk above a crooked street. | queued — Gemini limit reached 2026-11-29 |
+| 30 | toothsome | A fantastical steampunk chocolate factory with tall brass smokestacks and riveted pipes beside a canal at twilight. | queued — Gemini limit reached 2026-11-29 |
+| 31 | epic-entrance | A monumental celestial gateway tower of brass rings and astrolabe gears at the entrance to a great garden park, dawn. | queued — Gemini limit reached 2026-11-29 |
+| 32 | battle-ministry | A row of tall arched fireplaces burning with green flame in a vast dark-tiled government hall, a brass lift cage beyond. | queued — Gemini limit reached 2026-11-29 |
+| 33 | place-cachee | A hidden Paris square in the 1920s: striped café awnings, wrought-iron balconies, a Métro-style entrance arch and a circus poster column without text. | queued — Gemini limit reached 2026-11-29 |
+| 34 | cirque-arcanus | A magical circus big top striped in midnight blue and gold, lanterns strung outside, the silhouette of a great bird above. | queued — Gemini limit reached 2026-11-29 |
+| 35 | quiet-hour | A pram parked in dappled shade under plane trees beside a park bench, a blanket and a picnic basket. | queued — Gemini limit reached 2026-11-29 |
+| 36 | other-world | A Viking village of carved wooden longhouses on sea cliffs with small dragons wheeling in the sky. | queued — Gemini limit reached 2026-11-29 |
+| 37 | celestial-park | Illuminated fountains and star-patterned gardens at dusk, a great carousel of constellations glowing in the distance. | queued — Gemini limit reached 2026-11-29 |
+| 38 | breakfast | A small café table in morning light: two espresso cups, a basket of pastries, a folded newspaper without text, harbour behind. | queued — Gemini limit reached 2026-11-29 |
+| 39 | checkout | Worn leather trunks and suitcases stacked on a brass hotel luggage cart in a marble lobby. | queued — Gemini limit reached 2026-11-29 |
+| 40 | butterbeer | A frothy mug of golden butterscotch drink on a barrel-top beside a red wooden street cart. | queued — Gemini limit reached 2026-11-29 |
+| 41 | owl-post | A village post office with owls roosting in the rafters, pigeonholes of parcels and a brass stamp on the counter. | queued — Gemini limit reached 2026-11-29 |
+| 42 | fly-home | An aeroplane wing against a deep orange sunset above the clouds, seen from the window. | queued — Gemini limit reached 2026-11-29 |
+| 43 | borgin-burkes | A dim curiosity shop of dark antiques: a tall black lacquered cabinet, skulls, a withered hand on a cushion, dusty glass cases. | queued — Gemini limit reached 2026-11-29 |
+| 44 | shopfronts | Crooked wizarding shop windows: brass telescopes and globes in one, self-writing quills and ink bottles in the next. | queued — Gemini limit reached 2026-11-29 |
+| 45 | spell-spot | A hand holding a slender wooden wand, pointing at a shop window where a feather floats; a brass medallion set in the cobbles. | queued — Gemini limit reached 2026-11-29 |
+| 46 | hogs-head | A rough village tavern bar with a boar's head mounted behind it, barrels, pewter tankards and a single lantern. | queued — Gemini limit reached 2026-11-29 |
+| 47 | florean | A cheerful ice-cream parlour with a striped awning and a tall swirled cone on the counter. | queued — Gemini limit reached 2026-11-29 |
+| 48 | weasleys | A riotous orange joke-shop front several storeys tall, its windows crammed with fireworks, tricks and toys, a top hat tipping on the roof. | queued — Gemini limit reached 2026-11-29 |
+| 49 | madam-malkins | A robe-maker's shop: dark robes on wooden mannequins, bolts of cloth, striped scarves and a tape measure floating in mid-air. | queued — Gemini limit reached 2026-11-29 |
+| 50 | hippogriff | A proud hippogriff, half eagle and half horse, standing in a pumpkin patch beside a small round stone hut. | queued — Gemini limit reached 2026-11-29 |
+| 51 | stroller | A parent seen from behind pushing a pram along a cobbled village street towards a distant castle. | queued — Gemini limit reached 2026-11-29 |
+
+### Pass 2 log (2026-11-29)
+- Done: 20 of 43 (#9–#28), none rejected, none regenerated. With the 8 original plates, 28 of 51 slots have art.
+- Stopped at #29 (dragon): Gemini said "I can create more images as soon as your limit resets. Check your usage in Settings." Banner: limit resets 7:28 PM. 23 prompts stay queued above.
+- Chrome blocked Gemini downloads after scripted clicks, so #9–#28 were saved as screen captures (1038×681, inside the paper border) rather than full-size originals. Full-size versions remain in the Gemini chat "Castle on a Crag".
+- No stock photo was uploaded to Gemini as a reference; every prompt was written from the scene description.
