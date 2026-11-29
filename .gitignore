@@ -1,3 +1,4 @@
 .DS_Store
 icongen.html
 *.log
+tests/node_modules/

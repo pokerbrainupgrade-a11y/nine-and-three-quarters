@@ -1,0 +1,118 @@
+{
+  "at": "2026-11-29T22:27:22.169Z",
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "name": "console clean · iphone",
+      "catches": "JS errors or 404s on any screen",
+      "ok": true,
+      "detail": {
+        "errs": [],
+        "rendered": true
+      }
+    },
+    {
+      "name": "console clean · desktop",
+      "catches": "JS errors or 404s on any screen",
+      "ok": true,
+      "detail": {
+        "errs": [],
+        "rendered": true
+      }
+    },
+    {
+      "name": "data survives reload",
+      "catches": "check-offs / tracker ticks / dates not persisted",
+      "ok": true,
+      "detail": {
+        "stop": "true",
+        "trk": "true",
+        "date": "2027-05-14"
+      }
+    },
+    {
+      "name": "old tracker data migrates",
+      "catches": "storage key change drops saved ticks",
+      "ok": true,
+      "detail": {
+        "got": [
+          "true",
+          "true",
+          "true",
+          "true",
+          "true",
+          "false"
+        ],
+        "stored": "1001"
+      }
+    },
+    {
+      "name": "today = Day 2 at 20:00 Phoenix May 15",
+      "catches": "wrong trip day near midnight in park time",
+      "ok": true,
+      "detail": {
+        "day": "2",
+        "nowNext": 1
+      }
+    },
+    {
+      "name": "today = Day 3 at 23:59 Phoenix May 15",
+      "catches": "wrong trip day near midnight in park time",
+      "ok": true,
+      "detail": {
+        "day": "3",
+        "nowNext": 1
+      }
+    },
+    {
+      "name": "today = Day 3 at 00:01 Phoenix May 16",
+      "catches": "wrong trip day near midnight in park time",
+      "ok": true,
+      "detail": {
+        "day": "3",
+        "nowNext": 1
+      }
+    },
+    {
+      "name": "countdown consistent + park-time",
+      "catches": "Today and Trackers disagree, or count in Phoenix days",
+      "ok": true,
+      "detail": {
+        "today": "3",
+        "trackers": "3"
+      }
+    },
+    {
+      "name": "reduced motion = no animation",
+      "catches": "motion ignores prefers-reduced-motion",
+      "ok": true,
+      "detail": {
+        "bad": {},
+        "arrivalShown": 0
+      }
+    },
+    {
+      "name": "arrival once per session, skippable",
+      "catches": "barrier transition unskippable or shown every load",
+      "ok": true,
+      "detail": {
+        "shown": 1,
+        "gone": 0,
+        "again": 0
+      }
+    },
+    {
+      "name": "tap targets ≥ 44px",
+      "catches": "controls too small to hit in the park",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "works offline after first visit",
+      "catches": "no signal in the park = blank app or broken images",
+      "ok": true,
+      "detail": {}
+    }
+  ]
+}

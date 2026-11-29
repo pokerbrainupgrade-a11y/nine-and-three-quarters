@@ -1,0 +1,7 @@
+{
+  "name": "n34-tests",
+  "private": true,
+  "description": "Playwright + Lighthouse checks for Nine & Three-Quarters. Not shipped; the app itself has no build.",
+  "scripts": { "test": "node e2e.js", "lighthouse": "node lighthouse.js" },
+  "devDependencies": { "playwright": "1.65.1" }
+}
