@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const tag = process.argv[2] || 'v1', outRoot = path.resolve(ROOT, process.argv[3] || 'design/iterations'), filter = process.argv[4];
 const flat = outRoot.endsWith('final');
 const PORT = 8131, BASE = `http://127.0.0.1:${PORT}/`;
-const STATE = { v: 2, start: '2027-05-14', checks: { 'd1-fly': 1, 'd1-hotel': 1, 'd1-harbour': 1, 'd1-dinner': 1, 'd2-epa': 1, 'd2-hagrid': 1, 'd2-fj': 1 }, trk: { bb: [1, 1, 0, 0], worlds: [1, 0, 0], spells: [1, 0, 1, 0, 0, 0], eggs: [0, 0, 0, 0, 0, 0], baby: [1, 0, 0, 0, 0, 0] }, sound: false };
+const STATE = { v: 2, start: '2027-05-14', checks: { 'd1-fly': 1, 'd1-hotel': 1, 'd1-harbor': 1, 'd1-dinner': 1, 'd2-epa': 1, 'd2-hagrid': 1, 'd2-fj': 1 }, trk: { bb: [1, 1, 0, 0], worlds: [1, 0, 0], spells: [1, 0, 1, 0, 0, 0], eggs: [0, 0, 0, 0, 0, 0], baby: [1, 0, 0, 0, 0, 0] }, sound: false };
 const SCREENS = [
   ['today-during', '#/today', { preview: { day: 2, mins: 620 } }],
   ['today-before', '#/today', { clock: '2027-04-20T12:00:00-07:00' }],

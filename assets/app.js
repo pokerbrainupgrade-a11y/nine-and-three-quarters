@@ -84,7 +84,7 @@ function crest(house, size) {
 }
 function plate(id, cap) {
   var p = PLATES[id]; if (!p) return '';
-  return '<figure class="plate"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" width="1600" height="1067" loading="lazy" decoding="async"><figcaption>' + esc(cap || p.alt) + '</figcaption></figure>';
+  return '<figure class="plate"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" width="' + (p.w || 1600) + '" height="' + (p.h || 1067) + '" loading="lazy" decoding="async"><figcaption>' + esc(cap || p.alt) + '</figcaption></figure>';
 }
 function checkTag(x) { return x && x.check ? '<span class="check-tag">Check before trip</span>' : ''; }
 function top(back, label) { return '<div class="top"><a class="back" href="' + back + '">‹ ' + esc(label) + '</a></div>'; }
@@ -323,7 +323,9 @@ var magic = (function () {
   function inks() {
     if (io) io.disconnect(); if (rm() || !('IntersectionObserver' in window)) return;
     io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('#view .ink').forEach(function (n) { io.observe(n); });
+    // Headings already on screen when the page opens are shown at once (they're what you came to read);
+    // the ink writes itself only into headings you scroll down to.
+    document.querySelectorAll('#view .ink').forEach(function (n) { if (n.getBoundingClientRect().top < window.innerHeight) return; io.observe(n); });
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && document.getElementById('dust')) dust(); });
   var first = true, dt = 0;

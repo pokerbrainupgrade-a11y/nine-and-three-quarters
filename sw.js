@@ -4,12 +4,19 @@
    Fonts and images: cache first. Everything in SHELL is stored on first visit, so the app works with no signal. */
 var VERSION = 'n34-v2.0.0';
 var SHELL = [
-  './', './index.html', './app.js', './assets/data.js', './assets/app.css', './manifest.webmanifest',
+  './', './index.html', './assets/app.js', './assets/data.js', './assets/app.css', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './assets/fonts/almendra-400-normal.woff2', './assets/fonts/almendra-400-italic.woff2', './assets/fonts/almendra-700-normal.woff2',
   './assets/fonts/crimson-pro-400-normal.woff2', './assets/fonts/crimson-pro-400-italic.woff2', './assets/fonts/crimson-pro-500-normal.woff2',
-  './assets/fonts/crimson-pro-600-normal.woff2', './assets/fonts/homemade-apple-400-normal.woff2'
-  /* IMAGES */
+  './assets/fonts/crimson-pro-600-normal.woff2', './assets/fonts/homemade-apple-400-normal.woff2',
+  './assets/img/day1-harbor.webp',
+  './assets/img/day2-village.webp',
+  './assets/img/day3-alley.webp',
+  './assets/img/day4-paris.webp',
+  './assets/img/day5-train.webp',
+  './assets/img/quincy-library.webp',
+  './assets/img/staci-common.webp',
+  './assets/img/baby-nursery.webp'
 ];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
