@@ -1,74 +1,39 @@
-/* Nine & Three-Quarters — service worker (offline app shell, cache-first). */
-var CACHE = 'hogwarts-companion-v1';
-var ASSETS = [
-  "./",
-  "./index.html",
-  "./app.js",
-  "./manifest.webmanifest",
-  "./assets/fonts.css",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png",
-  "./icons/favicon-32.png",
-  "./assets/fonts/bodoni-moda-400-italic.woff2",
-  "./assets/fonts/bodoni-moda-400-normal.woff2",
-  "./assets/fonts/bodoni-moda-500-normal.woff2",
-  "./assets/fonts/bodoni-moda-700-normal.woff2",
-  "./assets/fonts/bodoni-moda-900-normal.woff2",
-  "./assets/fonts/caveat-400-normal.woff2",
-  "./assets/fonts/caveat-500-normal.woff2",
-  "./assets/fonts/caveat-600-normal.woff2",
-  "./assets/fonts/cinzel-400-normal.woff2",
-  "./assets/fonts/cinzel-500-normal.woff2",
-  "./assets/fonts/cinzel-600-normal.woff2",
-  "./assets/fonts/cinzel-700-normal.woff2",
-  "./assets/fonts/cinzel-900-normal.woff2",
-  "./assets/fonts/cormorant-garamond-300-italic.woff2",
-  "./assets/fonts/cormorant-garamond-300-normal.woff2",
-  "./assets/fonts/cormorant-garamond-400-italic.woff2",
-  "./assets/fonts/cormorant-garamond-400-normal.woff2",
-  "./assets/fonts/cormorant-garamond-500-italic.woff2",
-  "./assets/fonts/cormorant-garamond-500-normal.woff2",
-  "./assets/fonts/cormorant-garamond-600-normal.woff2",
-  "./assets/fonts/eb-garamond-400-italic.woff2",
-  "./assets/fonts/eb-garamond-400-normal.woff2",
-  "./assets/fonts/eb-garamond-500-normal.woff2",
-  "./assets/img/castle-a.jpg",
-  "./assets/img/castle-b.jpg",
-  "./assets/img/harbor.jpg",
-  "./assets/img/london.jpg",
-  "./assets/img/paris.jpg"
+/* Nine & Three-Quarters — service worker.
+   Bump VERSION on every release: a new name makes phones install the new files and drop the old cache.
+   Pages: network first, cache fallback. Code (js/css/json): served from cache, refreshed in the background.
+   Fonts and images: cache first. Everything in SHELL is stored on first visit, so the app works with no signal. */
+var VERSION = 'n34-v2.0.0';
+var SHELL = [
+  './', './index.html', './app.js', './assets/data.js', './assets/app.css', './manifest.webmanifest',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
+  './assets/fonts/almendra-400-normal.woff2', './assets/fonts/almendra-400-italic.woff2', './assets/fonts/almendra-700-normal.woff2',
+  './assets/fonts/crimson-pro-400-normal.woff2', './assets/fonts/crimson-pro-400-italic.woff2', './assets/fonts/crimson-pro-500-normal.woff2',
+  './assets/fonts/crimson-pro-600-normal.woff2', './assets/fonts/homemade-apple-400-normal.woff2'
+  /* IMAGES */
 ];
-self.addEventListener('install', function(e){
+self.addEventListener('install', function (e) {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }));
+  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }));
 });
-self.addEventListener('activate', function(e){
-  e.waitUntil(
-    caches.keys().then(function(keys){
-      return Promise.all(keys.map(function(k){ if(k!==CACHE) return caches.delete(k); }));
-    }).then(function(){ return self.clients.claim(); })
-  );
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.map(function (k) { if (k !== VERSION) return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
 });
-self.addEventListener('fetch', function(e){
-  var req = e.request;
-  if(req.method !== 'GET') return;
-  if(req.mode === 'navigate'){
-    e.respondWith(
-      fetch(req).catch(function(){ return caches.match('./index.html').then(function(r){ return r || caches.match('./'); }); })
-    );
+function put(req, res) { if (res && res.ok && res.type === 'basic') { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); } return res; }
+self.addEventListener('fetch', function (e) {
+  var req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(function (r) { return put(new Request('./index.html'), r); }).catch(function () { return caches.match('./index.html'); }));
     return;
   }
-  e.respondWith(
-    caches.match(req).then(function(cached){
-      if(cached) return cached;
-      return fetch(req).then(function(res){
-        if(res && res.status === 200 && res.type === 'basic'){
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put(req, copy); });
-        }
-        return res;
-      }).catch(function(){ return cached; });
-    })
-  );
+  if (/\.(js|css|webmanifest|json)$/.test(url.pathname)) {
+    e.respondWith(caches.match(req).then(function (hit) {
+      var net = fetch(req).then(function (r) { return put(req, r); }).catch(function () { return hit; });
+      return hit || net;
+    }));
+    return;
+  }
+  e.respondWith(caches.match(req).then(function (hit) { return hit || fetch(req).then(function (r) { return put(req, r); }); }));
 });

@@ -1,18 +1,17 @@
 {
   "name": "Nine & Three-Quarters",
-  "short_name": "Hogwarts",
-  "description": "A Hogwarts companion for Quincy & Staci — Universal Orlando, May 14–18, 2027.",
-  "start_url": "./",
+  "short_name": "Nine & ¾",
+  "description": "A Wizarding World field book for Quincy, Staci and the baby — Universal Orlando.",
+  "start_url": "./#/today",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#131518",
-  "theme_color": "#131518",
+  "background_color": "#f1e6cc",
+  "theme_color": "#e8d9b6",
   "lang": "en-US",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
