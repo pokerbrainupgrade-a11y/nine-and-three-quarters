@@ -1,0 +1,50 @@
+{
+  "at": "2026-11-29T22:30:20.346Z",
+  "rows": [
+    {
+      "page": "#/today",
+      "performance": 92,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcp": "3.0 s",
+      "a11yIssues": [],
+      "ok": true
+    },
+    {
+      "page": "#/day/2",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcp": "2.9 s",
+      "a11yIssues": [],
+      "ok": true
+    },
+    {
+      "page": "#/wing/staci",
+      "performance": 91,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcp": "3.0 s",
+      "a11yIssues": [],
+      "ok": true
+    },
+    {
+      "page": "#/trackers",
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcp": "2.9 s",
+      "a11yIssues": [],
+      "ok": true
+    },
+    {
+      "page": "#/settings",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcp": "2.9 s",
+      "a11yIssues": [],
+      "ok": true
+    }
+  ]
+}

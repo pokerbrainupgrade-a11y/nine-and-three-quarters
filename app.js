@@ -160,7 +160,7 @@ function dayHTML(id) {
   d.stops.forEach(function (s) {
     var on = !!S.checks[s.id], cur = live && nn.cur && nn.cur.id === s.id;
     h += '<div class="st' + (on ? ' done' : '') + (cur ? ' cur' : '') + '" data-stop="' + s.id + '"><button type="button" class="bx" data-act="check" data-id="' + s.id + '" aria-pressed="' + on + '" aria-label="Done: ' + esc(s.title) + '">' + BOX + '</button>'
-      + '<div><div class="tm">' + esc(s.time) + (cur ? '<span class="nowmark">now!</span>' : '') + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.note) + '</p>'
+      + '<div><div class="tm">' + esc(s.time) + (cur ? '<span class="nowmark">now!</span>' : '') + '</div><h2 class="sh">' + esc(s.title) + '</h2><p>' + esc(s.note) + '</p>'
       + '<div class="tags">' + (s.tags || []).map(function (t) { return '<span class="tg' + (t === 'Signature' ? ' sig' : '') + '">' + esc(t) + '</span>'; }).join('') + checkTag(s) + '</div></div></div>';
   });
   h += '</div><div class="pager">' + (id > 1 ? '<a href="#/day/' + (id - 1) + '"><span>‹ Chapter ' + DAYS[id - 2].n + '</span><b>' + esc(DAYS[id - 2].name) + '</b></a>' : '<span></span>')
@@ -326,13 +326,18 @@ var magic = (function () {
     document.querySelectorAll('#view .ink').forEach(function (n) { io.observe(n); });
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && document.getElementById('dust')) dust(); });
-  return { after: function (r) { inks(); if (r === 'today') dust(); else stop(); }, running: function () { return !!raf; } };
+  var first = true, dt = 0;
+  return { after: function (r) {
+    inks(); clearTimeout(dt); stop();
+    if (r !== 'today') return;
+    if (first) { first = false; dt = setTimeout(dust, 1200); } else dust(); // let the first paint finish before the dust starts
+  }, running: function () { return !!raf; } };
 })();
 
 /* ---------- arrival: through the barrier, once per session, skippable ---------- */
 function arrival() {
   var seen = false; try { seen = sessionStorage.getItem('n34-arrived') === '1'; sessionStorage.setItem('n34-arrived', '1'); } catch (e) {}
-  if (seen || rm()) return;
+  if (seen || rm() || /[?&]noarrive=1/.test(location.search)) return;
   var el = document.createElement('div'); el.id = 'arrival'; el.setAttribute('data-testid', 'arrival'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Step through the barrier (tap to skip)');
   el.innerHTML = '<div class="half"></div><div class="half"></div><div class="msg"><b>Platform<br>Nine &amp;<br>Three-Quarters</b><span>Walk straight at the wall. Don’t stop.</span></div>';
   document.body.appendChild(el);

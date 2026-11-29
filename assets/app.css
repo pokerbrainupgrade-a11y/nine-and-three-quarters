@@ -122,12 +122,12 @@ p{margin:0}
 .bx .tick{stroke-dasharray:34;stroke-dashoffset:34}
 .bx[aria-pressed="true"] .tick{stroke-dashoffset:0}
 .st .tm{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sepia);font-weight:500}
-.st h3{font-size:21px;line-height:1.12;margin-top:2px}
+.st .sh{font-size:21px;line-height:1.12;margin-top:2px}
 .st p{font-size:16.5px;line-height:1.4;color:var(--ink-2);margin-top:3px}
 .tags{display:flex;flex-wrap:wrap;gap:4px 12px}
 .tg{display:inline-block;margin-top:6px;font-size:14px;font-style:italic;color:var(--herb);border-bottom:1px solid rgba(78,106,59,.5)}
 .tg.sig{color:var(--wax);border-color:rgba(143,29,28,.5)}
-.st.done h3{text-decoration:line-through;text-decoration-color:rgba(143,29,28,.7);text-decoration-thickness:2px}
+.st.done .sh{text-decoration:line-through;text-decoration-color:rgba(143,29,28,.7);text-decoration-thickness:2px}
 .st.done p{color:var(--mute)}
 .st.cur{background:linear-gradient(90deg,rgba(201,151,63,.3),rgba(201,151,63,0));margin:0 -18px;padding-left:18px;padding-right:18px}
 .nowmark{font-family:var(--hand);font-size:13px;color:var(--wax);margin-left:8px;text-transform:none;letter-spacing:0}
