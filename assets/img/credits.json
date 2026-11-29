@@ -1,5 +1,5 @@
 {
- "note": "One entry per image slot. photo = licensed real photo, art = Gemini art. pick chooses which the app shows (default: photo if present, else art). The Gallery reads captions and credits from here.",
+ "note": "One entry per image slot. photo = licensed real photo, art = AI art. pick = which one the app shows (Q's choice 2026-11-29: art for chapter, land and wing pictures; real photos on activity cards). If the picked version is missing the app falls back to the other. The Gallery shows both and reads captions and credits from here.",
  "slots": {
   "day1": {
    "title": "Chapter I · Arrival",
@@ -33,7 +33,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "pulled": "2026-11-29",
     "caption": "Pastel waterfront buildings of Loews Portofino Bay Hotel at dusk with a water taxi crossing the harbor."
-   }
+   },
+   "pick": "art"
   },
   "day2": {
    "title": "Chapter II · Hogsmeade",
@@ -67,7 +68,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "Snow-capped rooftops and crooked chimneys of Hogsmeade at Islands of Adventure under a blue sky."
-   }
+   },
+   "pick": "art"
   },
   "day3": {
    "title": "Chapter III · Diagon Alley",
@@ -101,7 +103,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "Diagon Alley street at Universal Studios Florida, lined with leaning shopfronts and the Gringotts dragon at the far end, with a crowd below."
-   }
+   },
+   "pick": "art"
   },
   "day4": {
    "title": "Chapter IV · Ministry of Magic",
@@ -135,7 +138,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "The 1920s wizarding Paris street in the Ministry of Magic land at Epic Universe, lit up at night."
-   }
+   },
+   "pick": "art"
   },
   "day5": {
    "title": "Chapter V · Farewell",
@@ -169,7 +173,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "The red Hogwarts Express locomotive on display beside the Hogsmeade sign at Islands of Adventure."
-   }
+   },
+   "pick": "art"
   },
   "land-hogsmeade": {
    "title": "Hogsmeade & Hogwarts Castle",
@@ -203,7 +208,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "pulled": "2026-11-29",
     "caption": "Hogwarts Castle on its rocky crag above the trees at Islands of Adventure on a clear day."
-   }
+   },
+   "pick": "art"
   },
   "land-diagon": {
    "title": "Diagon Alley & Knockturn Alley",
@@ -237,7 +243,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "The Gringotts bank facade with the dragon perched on its dome in Diagon Alley."
-   }
+   },
+   "pick": "art"
   },
   "land-ministry": {
    "title": "Ministry of Magic & 1920s Paris",
@@ -271,7 +278,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "The glowing portal entrance to the Ministry of Magic land at Epic Universe at night."
-   }
+   },
+   "pick": "art"
   },
   "fly": {
    "title": "Fly PHX → MCO",
@@ -305,7 +313,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "An airliner wing seen from the cabin window above a layer of cloud under a blue sky."
-   }
+   },
+   "pick": "photo"
   },
   "portofino-hotel": {
    "title": "Loews Portofino Bay",
@@ -339,7 +348,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "pulled": "2026-11-29",
     "caption": "Loews Portofino Bay Hotel's colorful buildings around the harbor with small fishing boats in daylight."
-   }
+   },
+   "pick": "photo"
   },
   "portofino-harbor": {
    "title": "Sunset on the harbor",
@@ -373,7 +383,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "pulled": "2026-11-29",
     "caption": "The Portofino Bay hotel harbor and bell tower under a pink dusk sky, with boats moored along the piazza."
-   }
+   },
+   "pick": "photo"
   },
   "mama-dellas": {
    "title": "Mama Della’s Ristorante",
@@ -407,7 +418,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "A plate of pappardelle with sausage ragu on a wooden restaurant table."
-   }
+   },
+   "pick": "photo"
   },
   "early-entry": {
    "title": "Early Park Admission",
@@ -441,7 +453,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "The Pharos lighthouse at the entrance of Islands of Adventure under a clear morning-blue sky."
-   }
+   },
+   "pick": "photo"
   },
   "hagrids": {
    "title": "Hagrid’s Magical Creatures Motorbike Adventure",
@@ -475,7 +488,8 @@
     "credit": "AI art, Gemini, prompt #17",
     "pulled": "2026-11-29",
     "caption": "Hagrid’s Magical Creatures Motorbike Adventure"
-   }
+   },
+   "pick": "photo"
   },
   "forbidden-journey": {
    "title": "Forbidden Journey",
@@ -509,7 +523,8 @@
     "credit": "AI art, Gemini, prompt #18",
     "pulled": "2026-11-29",
     "caption": "Forbidden Journey"
-   }
+   },
+   "pick": "photo"
   },
   "ollivanders": {
    "title": "Ollivanders wand ceremony",
@@ -543,7 +558,8 @@
     "credit": "AI art, Gemini, prompt #19",
     "pulled": "2026-11-29",
     "caption": "Ollivanders wand ceremony"
-   }
+   },
+   "pick": "photo"
   },
   "three-broomsticks": {
    "title": "Three Broomsticks",
@@ -577,7 +593,8 @@
     "credit": "AI art, Gemini, prompt #20",
     "pulled": "2026-11-29",
     "caption": "Three Broomsticks"
-   }
+   },
+   "pick": "photo"
   },
   "pool": {
    "title": "Nap & pool reset",
@@ -612,7 +629,8 @@
     "credit": "AI art, Gemini, prompt #21",
     "pulled": "2026-11-29",
     "caption": "Nap & pool reset"
-   }
+   },
+   "pick": "photo"
   },
   "hotel-dinner": {
    "title": "Early dinner at the hotel",
@@ -646,7 +664,8 @@
     "credit": "AI art, Gemini, prompt #22",
     "pulled": "2026-11-29",
     "caption": "Early dinner at the hotel"
-   }
+   },
+   "pick": "photo"
   },
   "castle-night": {
    "title": "Hogwarts Always",
@@ -680,7 +699,8 @@
     "credit": "AI art, Gemini, prompt #23",
     "pulled": "2026-11-29",
     "caption": "Hogwarts Always"
-   }
+   },
+   "pick": "photo"
   },
   "london-waterfront": {
    "title": "Through the brick wall",
@@ -714,7 +734,8 @@
     "credit": "AI art, Gemini, prompt #24",
     "pulled": "2026-11-29",
     "caption": "Through the brick wall"
-   }
+   },
+   "pick": "photo"
   },
   "gringotts": {
    "title": "Escape from Gringotts",
@@ -748,7 +769,8 @@
     "credit": "AI art, Gemini, prompt #25",
     "pulled": "2026-11-29",
     "caption": "Escape from Gringotts"
-   }
+   },
+   "pick": "photo"
   },
   "knockturn": {
    "title": "Knockturn Alley & spell spots",
@@ -782,7 +804,8 @@
     "credit": "AI art, Gemini, prompt #26",
     "pulled": "2026-11-29",
     "caption": "Knockturn Alley & spell spots"
-   }
+   },
+   "pick": "photo"
   },
   "leaky-cauldron": {
    "title": "Leaky Cauldron",
@@ -816,7 +839,8 @@
     "credit": "AI art, Gemini, prompt #27",
     "pulled": "2026-11-29",
     "caption": "Leaky Cauldron"
-   }
+   },
+   "pick": "photo"
   },
   "hogwarts-express": {
    "title": "Hogwarts Express, both ways",
@@ -850,7 +874,8 @@
     "credit": "AI art, Gemini, prompt #28",
     "pulled": "2026-11-29",
     "caption": "Hogwarts Express, both ways"
-   }
+   },
+   "pick": "photo"
   },
   "dragon": {
    "title": "Diagon after dark",
@@ -872,7 +897,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "The Gringotts dragon over Diagon Alley at night with a burst of fire at its mouth."
-   }
+   },
+   "pick": "photo"
   },
   "toothsome": {
    "title": "Toothsome Chocolate Emporium",
@@ -894,7 +920,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "pulled": "2026-11-29",
     "caption": "The steampunk factory facade and smokestacks of Toothsome Chocolate Emporium at CityWalk Orlando."
-   }
+   },
+   "pick": "photo"
   },
   "epic-entrance": {
    "title": "To Epic Universe",
@@ -916,7 +943,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "The Chronos tower and entry arch at the front gate of Epic Universe."
-   }
+   },
+   "pick": "photo"
   },
   "battle-ministry": {
    "title": "Harry Potter and the Battle at the Ministry",
@@ -938,7 +966,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "The Ministry of Magic atrium with its golden statue and tiled arch, at the Battle at the Ministry attraction in Epic Universe."
-   }
+   },
+   "pick": "photo"
   },
   "place-cachee": {
    "title": "Wander Place Cachée",
@@ -960,7 +989,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "An Art Nouveau Paris facade with wrought-iron balconies above the Metrofloo entrance in the Ministry of Magic land, Epic Universe."
-   }
+   },
+   "pick": "photo"
   },
   "cirque-arcanus": {
    "title": "Le Cirque Arcanus",
@@ -982,7 +1012,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "The Le Cirque Arcanus pre-show tent with its marquee and string lights at Epic Universe."
-   }
+   },
+   "pick": "photo"
   },
   "quiet-hour": {
    "title": "Lunch & a quiet hour",
@@ -1004,7 +1035,8 @@
     "licenseUrl": "https://unsplash.com/license",
     "pulled": "2026-11-29",
     "caption": "A covered baby stroller parked beside a stone bench and climbing plants in a sunlit courtyard."
-   }
+   },
+   "pick": "photo"
   },
   "other-world": {
    "title": "One more world",
@@ -1026,7 +1058,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "pulled": "2026-11-29",
     "caption": "Super Nintendo World at Epic Universe seen from above, with Bowser's castle and Mushroom Kingdom scenery."
-   }
+   },
+   "pick": "photo"
   },
   "celestial-park": {
    "title": "Celestial Park at dusk",
@@ -1048,7 +1081,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "Celestial Park at Epic Universe with the Constellation Carousel dome, fountains and gardens in daylight."
-   }
+   },
+   "pick": "photo"
   },
   "breakfast": {
    "title": "Slow breakfast on the piazza",
@@ -1070,7 +1104,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "A cappuccino and a croissant on an outdoor cafe table in soft morning light."
-   }
+   },
+   "pick": "photo"
   },
   "checkout": {
    "title": "Check out, bags held",
@@ -1092,7 +1127,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "A stack of vintage leather suitcases with old travel stickers."
-   }
+   },
+   "pick": "photo"
   },
   "butterbeer": {
    "title": "One last Butterbeer",
@@ -1114,7 +1150,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "A hand raises a cup of Butterbeer in front of the red Butterbeer barrel cart in Hogsmeade."
-   }
+   },
+   "pick": "photo"
   },
   "owl-post": {
    "title": "Owl Post",
@@ -1136,7 +1173,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "The lamplit bay window of the Owl Post in Hogsmeade, filled with parcels."
-   }
+   },
+   "pick": "photo"
   },
   "fly-home": {
    "title": "To MCO and home",
@@ -1158,7 +1196,8 @@
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "pulled": "2026-11-29",
     "caption": "An airplane wing glowing orange and pink at sunset, seen from the window."
-   }
+   },
+   "pick": "photo"
   },
   "borgin-burkes": {
    "title": "The Vanishing Cabinet in Borgin and Burkes",
@@ -1180,7 +1219,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "The Borgin and Burkes shopfront in Knockturn Alley with glowing windows full of dark curiosities."
-   }
+   },
+   "pick": "photo"
   },
   "shopfronts": {
    "title": "The unwritten shops",
@@ -1202,7 +1242,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "pulled": "2026-11-29",
     "caption": "A giant brass armillary sphere and gold stars under the night-sky ceiling of Wiseacre's Wizarding Equipment in Diagon Alley."
-   }
+   },
+   "pick": "photo"
   },
   "spell-spot": {
    "title": "The hidden spell spots",
@@ -1226,7 +1267,8 @@
     "licenseUrl": "https://unsplash.com/license",
     "pulled": "2026-11-29",
     "caption": "A robed hand points a wooden wand over a smoking cauldron surrounded by candles and open books."
-   }
+   },
+   "pick": "photo"
   },
   "hogs-head": {
    "title": "Exclusive brews",
@@ -1248,7 +1290,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "The mounted hog's head above Butterbeer barrels behind the bar at the Hog's Head pub."
-   }
+   },
+   "pick": "photo"
   },
   "florean": {
    "title": "Butterbeer ice cream",
@@ -1270,7 +1313,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "The Florean Fortescue's Ice-Cream Parlour building in Diagon Alley with a giant ice-cream cone on its corner."
-   }
+   },
+   "pick": "photo"
   },
   "weasleys": {
    "title": "Weasleys’ Wizard Wheezes",
@@ -1292,7 +1336,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "The orange Weasleys' Wizard Wheezes storefront in Diagon Alley with its giant figure lifting a top hat."
-   }
+   },
+   "pick": "photo"
   },
   "madam-malkins": {
    "title": "Madam Malkin’s",
@@ -1314,7 +1359,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "Hogwarts house robes and scarves displayed in a Hogsmeade shop window (Dervish and Banges, not Madam Malkin's)."
-   }
+   },
+   "pick": "photo"
   },
   "hippogriff": {
    "title": "Flight of the Hippogriff",
@@ -1336,7 +1382,8 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pulled": "2026-11-29",
     "caption": "The wicker coaster train of Flight of the Hippogriff climbing the lift hill past Buckbeak in his nest."
-   }
+   },
+   "pick": "photo"
   },
   "stroller": {
    "title": "Strollers",
@@ -1360,7 +1407,8 @@
     "licenseUrl": "https://unsplash.com/license",
     "pulled": "2026-11-29",
     "caption": "A woman pushes a stroller across sunlit pavement, seen from the side in strong backlight."
-   }
+   },
+   "pick": "photo"
   },
   "wing-quincy": {
    "title": "Quincy’s wing",
@@ -1377,7 +1425,8 @@
     "credit": "AI art, Gemini, original plate",
     "pulled": "2026-11-29",
     "caption": "Quincy’s wing"
-   }
+   },
+   "pick": "art"
   },
   "wing-staci": {
    "title": "Staci’s wing",
@@ -1394,7 +1443,8 @@
     "credit": "AI art, Gemini, original plate",
     "pulled": "2026-11-29",
     "caption": "Staci’s wing"
-   }
+   },
+   "pick": "art"
   },
   "wing-baby": {
    "title": "Baby’s wing",
@@ -1411,7 +1461,8 @@
     "credit": "AI art, Gemini, original plate",
     "pulled": "2026-11-29",
     "caption": "Baby’s wing"
-   }
+   },
+   "pick": "art"
   }
  }
 }

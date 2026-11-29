@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build web copies of every image and sync assets/img/credits.json.
-Originals: assets/img/src/stock/<slot>.<ext> (+ found.json with licenses) and assets/img/src/gemini/<slot>.<ext>.
+Originals: assets/img/src/stock/<slot>.<ext> (+ found.json with licenses) and assets/img/src/gemini/<slot>.<ext> (or src/chatgpt/ for slots made there).
 Output:    assets/img/web/<slot>-<photo|art>.webp (viewer, <= 1000 px), ...-m.webp (640 px, used inside pages) and ...-t.webp (400 px square thumb).
 Run from the repo root: python3 tools/images.py"""
 import json, os, glob
@@ -37,14 +37,15 @@ def build(path, slot, kind):
 total = 0; counts = {'photo': 0, 'art': 0}
 for slot, e in C['slots'].items():
     for kind, folder in (('photo', 'stock'), ('art', 'gemini')):
-        p = src(folder, slot)
+        p = src(folder, slot); maker = 'Gemini'
+        if kind == 'art' and not p: p = src('chatgpt', slot); maker = 'ChatGPT'  # slots Gemini's daily limit left unfilled
         if not p: e.pop(kind, None); continue
         meta = build(p, slot, kind)
         if kind == 'photo':
             f = found.get(slot, {}); assert f.get('license') and f.get('source'), 'no license logged for ' + slot
             meta.update({k: f[k] for k in ('source', 'author', 'license', 'licenseUrl', 'pulled') if k in f}); meta['caption'] = f.get('caption', e['title'])
         else:
-            n = prompts.get(slot, {}).get('n'); meta['credit'] = 'AI art, Gemini, prompt #%s' % n if n else 'AI art, Gemini, original plate'
+            n = prompts.get(slot, {}).get('n'); meta['credit'] = 'AI art, %s, prompt #%s' % (maker, n) if n else 'AI art, Gemini, original plate'
             meta['pulled'] = prompts.get(slot, {}).get('date', '2026-11-29'); meta['caption'] = e['title']
         e[kind] = meta; counts[kind] += 1
         total += sum(os.path.getsize(meta[f]) for f in ('file', 'mid', 'thumb'))
