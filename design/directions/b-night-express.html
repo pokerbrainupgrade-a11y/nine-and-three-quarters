@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direction B — Night Express</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--mid:#0a1124;--night:#111b36;--navy:#1c2a4f;--brass:#b8893f;--brass-lt:#e3c48a;--steam:#e8edf4;--red:#9e1b24;--ticket:#f4ecd8;--ink:#141821;--mut:#a9b3c7}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#03060e;height:100%}
+.phone{position:relative;width:393px;height:852px;margin:0 auto;overflow:hidden;color:var(--steam);font-family:'Newsreader',serif;background:radial-gradient(140% 70% at 50% 0%,#1b2a55 0%,#0f1833 40%,#0a1124 70%,#070c1a 100%)}
+.mono{font-family:'Courier Prime',monospace}
+.disp{font-family:'Gloock',serif}
+.sky{position:absolute;inset:0;background-image:
+ radial-gradient(1.4px 1.4px at 30px 40px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#ffffffb0,transparent),radial-gradient(1px 1px at 160px 30px,#fff9,transparent),
+ radial-gradient(1.6px 1.6px at 220px 90px,#fff,transparent),radial-gradient(1px 1px at 300px 26px,#fffa,transparent),radial-gradient(1px 1px at 360px 110px,#fff8,transparent),
+ radial-gradient(1px 1px at 60px 210px,#fff8,transparent),radial-gradient(1.3px 1.3px at 270px 190px,#fffc,transparent),radial-gradient(1px 1px at 130px 260px,#fff7,transparent),radial-gradient(1px 1px at 340px 240px,#fff9,transparent);animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:-60px 0}}
+.steam{position:absolute;left:-40px;right:-40px;bottom:60px;height:220px;background:radial-gradient(40% 50% at 20% 80%,rgba(232,237,244,.10),transparent 70%),radial-gradient(35% 45% at 70% 90%,rgba(232,237,244,.08),transparent 70%);animation:steam 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes steam{to{transform:translate(20px,-14px)}}
+.sample{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:9;font:700 11px 'Courier Prime',monospace;color:#0a1124;background:var(--brass-lt);padding:3px 9px;border-radius:99px;white-space:nowrap}
+/* platform sign */
+.sign{position:relative;z-index:2;margin:48px auto 0;width:300px;text-align:center;padding:12px 10px 10px;border-radius:10px;background:linear-gradient(180deg,#7a1018,#5a0b12);border:3px solid var(--brass);box-shadow:0 0 0 2px #2b1508,0 14px 34px rgba(0,0,0,.6),inset 0 0 18px rgba(0,0,0,.5)}
+.sign::before,.sign::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3dba5,#8a6420)}
+.sign::before{left:8px}.sign::after{right:8px}
+.sign .pl{font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:.3em;color:var(--brass-lt)}
+.sign h1{font-family:'Gloock',serif;font-weight:400;font-size:34px;line-height:1.02;color:#fbf3e0;margin-top:2px}
+.tag1{position:relative;z-index:2;text-align:center;margin-top:12px;font-style:italic;font-size:16px;color:#cfd7e6}
+/* departure board */
+.board{position:relative;z-index:2;margin:18px 16px 0;border-radius:10px;background:#070b16;border:2px solid var(--brass);box-shadow:inset 0 0 0 4px #0d1428,0 16px 30px rgba(0,0,0,.55);padding:12px 14px}
+.board .hd{display:flex;justify-content:space-between;font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:.18em;color:var(--brass-lt);border-bottom:1px solid rgba(184,137,63,.4);padding-bottom:6px}
+.row{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0}
+.row+.row{border-top:1px dashed rgba(184,137,63,.3)}
+.row .st{font-family:'Courier Prime',monospace;font-weight:700;font-size:12px;letter-spacing:.12em;padding:4px 0;text-align:center;border-radius:3px}
+.row .st.now{background:var(--red);color:#fff}
+.row .st.nx{border:1px solid var(--brass);color:var(--brass-lt)}
+.row h2{font-family:'Gloock',serif;font-weight:400;font-size:21px;line-height:1.1;color:#fbf3e0}
+.row p{font-size:14px;color:var(--mut);margin-top:2px}
+.row .t{font-family:'Courier Prime',monospace;font-weight:700;font-size:18px;color:#ffd98a;text-align:right}
+.row .t small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.lbl{position:relative;z-index:2;margin:20px 16px 0;font-family:'Courier Prime',monospace;font-size:12px;letter-spacing:.22em;color:var(--brass-lt);display:flex;gap:10px;align-items:center}
+.lbl::after{content:"";flex:1;height:1px;background:rgba(184,137,63,.45)}
+/* tickets */
+.tix{position:relative;z-index:2;display:flex;gap:10px;overflow:hidden;padding:12px 16px 0}
+.tk{flex:none;width:132px;height:96px;background:var(--ticket);color:var(--ink);border-radius:6px;padding:9px 10px;position:relative;-webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 6.5px,#000 7px) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 6.5px,#000 7px) right/51% 100% no-repeat}
+.tk .no{font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:.14em;color:#7a5a24}
+.tk .nm{font-family:'Gloock',serif;font-size:19px;line-height:1.05;margin-top:4px}
+.tk .pl{font-size:12.5px;line-height:1.2;color:#3e4350;margin-top:3px}
+.tk.on{background:linear-gradient(180deg,#ffe9b6,#f1d394)}
+.tk.on::after{content:"TODAY";position:absolute;bottom:8px;right:9px;transform:rotate(-6deg);font:700 10px 'Courier Prime',monospace;color:#fff;background:var(--red);padding:2px 5px;border-radius:2px}
+.tk.done{opacity:.6}
+.tk.done::before{content:"";position:absolute;right:10px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--mid);box-shadow:-15px 0 0 var(--mid)}
+/* brass plaques */
+.plaques{position:relative;z-index:2;display:flex;gap:10px;margin:12px 16px 0}
+.pq svg{flex:none}
+.pq{flex:1;display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:linear-gradient(180deg,#1f2c52,#16203f);border:1px solid rgba(184,137,63,.55);min-height:56px}
+.pq .n{font-family:'Gloock',serif;font-size:16px;line-height:1.05;color:#fbf3e0}
+.pq .h{font-size:11px;color:var(--brass-lt);font-family:'Courier Prime',monospace;letter-spacing:.04em}
+nav{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:5;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;background:#070c1a;border-top:1px solid rgba(184,137,63,.35)}
+nav a{position:relative;min-width:64px;min-height:48px;display:flex;align-items:center;justify-content:center;font:700 12px 'Courier Prime',monospace;letter-spacing:.14em;color:var(--mut);text-decoration:none}
+nav a.on{color:#ffd98a}
+nav a.on::before{content:"";position:absolute;top:2px;width:22px;height:3px;border-radius:2px;background:var(--red)}
+/* day: route line */
+.dhead{position:relative;z-index:2;padding:48px 20px 0}
+.back{display:inline-flex;min-height:44px;align-items:center;font:700 13px 'Courier Prime',monospace;letter-spacing:.16em;color:var(--brass-lt)}
+.dhead .k{font:700 12px 'Courier Prime',monospace;letter-spacing:.2em;color:var(--brass-lt);margin-top:4px}
+.dhead h1{font-family:'Gloock',serif;font-weight:400;font-size:48px;line-height:1;color:#fbf3e0;margin-top:6px}
+.dhead p{font-style:italic;font-size:16px;color:#cfd7e6;margin-top:4px}
+.prog{position:relative;z-index:2;margin:14px 20px 0;display:flex;align-items:center;gap:10px;font:700 12px 'Courier Prime',monospace;color:var(--brass-lt);letter-spacing:.1em}
+.prog .bar{flex:1;height:6px;border-radius:3px;background:#1c2a4f;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:33%;background:linear-gradient(90deg,var(--brass),#ffd98a)}
+.route{position:relative;z-index:2;margin:12px 16px 0;padding-left:34px}
+.route::before{content:"";position:absolute;left:15px;top:14px;bottom:20px;width:4px;background:repeating-linear-gradient(180deg,var(--brass) 0 10px,transparent 10px 16px);opacity:.7}
+.stn{position:relative;padding:10px 0 12px;display:grid;grid-template-columns:1fr 44px;gap:6px}
+.stn::before{content:"";position:absolute;left:-27px;top:15px;width:14px;height:14px;border-radius:50%;background:var(--mid);border:3px solid var(--brass)}
+.stn.done::before{background:var(--brass)}
+.stn.cur::before{background:var(--red);border-color:#ffd98a;box-shadow:0 0 0 5px rgba(158,27,36,.35),0 0 18px rgba(255,217,138,.6)}
+.stn .tm{font:700 13px 'Courier Prime',monospace;color:#ffd98a;letter-spacing:.06em}
+.stn h4{font-family:'Gloock',serif;font-weight:400;font-size:20px;line-height:1.1;color:#fbf3e0;margin-top:2px}
+.stn p{font-size:14.5px;line-height:1.4;color:#c3cbdc;margin-top:3px}
+.stn .tg{display:inline-block;margin-top:6px;font:700 11px 'Courier Prime',monospace;letter-spacing:.08em;padding:2px 7px;border-radius:3px;border:1px solid var(--brass);color:var(--brass-lt)}
+.stn .tg.sig{background:var(--red);border-color:var(--red);color:#fff}
+.stn.done h4,.stn.done p{opacity:.55}
+.stn.cur{background:linear-gradient(90deg,rgba(158,27,36,.28),rgba(158,27,36,0));margin-left:-10px;padding-left:10px;border-radius:8px}
+.punch{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.punch i{width:30px;height:22px;border-radius:4px;border:2px dashed var(--brass);position:relative}
+.done .punch i{background:var(--ticket);border:0}
+.done .punch i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--mid);box-shadow:inset 0 1px 2px #000}
+</style></head>
+<body>
+<section data-screen="home" class="phone">
+  <div class="sky"></div><div class="steam"></div>
+  <span class="sample">PREVIEW · DAY II, 10:20 AM</span>
+  <div class="sign"><div class="pl">PLATFORM</div><h1>Nine &amp;<br>Three-Quarters</h1></div>
+  <div class="tag1">Universal Orlando · Quincy, Staci &amp; the baby</div>
+  <div class="board">
+    <div class="hd"><span>DEPARTURES</span><span>DAY II · HOGSMEADE</span></div>
+    <div class="row"><div class="st now">NOW</div><div><h2>Ollivanders wand ceremony</h2><p>Front row for the baby</p></div><div class="t">10:45<small>until</small></div></div>
+    <div class="row"><div class="st nx">NEXT</div><div><h2>Three Broomsticks</h2><p>Great Feast platter</p></div><div class="t">1h 40m<small>from now</small></div></div>
+  </div>
+  <div class="lbl">YOUR TICKETS</div>
+  <div class="tix" id="tixB"></div>
+  <div class="lbl">PASSENGERS</div>
+  <div class="plaques" id="pqB"></div>
+  <div class="lbl">QUICK LINKS</div>
+  <div class="plaques"><a class="pq" style="justify-content:space-between;text-decoration:none"><div><div class="n">Universal app</div><div class="h">Wait times · maps</div></div><span style="color:#ffd98a;font-size:20px">↗</span></a><a class="pq" style="justify-content:space-between;text-decoration:none"><div><div class="n">Trackers</div><div class="h">Butterbeer 2/4 · Spells 3/6</div></div><span style="color:#ffd98a;font-size:20px">›</span></a></div>
+  <nav><a class="on">TODAY</a><a>DAYS</a><a>WINGS</a><a>TRACKERS</a></nav>
+</section>
+
+<section data-screen="day" class="phone" hidden>
+  <div class="sky"></div>
+  <div class="dhead">
+    <a class="back">‹ PLATFORM</a>
+    <div class="k">TICKET II · ISLANDS OF ADVENTURE</div>
+    <h1>Hogsmeade</h1>
+    <p>Snow on the roofs, Butterbeer in hand.</p>
+  </div>
+  <div class="prog"><span>2 OF 6 PUNCHED</span><span class="bar"><i></i></span></div>
+  <div class="route" id="routeB"></div>
+  <nav><a>TODAY</a><a class="on">DAYS</a><a>WINGS</a><a>TRACKERS</a></nav>
+</section>
+<script src="shared.js"></script>
+<script>
+document.getElementById('tixB').innerHTML = DAYS.map(function(d,i){ return '<div class="tk'+(i===1?' on':'')+(i===0?' done':'')+'"><div class="no">TICKET '+d.n+'</div><div class="nm">'+d.name+'</div><div class="pl">'+d.place+'</div></div>'; }).join('');
+document.getElementById('pqB').innerHTML = WINGS.map(function(w){ return '<div class="pq">'+crest(w.h,30,{rim:'#b8893f',font:'Gloock'})+'<div><div class="n">'+w.who+'</div><div class="h">'+w.house+'</div></div></div>'; }).join('');
+document.getElementById('routeB').innerHTML = STOPS.map(function(s){ return '<div class="stn'+(s.done?' done':'')+(s.now?' cur':'')+'"><div><div class="tm">'+s.t+' '+s.ap+(s.now?' · NOW':'')+'</div><h4>'+s.title+'</h4><p>'+s.note+'</p><span class="tg'+(s.tag==='Signature'?' sig':'')+'">'+s.tag.toUpperCase()+'</span></div><div class="punch"><i></i></div></div>'; }).join('');
+show();
+</script>
+</body></html>

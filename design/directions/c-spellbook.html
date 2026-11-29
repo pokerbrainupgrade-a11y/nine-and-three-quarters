@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direction C — Spellbook</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--vel:#f1e6cc;--vel-dk:#e0cfa8;--fox:#c9b088;--ink:#2b1e15;--sepia:#6e4b2c;--wax:#8f1d1c;--wax-dk:#5e1010;--herb:#4e6a3b;--gold:#a9812f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1b130c;height:100%}
+.phone{position:relative;width:393px;height:852px;margin:0 auto;overflow:hidden;color:var(--ink);font-family:'Crimson Pro',serif;
+ background:
+  radial-gradient(60px 40px at 340px 120px,rgba(150,105,50,.18),transparent 70%),
+  radial-gradient(40px 30px at 60px 640px,rgba(150,105,50,.16),transparent 70%),
+  radial-gradient(120% 90% at 50% 40%,#f5ecd6 0%,#efe2c3 55%,#dcc79c 100%)}
+.phone::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(110,75,44,.035) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.phone::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(110,70,30,.45)}
+.disp{font-family:'Almendra',serif}
+.hand{font-family:'Homemade Apple',cursive}
+.sample{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:9;font:600 12px 'Crimson Pro',serif;color:#f1e6cc;background:var(--sepia);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.ribbon{position:absolute;top:0;right:34px;width:22px;height:110px;background:linear-gradient(90deg,#6e1414,#9b2422 50%,#6e1414);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+header{position:relative;z-index:2;text-align:center;padding:44px 28px 0}
+.ex{font-size:13px;letter-spacing:.24em;color:var(--sepia);text-transform:uppercase}
+h1{font-family:'Almendra',serif;font-weight:700;font-size:40px;line-height:1;margin:6px 0 4px;color:#24170e}
+h1 i{font-weight:400;color:var(--wax)}
+.by{font-style:italic;font-size:16px;color:#5a4330}
+.sprig{display:block;margin:8px auto 0}
+/* today page */
+.today{position:relative;z-index:2;margin:12px 22px 0;padding:14px 16px 12px;border:1.5px solid rgba(110,75,44,.5);border-radius:2px;background:rgba(255,250,235,.55);box-shadow:3px 3px 0 rgba(110,75,44,.18)}
+.today .k{display:flex;justify-content:space-between;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sepia)}
+.today .k b{color:var(--wax)}
+.today h2{font-family:'Almendra',serif;font-size:29px;line-height:1.05;margin:6px 0 4px}
+.today p{font-size:16.5px;line-height:1.35;color:#4a3626}
+.today .nx{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(110,75,44,.35);margin-top:10px;padding-top:8px;font-size:16.5px}
+.today .nx span{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sepia)}
+.margin{position:absolute;z-index:3;font-family:'Homemade Apple',cursive;font-size:13px;line-height:1.4;color:#3d5a8a;transform:rotate(-5deg)}
+/* contents */
+.toc{position:relative;z-index:2;margin:10px 22px 0}
+.toc h3{font-family:'Almendra',serif;font-size:19px;line-height:1.1;text-align:center;color:var(--sepia)}
+.ch{display:flex;align-items:baseline;gap:8px;min-height:44px;padding:10px 0 2px;font-size:18px}
+.ch .n{font-family:'Almendra',serif;font-weight:700;color:var(--wax);width:28px}
+.ch .t{white-space:nowrap}
+.ch .dots{flex:1;border-bottom:2px dotted rgba(110,75,44,.45);transform:translateY(-4px)}
+.ch .pg{font-style:italic;color:var(--sepia);font-size:15px}
+.ch.on{position:relative;font-weight:600}
+.ch.on::before{content:"";position:absolute;left:-22px;top:6px;width:10px;height:28px;background:var(--wax);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.ch.done .t{text-decoration:line-through;text-decoration-color:rgba(43,30,21,.5);color:#6b5a48}
+/* wax seals */
+.seals{position:relative;z-index:2;display:flex;justify-content:space-around;margin:8px 18px 0}
+.seal{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px}
+.seal .wx{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 38% 32%,#b8302c,var(--wax) 45%,var(--wax-dk));box-shadow:0 3px 0 #3e0a0a,0 6px 12px rgba(0,0,0,.25),inset 0 0 0 5px rgba(0,0,0,.12);clip-path:polygon(50% 0,61% 4%,72% 2%,80% 10%,91% 13%,95% 25%,100% 36%,97% 48%,100% 60%,94% 71%,92% 83%,81% 88%,72% 97%,60% 96%,50% 100%,39% 96%,28% 98%,20% 89%,9% 86%,6% 74%,0 63%,3% 51%,0 38%,6% 27%,9% 15%,20% 11%,28% 3%,40% 4%)}
+.seal .who{font-family:'Almendra',serif;font-size:17px;line-height:1.1;margin-top:3px}
+.seal .h{font-size:12.5px;line-height:1.1;font-style:italic;color:var(--sepia)}
+nav{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:5;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;background:#e8d9b6;border-top:1.5px solid rgba(110,75,44,.45);box-shadow:0 -6px 14px rgba(110,75,44,.15)}
+nav a{position:relative;min-width:64px;min-height:48px;display:flex;align-items:center;justify-content:center;font-family:'Almendra',serif;font-size:16px;color:#6b5a48;text-decoration:none}
+nav a.on{color:var(--wax);font-weight:700}
+nav a.on::after{content:"";position:absolute;bottom:6px;left:14px;right:14px;height:2px;background:var(--wax);border-radius:2px;transform:rotate(-1.5deg)}
+/* day page */
+.dh{position:relative;z-index:2;padding:46px 26px 0}
+.back{display:inline-flex;min-height:44px;align-items:center;font-size:16px;font-style:italic;color:var(--sepia)}
+.dh .k{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--sepia);margin-top:2px}
+.dh h1{font-size:46px;margin:6px 0 0}
+.lede{position:relative;z-index:2;margin:10px 26px 0;font-size:17px;line-height:1.45;color:#3d2b1d}
+.lede::first-letter{float:left;font-family:'Almendra',serif;font-weight:700;font-size:52px;line-height:.85;margin:4px 8px 0 0;color:var(--wax)}
+.steps{position:relative;z-index:2;margin:12px 20px 0}
+.st{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:9px 0;border-top:1px solid rgba(110,75,44,.25)}
+.bx{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.bx svg{width:26px;height:26px}
+.st .tm{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sepia)}
+.st h4{font-family:'Almendra',serif;font-size:20px;line-height:1.1;margin-top:1px}
+.st p{font-size:15.5px;line-height:1.38;color:#3d2b1d;margin-top:2px}
+.st .tg{display:inline-block;margin-top:5px;font-size:12.5px;font-style:italic;color:var(--herb);border-bottom:1px solid rgba(78,106,59,.5)}
+.st .tg.sig{color:var(--wax);border-color:rgba(143,29,28,.5)}
+.st.done h4{text-decoration:line-through;text-decoration-color:rgba(143,29,28,.7);text-decoration-thickness:2px}
+.st.done p{color:#7a6a58}
+.st.cur{background:linear-gradient(90deg,rgba(201,151,63,.28),rgba(201,151,63,0));margin:0 -20px;padding-left:20px;padding-right:20px}
+.nowmark{font-family:'Homemade Apple',cursive;font-size:12px;color:var(--wax);margin-left:6px;text-transform:none;letter-spacing:0}
+</style></head>
+<body>
+<section data-screen="home" class="phone">
+  <div class="ribbon"></div>
+  <span class="sample">Preview · Day II, 10:20 AM</span>
+  <header>
+    <div class="ex">Ex Libris · Universal Orlando</div>
+    <h1>Nine <i>&amp;</i><br>Three-Quarters</h1>
+    <div class="by">A field book for Quincy, Staci &amp; the baby</div>
+    <svg class="sprig" width="150" height="16" viewBox="0 0 150 16" fill="none" stroke="#6e4b2c" stroke-width="1.2" stroke-linecap="round"><path d="M4 8 H62 M88 8 H146"/><path d="M75 2 C70 6 70 10 75 14 C80 10 80 6 75 2 Z" fill="#4e6a3b" stroke="none"/><path d="M62 8 C66 4 70 5 72 8 M88 8 C84 4 80 5 78 8 M62 8 C66 12 70 11 72 8 M88 8 C84 12 80 11 78 8"/></svg>
+  </header>
+  <div class="today">
+    <div class="k"><b>This very moment</b><span>Ch. II · Hogsmeade</span></div>
+    <h2>Ollivanders wand ceremony</h2>
+    <p>Until 10:45. Stand near the front so the baby can see the lights.</p>
+    <div class="nx"><div><span>Then</span><br>Three Broomsticks</div><div style="text-align:right"><span>In</span><br><b>1 h 40 m</b></div></div>
+  </div>
+  <div class="margin" style="left:14px;top:418px;width:120px;transform:rotate(-7deg)">frozen first!</div>
+  <div class="toc">
+    <h3>~ Contents ~</h3>
+    <div id="tocC"></div>
+  </div>
+  <div class="seals" id="sealC"></div>
+  <nav><a class="on">Today</a><a>Chapters</a><a>Wings</a><a>Trackers</a></nav>
+</section>
+
+<section data-screen="day" class="phone" hidden>
+  <div class="ribbon" style="height:80px"></div>
+  <div class="dh">
+    <a class="back">‹ Contents</a>
+    <div class="k">Chapter II · Islands of Adventure</div>
+    <h1>Hogsmeade</h1>
+  </div>
+  <p class="lede">Snow on the roofs in a Florida May, chimneys crooked on purpose, and the castle up the hill. Start early; the creatures are waiting.</p>
+  <div class="steps" id="stepsC"></div>
+  <div class="margin" style="right:18px;top:350px;width:110px;text-align:right;transform:rotate(4deg)">ride it twice!</div>
+  <nav><a>Today</a><a class="on">Chapters</a><a>Wings</a><a>Trackers</a></nav>
+</section>
+<script src="shared.js"></script>
+<script>
+var PG=[3,17,41,63,88];
+document.getElementById('tocC').innerHTML = DAYS.map(function(d,i){ return '<div class="ch'+(i===1?' on':'')+(i===0?' done':'')+'"><span class="n">'+d.n+'</span><span class="t">'+d.name+'</span><span class="dots"></span><span class="pg">'+PG[i]+'</span></div>'; }).join('');
+document.getElementById('sealC').innerHTML = WINGS.map(function(w){ return '<div class="seal"><div class="wx">'+crest(w.h,24,{rim:'#e8c27a',font:'Almendra'})+'</div><div class="who">'+w.who+'</div><div class="h">'+w.house+'</div></div>'; }).join('');
+var BOX_EMPTY='<svg viewBox="0 0 26 26"><path d="M3 4 C9 3 17 3.5 23 3 C23.5 10 23 17 23.5 23 C16 23.5 9 22.8 3 23.3 C2.6 16 3.2 10 3 4 Z" fill="none" stroke="#6e4b2c" stroke-width="1.6"/></svg>';
+var BOX_DONE='<svg viewBox="0 0 26 26"><path d="M3 4 C9 3 17 3.5 23 3 C23.5 10 23 17 23.5 23 C16 23.5 9 22.8 3 23.3 C2.6 16 3.2 10 3 4 Z" fill="none" stroke="#6e4b2c" stroke-width="1.6"/><path d="M6 13 C8 15 10 18 11 20 C14 13 18 8 24 2" fill="none" stroke="#8f1d1c" stroke-width="2.6" stroke-linecap="round"/></svg>';
+document.getElementById('stepsC').innerHTML = STOPS.map(function(s){ return '<div class="st'+(s.done?' done':'')+(s.now?' cur':'')+'"><div class="bx">'+(s.done?BOX_DONE:BOX_EMPTY)+'</div><div><div class="tm">'+s.t+' '+s.ap+(s.now?'<span class="nowmark">now!</span>':'')+'</div><h4>'+s.title+'</h4><p>'+s.note+'</p><span class="tg'+(s.tag==='Signature'?' sig':'')+'">'+s.tag+'</span></div></div>'; }).join('');
+show();
+</script>
+</body></html>

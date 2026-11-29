@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine &amp; Three-Quarters — three directions</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#17140f;color:#eee4cf;font:15px/1.45 'Crimson Pro',Georgia,serif;padding:28px 24px 40px}
+h1{font:400 30px 'Gloock',serif;text-align:center}
+.lede{text-align:center;color:#bfb39b;margin:6px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1400px;margin:0 auto}
+.col{background:#211d16;border:1px solid #3a3226;border-radius:12px;padding:16px}
+.col h2{font-size:24px;line-height:1.1}
+.col .tag{color:#bfb39b;font-style:italic;margin:2px 0 12px}
+.shots{display:flex;gap:10px;justify-content:center}
+.frame{width:216px;height:469px;overflow:hidden;border-radius:18px;border:3px solid #000;box-shadow:0 10px 24px rgba(0,0,0,.5);flex:none}
+.frame iframe{width:393px;height:852px;border:0;transform:scale(.55);transform-origin:0 0}
+.cap{text-align:center;font-size:12px;color:#9d927d;margin-top:4px;letter-spacing:.1em;text-transform:uppercase}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sw span{display:flex;align-items:center;gap:5px;font:12px 'Courier Prime',monospace;color:#d8ccb4}
+.sw i{width:18px;height:18px;border-radius:4px;border:1px solid #0006}
+dl{margin-top:12px}
+dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9973f;margin-top:10px}
+dd{color:#e3d8c2}
+</style></head>
+<body>
+<h1>Nine &amp; Three-Quarters: three directions</h1>
+<p class="lede">Home and one day screen, iPhone size. Same content in each; only the look and the motion differ. The “Preview” chip shows the Today view as it would look on Day II at 10:20 AM.</p>
+<div class="grid" id="g"></div>
+<script>
+var D=[
+ {f:'a-great-hall',n:'A · Candlelit Great Hall',font:"'Grenze Gotisch'",t:'Dark oak, parchment cards, floating candles under an enchanted ceiling.',
+  pal:[['Hall','#120c08'],['Oak','#2a1b10'],['Parchment','#f3e6c8'],['Gold leaf','#c9973f'],['Candle','#ffd27a'],['Claret','#7a1f24'],['Ink','#22160c']],
+  fonts:'Grenze Gotisch (display) + Alegreya (body), Alegreya SC for labels',
+  mot:'Enchanted night ceiling · floating candles · hanging house banners with crests · parchment cards with inner rule · gold-leaf diamond rules · wax-red check seals',
+  mo:'Candles bob and flicker (canvas, 12 max) · warm glow breathes on the Now card · gold shimmer sweeps today’s day pass · a wax seal presses on check-off'},
+ {f:'b-night-express',n:'B · Night Express',font:"'Gloock'",t:'Midnight navy and brass. Departure board, tickets and a rail line through the day.',
+  pal:[['Midnight','#0a1124'],['Navy','#1c2a4f'],['Brass','#b8893f'],['Brass light','#e3c48a'],['Engine red','#9e1b24'],['Ticket','#f4ecd8'],['Steam','#e8edf4']],
+  fonts:'Gloock (display) + Newsreader (body), Courier Prime for tickets and times',
+  mot:'Platform sign · departures board · die-cut day tickets · brass passenger plaques with crests · dashed rail line with stations · ticket punch',
+  mo:'Parallax starfield drift · steam rising from the bottom · departures board flips when “Next” changes · ticket punch on check-off'},
+ {f:'c-spellbook',n:'C · Spellbook',font:"'Almendra'",t:'An annotated field book: vellum, iron-gall ink, wax seals, notes in the margins.',
+  pal:[['Vellum','#f1e6cc'],['Foxing','#c9b088'],['Iron-gall','#2b1e15'],['Sepia','#6e4b2c'],['Wax','#8f1d1c'],['Herb','#4e6a3b'],['Margin blue','#3d5a8a']],
+  fonts:'Almendra (display) + Crimson Pro (body), Homemade Apple for margin notes',
+  mot:'Ribbon bookmark on today · contents page with page numbers · drop caps · hand-drawn checkboxes · wax-seal crests · botanical sprig rules · handwritten margin notes',
+  mo:'Headings write themselves in ink · the check mark draws like a quill stroke · page-turn between chapters · wax seal stamps when a day is finished'}
+];
+document.getElementById('g').innerHTML=D.map(function(d){return '<div class="col"><h2 style="font-family:'+d.font+'">'+d.n+'</h2><div class="tag">'+d.t+'</div>'
+ +'<div class="shots"><div><div class="frame"><iframe src="'+d.f+'.html#home" loading="eager" title="'+d.n+' home"></iframe></div><div class="cap">Home</div></div><div><div class="frame"><iframe src="'+d.f+'.html#day" title="'+d.n+' day"></iframe></div><div class="cap">Day II</div></div></div>'
+ +'<div class="sw">'+d.pal.map(function(p){return '<span><i style="background:'+p[1]+'"></i>'+p[0]+' '+p[1]+'</span>';}).join('')+'</div>'
+ +'<dl><dt>Type</dt><dd>'+d.fonts+'</dd><dt>Texture & motifs</dt><dd>'+d.mot+'</dd><dt>Motion signature</dt><dd>'+d.mo+'</dd></dl></div>';}).join('');
+</script>
+</body></html>

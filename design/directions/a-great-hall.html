@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direction A — Candlelit Great Hall</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--hall:#120c08;--oak:#2a1b10;--oak-lt:#3d2816;--parch:#f3e6c8;--parch-dk:#e2cfa4;--gold:#c9973f;--gold-lt:#ecc878;--candle:#ffd27a;--ink:#22160c;--claret:#7a1f24;--muted:#b9a58a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#060403;height:100%}
+.phone{position:relative;width:393px;height:852px;margin:0 auto;overflow:hidden;background:var(--hall);color:var(--parch);font-family:'Alegreya',serif}
+.sc{font-family:'Alegreya SC',serif;letter-spacing:.08em}
+.goth{font-family:'Grenze Gotisch',serif}
+/* enchanted ceiling */
+.ceiling{position:absolute;inset:0 0 auto 0;height:360px;background:radial-gradient(120% 80% at 50% 0%,#24304f 0%,#141a2c 38%,#120c08 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 120px 80px,#fff6,transparent),radial-gradient(1.5px 1.5px at 250px 40px,#fffa,transparent),radial-gradient(1px 1px at 340px 120px,#fff7,transparent),radial-gradient(1px 1px at 70px 160px,#fff5,transparent),radial-gradient(1.2px 1.2px at 300px 200px,#fff6,transparent),radial-gradient(1px 1px at 180px 150px,#fff5,transparent);opacity:.9}
+.candle{position:absolute;width:9px;border-radius:2px;background:linear-gradient(90deg,#d8cdb8,#fbf5e8 45%,#cfc2a8);animation:bob 6s ease-in-out infinite}
+.candle::before{content:"";position:absolute;left:50%;top:-14px;width:8px;height:13px;margin-left:-4px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 0 20%,var(--candle) 40%,rgba(255,150,40,.0) 75%);animation:flick 1.6s ease-in-out infinite}
+.candle::after{content:"";position:absolute;left:50%;top:-34px;width:60px;height:60px;margin-left:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,110,.28),transparent 65%)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes flick{0%,100%{transform:scaleY(1);opacity:.95}45%{transform:scaleY(1.12) skewX(2deg)}60%{transform:scaleY(.92);opacity:.8}}
+header{position:relative;z-index:2;text-align:center;padding:52px 24px 0}
+.kick{font-size:13px;color:var(--gold-lt);letter-spacing:.22em}
+h1{font-family:'Grenze Gotisch',serif;font-weight:700;font-size:50px;line-height:.98;color:var(--gold-lt);text-shadow:0 2px 0 #5a3a12,0 0 30px rgba(255,200,110,.35);margin:10px 0 6px}
+h1 em{font-style:normal;color:var(--parch)}
+.sub{font-style:italic;color:#d9c8a8;font-size:16px}
+.rule{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px auto 0;width:220px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.rule b{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+/* parchment Now card */
+.now{position:relative;z-index:2;margin:18px 18px 0;background:linear-gradient(180deg,#f6ebd1,#ead9b2);color:var(--ink);border-radius:6px;padding:16px 18px 14px;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(122,80,30,.35),inset 0 0 40px rgba(150,100,40,.25)}
+.now::before{content:"";position:absolute;inset:6px;border:1px solid rgba(122,80,30,.35);border-radius:3px;pointer-events:none}
+.now .lab{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#7a4f1c}
+.now .lab b{background:var(--claret);color:#f6ebd1;padding:3px 8px 2px;border-radius:3px;font-weight:700;letter-spacing:.12em}
+.now h2{font-family:'Grenze Gotisch',serif;font-weight:500;font-size:30px;line-height:1.05;margin:8px 0 4px;color:#2a1608}
+.now p{font-size:16px;color:#4a3420}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(122,80,30,.45);font-size:16px}
+.next span{color:#7a4f1c;font-size:12px}
+.next strong{font-weight:700}
+/* banners */
+.sec{position:relative;z-index:2;margin:18px 18px 0}
+.sec h3{font-size:13px;color:var(--gold-lt);letter-spacing:.2em;display:flex;align-items:center;gap:10px}
+.sec h3::after{content:"";flex:1;height:1px;background:rgba(201,151,63,.4)}
+.banners{display:flex;gap:10px;margin-top:12px}
+.ban{flex:1;min-height:116px;padding:10px 6px 20px;text-align:center;background:linear-gradient(180deg,var(--oak-lt),var(--oak));clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);box-shadow:inset 0 2px 0 var(--gold)}
+.ban .who{font-family:'Grenze Gotisch',serif;font-size:20px;color:var(--parch);margin-top:2px}
+.ban .h{font-size:11px;color:var(--gold-lt);letter-spacing:.12em}
+.days{display:flex;gap:8px;margin-top:12px}
+.dp{flex:1;min-height:64px;border:1px solid rgba(201,151,63,.45);border-radius:4px;text-align:center;padding:8px 2px;background:rgba(61,40,22,.5)}
+.dp .r{font-family:'Grenze Gotisch',serif;font-size:22px;color:var(--gold-lt);line-height:1}
+.dp .l{font-size:11px;color:#d9c8a8;margin-top:4px}
+.dp.on{background:linear-gradient(180deg,#f6ebd1,#e5d1a6);border-color:var(--gold)}
+.dp.on .r{color:var(--claret)}.dp.on .l{color:var(--ink);font-weight:700}
+nav{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:5;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;background:#120c08;border-top:1px solid rgba(201,151,63,.25)}
+nav a{position:relative;min-width:64px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:12px;text-decoration:none;letter-spacing:.1em}
+nav a.on{color:var(--gold-lt)}
+nav a.on::before{content:"";position:absolute;top:2px;width:5px;height:5px;border-radius:50%;background:var(--candle);box-shadow:0 0 8px var(--candle)}
+.sample{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:9;font:600 11px 'Alegreya',serif;color:#120c08;background:#ecc878;padding:3px 9px;border-radius:99px}
+/* day screen */
+.dayhead{position:relative;z-index:2;padding:54px 22px 0}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-lt);font-size:14px;letter-spacing:.14em}
+.dayhead .k{font-size:13px;color:var(--gold-lt);letter-spacing:.2em;margin-top:6px}
+.dayhead h1{font-size:58px;text-align:left;margin:4px 0 2px}
+.dayhead .sub{font-size:17px}
+.must{margin:14px 18px 0;position:relative;z-index:2;display:flex;gap:10px;align-items:center;background:rgba(122,31,36,.35);border:1px solid rgba(201,151,63,.5);border-radius:4px;padding:10px 12px;font-size:15px}
+.must b{font-size:11px;letter-spacing:.16em;color:var(--gold-lt)}
+.list{position:relative;z-index:2;margin:14px 18px 0;background:linear-gradient(180deg,#f6ebd1,#ead9b2);border-radius:6px;color:var(--ink);padding:6px 14px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 40px rgba(150,100,40,.2)}
+.stop{display:grid;grid-template-columns:54px 1fr 44px;gap:8px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(122,80,30,.25)}
+.stop:last-child{border:0}
+.stop .tm{font-family:'Grenze Gotisch',serif;font-size:21px;color:#7a4f1c;line-height:1}
+.stop .tm small{display:block;font-family:'Alegreya SC',serif;font-size:11px;letter-spacing:.1em}
+.stop h4{font-family:'Alegreya',serif;font-weight:700;font-size:17px;line-height:1.2;color:#2a1608}
+.stop p{font-size:14.5px;line-height:1.4;color:#4a3420;margin-top:3px}
+.tag{display:inline-block;font-family:'Alegreya SC',serif;font-size:11px;letter-spacing:.08em;padding:2px 7px 1px;border-radius:3px;margin-top:6px;border:1px solid #7a4f1c;color:#6a3f10}
+.tag.sig{background:var(--claret);color:#f6ebd1;border-color:var(--claret)}
+.chk{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.chk i{width:28px;height:28px;border-radius:50%;border:2px solid #7a4f1c;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.done .chk i{background:radial-gradient(circle at 35% 30%,#a8323a,#6a1419);border-color:#5a1014;color:#f6ebd1;box-shadow:0 2px 0 #3a0a0c}
+.done h4,.done p{opacity:.55}
+.stop.cur{background:linear-gradient(90deg,rgba(255,210,122,.45),rgba(255,210,122,0));margin:0 -14px;padding:12px 14px;border-left:4px solid var(--claret)}
+.nowtag{font-family:'Alegreya SC',serif;font-size:11px;letter-spacing:.14em;color:var(--claret);font-weight:700}
+</style></head>
+<body>
+<section data-screen="home" class="phone">
+  <div class="ceiling"><div class="stars"></div></div>
+  <div class="candle" style="left:22px;top:200px;height:40px"></div>
+  <div class="candle" style="left:70px;top:26px;height:26px;animation-delay:-2s"></div>
+  <div class="candle" style="left:330px;top:30px;height:30px;animation-delay:-1s"></div>
+  <div class="candle" style="left:364px;top:196px;height:32px;animation-delay:-3s"></div>
+  
+  <span class="sample">Preview · Day II, 10:20 AM</span>
+  <header>
+    <div class="kick sc">A Wizarding World Weekend</div>
+    <h1>Nine <em>&amp;</em><br>Three-Quarters</h1>
+    <div class="sub">Universal Orlando · Quincy, Staci &amp; the baby</div>
+    <div class="rule"><i></i><b></b><i></i></div>
+  </header>
+  <div class="now">
+    <div class="lab sc"><b>NOW</b><span>Day II · Hogsmeade</span></div>
+    <h2>Ollivanders wand ceremony</h2>
+    <p>Until 10:45 · stand near the front so the baby can see the lights.</p>
+    <div class="next"><div><span class="sc">NEXT</span><br><strong>Three Broomsticks</strong></div><div style="text-align:right"><span class="sc">IN</span><br><strong>1 h 40 m</strong></div></div>
+  </div>
+  <div class="sec"><h3 class="sc">The House Tables</h3>
+    <div class="banners" id="banA"></div>
+  </div>
+  <div class="sec"><h3 class="sc">Five Days</h3>
+    <div class="days" id="daysA"></div>
+  </div>
+  <nav><a class="on sc">Today</a><a class="sc">Days</a><a class="sc">Wings</a><a class="sc">Trackers</a></nav>
+</section>
+
+<section data-screen="day" class="phone" hidden>
+  <div class="ceiling" style="height:300px"><div class="stars"></div></div>
+  <div class="candle" style="left:320px;top:70px;height:40px"></div>
+  <div class="candle" style="left:360px;top:130px;height:28px;animation-delay:-2s"></div>
+  <div class="candle" style="left:270px;top:40px;height:30px;animation-delay:-3s"></div>
+  <div class="dayhead">
+    <a class="back sc">‹ The Great Hall</a>
+    <div class="k sc">Day II · Islands of Adventure</div>
+    <h1>Hogsmeade</h1>
+    <div class="sub">Snow on the roofs, Butterbeer in hand.</div>
+  </div>
+  <div class="must"><b class="sc">MUST-DO</b><span>Hagrid’s at rope drop with Rider Switch</span></div>
+  <div class="list" id="stopsA"></div>
+  <nav><a class="sc">Today</a><a class="on sc">Days</a><a class="sc">Wings</a><a class="sc">Trackers</a></nav>
+</section>
+<script src="shared.js"></script>
+<script>
+document.getElementById('banA').innerHTML = WINGS.map(function(w){ return '<div class="ban">'+crest(w.h,44,{font:'Grenze Gotisch'})+'<div class="who">'+w.who+'</div><div class="h sc">'+w.house+'</div></div>'; }).join('');
+document.getElementById('daysA').innerHTML = DAYS.map(function(d,i){ return '<div class="dp'+(i===1?' on':'')+'"><div class="r">'+d.n+'</div><div class="l">'+d.name.split(' ')[0]+'</div></div>'; }).join('');
+document.getElementById('stopsA').innerHTML = STOPS.map(function(s){ return '<div class="stop'+(s.done?' done':'')+(s.now?' cur':'')+'"><div class="tm">'+s.t+'<small>'+s.ap+'</small></div><div>'+(s.now?'<div class="nowtag">HAPPENING NOW</div>':'')+'<h4>'+s.title+'</h4><p>'+s.note+'</p><span class="tag'+(s.tag==='Signature'?' sig':'')+'">'+s.tag+'</span></div><div class="chk"><i>'+(s.done?'✓':'')+'</i></div></div>'; }).join('');
+show();
+</script>
+</body></html>
