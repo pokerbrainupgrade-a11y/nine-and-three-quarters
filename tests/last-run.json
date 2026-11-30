@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-30T02:49:44.899Z",
-  "passed": 14,
+  "at": "2026-11-30T03:18:07.020Z",
+  "passed": 15,
   "failed": 0,
   "results": [
     {
@@ -96,21 +96,35 @@
       }
     },
     {
-      "name": "brick doorway: waits, opens on tap, second tap skips, once per session",
+      "name": "brick doorway (3D): waits, opens on tap, second tap skips, once per session",
       "catches": "wall opens by itself, ignores taps, traps the user, or returns in the same session",
       "ok": true,
       "detail": {
         "shown": 1,
-        "bricks": 143,
-        "arch": 52,
+        "mode": "3d",
+        "bricks": 154,
+        "arch": 57,
+        "cols": 5,
         "home": true,
         "stillShut": true,
         "nudged": true,
         "open": true,
-        "folding": 52,
-        "othersStill": true,
+        "turning": 31,
         "goneAfterSecondTap": true,
         "shownAgain": 0,
+        "clearedItself": true,
+        "errs": []
+      }
+    },
+    {
+      "name": "flat fallback when 3D is unavailable",
+      "catches": "no WebGL = blank arrival or an error",
+      "ok": true,
+      "detail": {
+        "mode": "flat",
+        "bricks": 143,
+        "canvas": 0,
+        "folding": 52,
         "clearedItself": true,
         "errs": []
       }

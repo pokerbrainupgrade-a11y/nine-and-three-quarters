@@ -103,34 +103,50 @@ async function settle(p, ms = 400) { await p.waitForLoadState('load'); await p.w
     const c2 = await browser.newContext({ ...SIZES.iphone, timezoneId: PHX, serviceWorkers: 'block', reducedMotion: 'reduce' }); const p2 = await c2.newPage();
     await p2.goto(BASE); await settle(p2, 300); const arr = await p2.locator('[data-testid="arrival"]').count();
     // Reduced motion: the wall still shows, nothing animates while it waits, and the tap is a soft fade with no brick movement.
+    await p2.waitForFunction(() => window.N34 && N34.barrier() && N34.barrier().mode() !== 'loading', null, { timeout: 12000 });
     const idle = await p2.evaluate(() => document.getAnimations().length);
     await p2.click('[data-testid="arrival"]'); await p2.waitForTimeout(120);
-    const moving = await p2.evaluate(() => [...document.querySelectorAll('#arrival .bk')].filter(b => getComputedStyle(b).transform !== 'none' || getComputedStyle(b).animationName !== 'none').length);
+    const moving = await p2.evaluate(() => (N34.barrier() ? N34.barrier().moved() : 0) + [...document.querySelectorAll('#arrival .bk')].filter(b => getComputedStyle(b).transform !== 'none' || getComputedStyle(b).animationName !== 'none').length);
     await p2.waitForTimeout(700); const left = await p2.locator('[data-testid="arrival"]').count();
     check('reduced motion = no animation', 'motion ignores prefers-reduced-motion', !Object.keys(bad).length && arr === 1 && idle === 0 && moving === 0 && left === 0, { bad, wallShown: arr, animationsWhileWaiting: idle, bricksMovingAfterTap: moving, wallLeft: left });
     await c.close(); await c2.close();
   });
 
-  // 6. Brick doorway. Catches: the wall opening by itself, a tap not starting it, a second tap not skipping,
-  // the wall coming back in the same session, too many bricks for a phone.
+  // 6. Brick doorway (3D, with the flat wall as fallback). Catches: the wall opening by itself, a tap not starting it,
+  // a second tap not skipping, the wall coming back in the same session, too many bricks, a broken fallback.
+  const WALL_READY = () => window.N34 && N34.barrier() && N34.barrier().mode() !== 'loading';
+  const NO_GL = () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t) { return /webgl/.test(t) ? null : g.apply(this, arguments); }; };
   await section('arrival', 'brick doorway', async () => {
     const c = await browser.newContext({ ...SIZES.iphone, timezoneId: PHX, serviceWorkers: 'block' }); const p = await c.newPage();
     const errs = []; p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push(e.message));
-    await p.goto(BASE); await settle(p, 300);
-    const w = await p.evaluate(() => ({ shown: document.querySelectorAll('[data-testid="arrival"]').length, bricks: document.querySelectorAll('#arrival .bk').length, arch: document.querySelectorAll('#arrival .bk.a').length, home: !!document.querySelector('[data-route="today"]') }));
+    await p.goto(BASE); await p.waitForFunction(WALL_READY, null, { timeout: 12000 });
+    const w = await p.evaluate(() => ({ shown: document.querySelectorAll('[data-testid="arrival"]').length, mode: N34.barrier().mode(), ...N34.barrier().info(), home: !!document.querySelector('[data-route="today"]') }));
     await p.waitForTimeout(6400); // nobody taps: the hint brightens, the wall stays shut
-    const waited = await p.evaluate(() => { const a = document.getElementById('arrival'); return { stillShut: !!a && !a.classList.contains('open'), nudged: !!a && a.classList.contains('nudge') }; });
-    await p.mouse.click(150, 600); await p.waitForTimeout(350);
-    const opening = await p.evaluate(() => ({ open: document.getElementById('arrival').classList.contains('open'), folding: [...document.querySelectorAll('#arrival .bk.a')].filter(b => getComputedStyle(b).transform !== 'none').length, othersStill: [...document.querySelectorAll('#arrival .bk:not(.a)')].every(b => getComputedStyle(b).transform === 'none') }));
+    const waited = await p.evaluate(() => { const a = document.getElementById('arrival'); return { stillShut: !!a && !a.classList.contains('open') && N34.barrier().moved() === 0, nudged: !!a && a.classList.contains('nudge') }; });
+    await p.mouse.click(150, 600); await p.waitForTimeout(700);
+    const opening = await p.evaluate(() => ({ open: document.getElementById('arrival').classList.contains('open'), turning: N34.barrier().moved() }));
     await p.mouse.click(150, 600); await p.waitForTimeout(450); // second tap skips to the end
     const skipped = await p.locator('[data-testid="arrival"]').count();
-    await p.reload(); await settle(p, 400); const again = await p.locator('[data-testid="arrival"]').count();
+    await p.reload(); await settle(p, 500); const again = await p.locator('[data-testid="arrival"]').count();
     // Left alone after one tap, a fresh session runs to the end and clears itself.
-    const c2 = await browser.newContext({ ...SIZES.iphone, timezoneId: PHX, serviceWorkers: 'block' }); const q = await c2.newPage(); await q.goto(BASE); await settle(q, 300);
-    await q.mouse.click(200, 500); await q.waitForTimeout(4200); const ended = await q.locator('[data-testid="arrival"]').count();
-    const ok = w.shown === 1 && w.home && w.bricks > 100 && w.bricks <= 160 && w.arch > 20 && waited.stillShut && waited.nudged && opening.open && opening.folding > 0 && opening.othersStill && skipped === 0 && again === 0 && ended === 0 && errs.length === 0;
-    check('brick doorway: waits, opens on tap, second tap skips, once per session', 'wall opens by itself, ignores taps, traps the user, or returns in the same session', ok, { ...w, ...waited, ...opening, goneAfterSecondTap: skipped === 0, shownAgain: again, clearedItself: ended === 0, errs: errs.slice(0, 3) });
+    const c2 = await browser.newContext({ ...SIZES.iphone, timezoneId: PHX, serviceWorkers: 'block' }); const q = await c2.newPage(); await q.goto(BASE); await q.waitForFunction(WALL_READY, null, { timeout: 12000 });
+    await q.mouse.click(200, 500); await q.waitForTimeout(4300); const ended = await q.locator('[data-testid="arrival"]').count();
+    const ok = w.shown === 1 && w.mode === '3d' && w.home && w.bricks > 100 && w.bricks <= 160 && w.arch > 20 && waited.stillShut && waited.nudged && opening.open && opening.turning > 0 && skipped === 0 && again === 0 && ended === 0 && errs.length === 0;
+    check('brick doorway (3D): waits, opens on tap, second tap skips, once per session', 'wall opens by itself, ignores taps, traps the user, or returns in the same session', ok, { ...w, ...waited, ...opening, goneAfterSecondTap: skipped === 0, shownAgain: again, clearedItself: ended === 0, errs: errs.slice(0, 3) });
     await c.close(); await c2.close();
+  });
+
+  // 6b. Fallback. Catches: a device where 3D can't start getting a blank screen or an error instead of the flat wall.
+  await section('fallback', 'flat fallback', async () => {
+    const c = await browser.newContext({ ...SIZES.iphone, timezoneId: PHX, serviceWorkers: 'block' }); await c.addInitScript(NO_GL); const p = await c.newPage();
+    const errs = []; p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push(e.message));
+    await p.goto(BASE); await p.waitForFunction(WALL_READY, null, { timeout: 12000 });
+    const w = await p.evaluate(() => ({ mode: N34.barrier().mode(), bricks: document.querySelectorAll('#arrival .bk').length, canvas: document.querySelectorAll('#arrival canvas').length }));
+    await p.mouse.click(150, 600); await p.waitForTimeout(400);
+    const folding = await p.evaluate(() => [...document.querySelectorAll('#arrival .bk.a')].filter(b => getComputedStyle(b).transform !== 'none').length);
+    await p.waitForTimeout(3700); const ended = await p.locator('[data-testid="arrival"]').count();
+    check('flat fallback when 3D is unavailable', 'no WebGL = blank arrival or an error', w.mode === 'flat' && w.bricks > 100 && w.canvas === 0 && folding > 0 && ended === 0 && errs.length === 0, { ...w, folding, clearedItself: ended === 0, errs: errs.slice(0, 3) });
+    await c.close();
   });
 
   // 7. Tap targets. Catches: controls under 44px on the phone.
@@ -200,6 +216,7 @@ async function settle(p, ms = 400) { await p.waitForLoadState('load'); await p.w
         const st = await p.evaluate(async () => {
           const imgs = [...document.images].map(i => i.currentSrc || i.src);
           const uncached = []; for (const s of imgs) if (!(await caches.match(s))) uncached.push(s);
+          for (const f of ['assets/barrier3d.js?v=' + N34.version, 'assets/vendor/three-0.160.0.module.min.js', 'assets/barrier/brick-color.webp?v=' + N34.version, 'assets/barrier/brick-normal.webp?v=' + N34.version, 'assets/barrier/brick-rough.webp?v=' + N34.version]) if (!(await caches.match(new URL(f, location.href).href))) uncached.push(f);
           return { route: !!document.querySelector('[data-route]'), broken: [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.src).concat(uncached) };
         });
         if (!st.route || st.broken.length) bad[r] = st;

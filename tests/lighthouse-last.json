@@ -1,39 +1,39 @@
 {
-  "at": "2026-11-30T02:51:01.275Z",
+  "at": "2026-11-30T03:19:59.655Z",
   "rows": [
     {
       "page": "#/today",
       "performance": 88,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcp": "3.6 s",
+      "lcp": "3.5 s",
       "a11yIssues": [],
       "ok": true
     },
     {
       "page": "#/day/2",
-      "performance": 87,
+      "performance": 86,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcp": "3.8 s",
+      "lcp": "3.9 s",
       "a11yIssues": [],
       "ok": true
     },
     {
       "page": "#/wing/staci",
-      "performance": 83,
+      "performance": 82,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcp": "4.1 s",
+      "lcp": "4.2 s",
       "a11yIssues": [],
       "ok": true
     },
     {
       "page": "#/gallery",
-      "performance": 85,
+      "performance": 81,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcp": "4.1 s",
+      "lcp": "4.7 s",
       "a11yIssues": [],
       "ok": true
     },
