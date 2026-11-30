@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29T23:55:35.487Z",
+  "at": "2026-11-30T00:42:31.569Z",
   "rows": [
     {
       "page": "#/today",
@@ -12,10 +12,10 @@
     },
     {
       "page": "#/day/2",
-      "performance": 87,
+      "performance": 88,
       "accessibility": 100,
       "bestPractices": 100,
-      "lcp": "3.8 s",
+      "lcp": "3.7 s",
       "a11yIssues": [],
       "ok": true
     },
@@ -48,7 +48,7 @@
     },
     {
       "page": "#/settings",
-      "performance": 92,
+      "performance": 93,
       "accessibility": 100,
       "bestPractices": 100,
       "lcp": "3.2 s",
