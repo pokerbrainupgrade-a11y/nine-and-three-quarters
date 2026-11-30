@@ -5,6 +5,7 @@
 var VERSION = 'n34-v2.2.0';
 var SHELL = [
   './', './index.html', './assets/app.js?v=2.2.0', './assets/data.js?v=2.2.0', './assets/app.css?v=2.2.0', './manifest.webmanifest', './assets/img/credits.json?v=2.2.0',
+  './assets/barrier3d.js?v=2.2.0', './assets/vendor/three-0.160.0.module.min.js', './assets/barrier/brick-color.webp?v=2.2.0', './assets/barrier/brick-normal.webp?v=2.2.0', './assets/barrier/brick-rough.webp?v=2.2.0',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './assets/fonts/almendra-400-normal.woff2', './assets/fonts/almendra-400-italic.woff2', './assets/fonts/almendra-700-normal.woff2',
   './assets/fonts/crimson-pro-400-normal.woff2', './assets/fonts/crimson-pro-400-italic.woff2', './assets/fonts/crimson-pro-500-normal.woff2',

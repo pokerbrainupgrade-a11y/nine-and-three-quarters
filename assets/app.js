@@ -408,58 +408,85 @@ var magic = (function () {
 })();
 
 /* ---------- arrival: a brick wall that opens into a doorway ----------
-   Once per session and once per day. Never opens by itself. Bricks move with transform and opacity only.
-   Takes: quick (~2.2 s) and grand (~3.5 s); ?take= picks one, ?barrier=demo replays it without marking it seen. */
-var TAKES = { quick: { brick: 520, ripple: 640, pushAt: 900, push: 1300 }, grand: { brick: 760, ripple: 1250, pushAt: 1750, push: 1750 } };
-var TAKE = 'grand';
+   Once per session and once per day. Never opens by itself. The wall is a real 3D scene (assets/barrier3d.js, loaded
+   only here); if 3D can't start on this device it falls back to flat bricks drawn in code, without an error.
+   ?barrier=demo replays it without marking it seen; ?flat=1 forces the flat wall; ?take=quick|grand picks a pace. */
+var TAKES = { quick: { brick: 620, ripple: 640, pushAt: 900, push: 1300 }, grand: { brick: 900, ripple: 1250, pushAt: 1750, push: 1750 } };
+var TAKE = 'grand', barrier = null;
 function dayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function canGL() { try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
 function arrival() {
   var q = location.search, demo = /[?&]barrier=demo/.test(q), seen = false;
   try { seen = sessionStorage.getItem('n34-arrived') === '1' || localStorage.getItem('n34-arrived-day') === dayKey(); } catch (e) {}
   if ((seen && !demo) || /[?&]noarrive=1/.test(q)) return;
-  var tk = TAKES[(/[?&]take=(quick|grand)/.exec(q) || [])[1] || TAKE], still = rm();
+  var tk = TAKES[(/[?&]take=(quick|grand)/.exec(q) || [])[1] || TAKE], still = rm(), T = tk.pushAt + tk.push;
   var W = window.innerWidth, H = window.innerHeight;
-  // Brick grid from the screen size: 5 across on a phone (about 145 bricks), more on a wide screen.
-  var cols = Math.max(5, Math.round(W / 112)), bw = W / cols, bh = Math.round(bw * 0.42), rows = Math.ceil(H / bh);
-  // The archway: a tall opening with a round top, sized to the screen. A brick belongs to it if its centre is inside,
-  // which leaves the edge as stepped brick rather than a clean cut.
-  var aw = Math.min(W * 0.66, H * 0.44), cx = W / 2, top = H - Math.min(H * 0.74, aw * 2.05), r = aw / 2;
-  function inArch(x, y) { if (y < top) return false; if (y >= top + r) return Math.abs(x - cx) <= r; var dx = x - cx, dy = y - (top + r); return dx * dx + dy * dy <= r * r; }
-  var TONES = ['#853f27', '#793722', '#7d3a24', '#8c452b', '#74331f'], seed = 7, html = '', bricks = [];
-  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  for (var ry = 0; ry < rows; ry++) {
-    var off = ry % 2 ? -bw / 2 : 0, n = cols + (ry % 2 ? 1 : 0);
-    for (var c = 0; c < n; c++) {
-      var x = off + c * bw, y = ry * bh, mx = x + bw / 2, my = y + bh / 2, arch = inArch(mx, my);
-      bricks.push({ mx: mx, my: my, arch: arch });
-      html += '<i class="bk' + (arch ? ' a' : '') + (mx < cx ? ' l' : ' r') + '" style="left:' + x.toFixed(1) + 'px;top:' + y + 'px;width:' + (bw + 0.6).toFixed(1) + 'px;height:' + (bh + 0.6) + 'px;background-color:' + TONES[Math.floor(rnd() * TONES.length)] + '"></i>';
-    }
-  }
-  var el = document.createElement('div'); el.id = 'arrival'; el.setAttribute('data-testid', 'arrival'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'A brick wall. Tap the wall to step through');
-  el.style.setProperty('--bd', tk.brick + 'ms'); el.style.setProperty('--pa', tk.pushAt + 'ms'); el.style.setProperty('--pd', tk.push + 'ms'); el.style.setProperty('--T', (tk.pushAt + tk.push) + 'ms');
+  var aw = Math.min(W * 0.66, H * 0.44), cx = W / 2, top = H - Math.min(H * 0.74, aw * 2.05), r = aw / 2; // the archway, from the screen size
+  var el = document.createElement('div'); el.id = 'arrival'; el.className = 'wait'; el.setAttribute('data-testid', 'arrival'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'A brick wall. Tap the wall to step through');
+  el.style.setProperty('--bd', tk.brick + 'ms'); el.style.setProperty('--pa', tk.pushAt + 'ms'); el.style.setProperty('--pd', tk.push + 'ms'); el.style.setProperty('--T', T + 'ms');
   el.innerHTML = '<div class="glow" style="background:radial-gradient(ellipse ' + (aw * 0.9).toFixed(0) + 'px ' + ((H - top) * 0.75).toFixed(0) + 'px at ' + cx.toFixed(0) + 'px ' + (top + (H - top) * 0.55).toFixed(0) + 'px, rgba(255,214,140,.9), rgba(255,190,110,.35) 55%, transparent 75%)"></div>'
-    + '<div class="wall" style="transform-origin:' + cx.toFixed(0) + 'px ' + (top + (H - top) * 0.6).toFixed(0) + 'px">' + html + '</div><span class="hint" style="top:' + Math.round(top + (H - top) * 0.42) + 'px">Tap the wall</span>';
+    + '<span class="hint" style="top:' + Math.round(top + (H - top) * 0.42) + 'px">Tap the wall</span>';
   document.body.appendChild(el);
-  var state = 'wall', tEnd, tNudge = setTimeout(function () { el.classList.add('nudge'); }, 6000); // brighter hint, never auto-open
-  function done() { clearTimeout(tEnd); clearTimeout(tNudge); if (el.parentNode) el.parentNode.removeChild(el); }
+  var mode = 'loading', state = 'wall', gl = null, flat = null, tEnd, tGive, tNudge = setTimeout(function () { el.classList.add('nudge'); }, 6000); // brighter hint, never auto-open
+
+  /* Flat fallback: bricks as plain elements, moved with transform and opacity only. */
+  function buildFlat() {
+    if (mode !== 'loading') return; mode = 'flat'; clearTimeout(tGive);
+    var cols = Math.max(5, Math.round(W / 112)), bw = W / cols, bh = Math.round(bw * 0.42), rows = Math.ceil(H / bh);
+    function inArch(x, y) { if (y < top) return false; if (y >= top + r) return Math.abs(x - cx) <= r; var dx = x - cx, dy = y - (top + r); return dx * dx + dy * dy <= r * r; }
+    var TONES = ['#853f27', '#793722', '#7d3a24', '#8c452b', '#74331f'], seed = 7, html = ''; flat = [];
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var ry = 0; ry < rows; ry++) { var off = ry % 2 ? -bw / 2 : 0, n = cols + (ry % 2 ? 1 : 0);
+      for (var c = 0; c < n; c++) { var x = off + c * bw, y = ry * bh, mx = x + bw / 2, my = y + bh / 2, arch = inArch(mx, my); flat.push({ mx: mx, my: my, arch: arch });
+        html += '<i class="bk' + (arch ? ' a' : '') + (mx < cx ? ' l' : ' r') + '" style="left:' + x.toFixed(1) + 'px;top:' + y + 'px;width:' + (bw + 0.6).toFixed(1) + 'px;height:' + (bh + 0.6) + 'px;background-color:' + TONES[Math.floor(rnd() * TONES.length)] + '"></i>'; } }
+    var wall = document.createElement('div'); wall.className = 'wall'; wall.style.transformOrigin = cx.toFixed(0) + 'px ' + (top + (H - top) * 0.6).toFixed(0) + 'px'; wall.innerHTML = html;
+    el.insertBefore(wall, el.querySelector('.hint')); el.classList.remove('wait');
+  }
+  /* 3D wall: fetched only now, never blocking the home screen (which is already drawn underneath). */
+  if (/[?&]flat=1/.test(q) || !canGL()) buildFlat();
+  else {
+    var started3d = false, start3d = function () {
+    if (started3d) return; started3d = true;
+    tGive = setTimeout(buildFlat, 4000); // slow or failed download: don't leave a blank wall
+    import('./barrier3d.js?v=' + VERSION).then(function (M) {
+      if (mode !== 'loading') return;
+      var g = M.create(el, { W: W, H: H, take: tk, v: VERSION, manual: demo && /[?&]manual=1/.test(q) });
+      return g.ready.then(function () { if (mode !== 'loading') { g.dispose(); return; } mode = '3d'; gl = g; clearTimeout(tGive); el.classList.remove('wait'); el.classList.add('three'); });
+    }).catch(function () { buildFlat(); });
+    };
+    // The home screen goes first: the wall's 3D files start only after the home screen's main picture has been drawn.
+    var tries = 0, afterHome = function () {
+      if (mode !== 'loading') return;
+      var img = document.querySelector('#view [data-route] img'), go = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(function () { if (mode === 'loading') start3d(); }, 60); }); }); };
+      if (!document.querySelector('#view [data-route]') && tries++ < 40) { setTimeout(afterHome, 50); return; }
+      if (img && !img.complete) { img.addEventListener('load', go); img.addEventListener('error', go); setTimeout(go, 2500); } else go();
+    };
+    if (document.readyState === 'complete') afterHome(); else window.addEventListener('load', afterHome);
+  }
+
+  function done() { clearTimeout(tEnd); clearTimeout(tNudge); clearTimeout(tGive); if (gl) gl.dispose(); if (el.parentNode) el.parentNode.removeChild(el); barrier = null; }
   function finish() { state = 'done'; el.classList.add('skip'); tEnd = setTimeout(done, still ? 460 : 200); }
   /* The one tap handler. Attach a sound here later: it runs exactly once, on the tap that opens the wall. */
   function openBarrier(x, y) {
+    if (mode === 'loading') buildFlat(); // tapped before the 3D wall was ready
     state = 'opening'; clearTimeout(tNudge);
     if (!demo) { try { sessionStorage.setItem('n34-arrived', '1'); localStorage.setItem('n34-arrived-day', dayKey()); } catch (e) {} }
     if (still) { finish(); return; } // reduced motion: no brick movement, a soft fade
-    var far = 1, k; for (k = 0; k < bricks.length; k++) if (bricks[k].arch) far = Math.max(far, Math.hypot(bricks[k].mx - x, bricks[k].my - y));
-    var nodes = el.querySelectorAll('.bk');
-    for (k = 0; k < bricks.length; k++) if (bricks[k].arch) nodes[k].style.animationDelay = Math.round(Math.hypot(bricks[k].mx - x, bricks[k].my - y) / far * tk.ripple) + 'ms'; // nearest the tap goes first
-    el.classList.add('open'); tEnd = setTimeout(done, tk.pushAt + tk.push + 60);
+    if (mode === '3d') gl.open(x, y);
+    else { var far = 1, k, nodes = el.querySelectorAll('.bk');
+      for (k = 0; k < flat.length; k++) if (flat[k].arch) far = Math.max(far, Math.hypot(flat[k].mx - x, flat[k].my - y));
+      for (k = 0; k < flat.length; k++) if (flat[k].arch) nodes[k].style.animationDelay = Math.round(Math.hypot(flat[k].mx - x, flat[k].my - y) / far * tk.ripple) + 'ms'; }
+    el.classList.add('open'); if (!(gl && /[?&]manual=1/.test(q))) tEnd = setTimeout(done, T + 80);
   }
   function tap(e) { if (state === 'wall') openBarrier(e && e.clientX != null ? e.clientX : cx, e && e.clientY != null ? e.clientY : H * 0.6); else if (state === 'opening') finish(); /* second tap skips to the end */ }
   el.addEventListener('click', tap);
   el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(null); } else if (e.key === 'Escape') finish(); });
+  barrier = { mode: function () { return mode; }, state: function () { return state; }, total: T, info: function () { return gl ? gl.info : flat ? { bricks: flat.length, arch: flat.filter(function (b) { return b.arch; }).length } : null; },
+    moved: function () { return gl ? gl.moved() : 0; }, seek: function (ms) { if (gl) gl.seek(ms); } };
 }
 
 /* ---------- boot ---------- */
-window.N34 = { version: VERSION, images: function () { return IMG; }, magicRunning: function () { return magic.running(); }, _status: status, _parkNow: parkNow };
+window.N34 = { version: VERSION, barrier: function () { return barrier; }, images: function () { return IMG; }, magicRunning: function () { return magic.running(); }, _status: status, _parkNow: parkNow };
 function boot() {
   document.getElementById('app').addEventListener('click', onClick);
   window.addEventListener('hashchange', function () { route(); });
