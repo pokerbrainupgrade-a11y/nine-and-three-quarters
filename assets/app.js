@@ -410,16 +410,15 @@ var magic = (function () {
 /* ---------- arrival: a brick wall that opens into a doorway ----------
    Once per session and once per day. Never opens by itself. The wall is a real 3D scene (assets/barrier3d.js, loaded
    only here); if 3D can't start on this device it falls back to flat bricks drawn in code, without an error.
-   ?barrier=demo replays it without marking it seen; ?flat=1 forces the flat wall; ?take=quick|grand picks a pace. */
-var TAKES = { quick: { brick: 620, ripple: 640, pushAt: 900, push: 1300 }, grand: { brick: 900, ripple: 1250, pushAt: 1750, push: 1750 } };
-var TAKE = 'grand', barrier = null;
+   ?barrier=demo replays it without marking it seen; ?flat=1 forces the flat wall. About 3.5 seconds (Q's pick). */
+var PACE = { brick: 900, ripple: 1250, pushAt: 1750, push: 1750 }, barrier = null;
 function dayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 function canGL() { try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
 function arrival() {
   var q = location.search, demo = /[?&]barrier=demo/.test(q), seen = false;
   try { seen = sessionStorage.getItem('n34-arrived') === '1' || localStorage.getItem('n34-arrived-day') === dayKey(); } catch (e) {}
   if ((seen && !demo) || /[?&]noarrive=1/.test(q)) return;
-  var tk = TAKES[(/[?&]take=(quick|grand)/.exec(q) || [])[1] || TAKE], still = rm(), T = tk.pushAt + tk.push;
+  var tk = PACE, still = rm(), T = tk.pushAt + tk.push;
   var W = window.innerWidth, H = window.innerHeight;
   var aw = Math.min(W * 0.66, H * 0.44), cx = W / 2, top = H - Math.min(H * 0.74, aw * 2.05), r = aw / 2; // the archway, from the screen size
   var el = document.createElement('div'); el.id = 'arrival'; el.className = 'wait'; el.setAttribute('data-testid', 'arrival'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'A brick wall. Tap the wall to step through');
