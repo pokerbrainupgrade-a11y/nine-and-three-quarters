@@ -21,3 +21,7 @@ The house crests, the unsorted crest and the 9¾ wax-seal icon are original SVG/
 
 ## Facts
 Park facts verified 2026-11-29 against universalorlando.com; sources per fact in `design/facts-verified.md`.
+
+## Brick doorway
+Brick texture "Factory Brick" by Rob Tuytel, Poly Haven, CC0. 3D drawn with three.js r160 (MIT). The scene, the
+arch and the motion are original to this app. Details in `assets/credits.json`.
