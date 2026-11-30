@@ -32,8 +32,9 @@ def build(path, slot, kind):
         px -= 100
     assert os.path.getsize(out) <= MAXKB * 1024, out
     mid = im.copy(); mid.thumbnail((MID, MID), Image.LANCZOS); mout = out.replace('.webp', '-m.webp'); mid.save(mout, 'WEBP', quality=60, method=6)
-    t = ImageOps.fit(im, (THUMB, THUMB), Image.LANCZOS, centering=(.5, .45)); tout = out.replace('.webp', '-t.webp'); t.save(tout, 'WEBP', quality=60, method=6)
-    return {'file': out, 'mid': mout, 'thumb': tout, 'w': full.size[0], 'h': full.size[1], 'mw': mid.size[0], 'mh': mid.size[1]}
+    t = ImageOps.fit(im, (THUMB, THUMB), Image.LANCZOS, centering=(.5, .45)); tout = out.replace('.webp', '-t.webp'); t.save(tout, 'WEBP', quality=42, method=6)  # shown ~110 pt wide; q42 keeps the first Gallery screen light
+    g = ImageOps.fit(im, (240, 240), Image.LANCZOS, centering=(.5, .45)); gout = out.replace('.webp', '-g.webp'); g.save(gout, 'WEBP', quality=50, method=6)  # Gallery grid tile
+    return {'file': out, 'mid': mout, 'thumb': tout, 'grid': gout, 'w': full.size[0], 'h': full.size[1], 'mw': mid.size[0], 'mh': mid.size[1]}
 total = 0; counts = {'photo': 0, 'art': 0}
 for slot, e in C['slots'].items():
     for kind, folder in (('photo', 'stock'), ('art', 'gemini')):
@@ -48,8 +49,8 @@ for slot, e in C['slots'].items():
             n = prompts.get(slot, {}).get('n'); meta['credit'] = 'AI art, %s, prompt #%s' % (maker, n) if n else 'AI art, Gemini, original plate'
             meta['pulled'] = prompts.get(slot, {}).get('date', '2026-11-29'); meta['caption'] = e['title']
         e[kind] = meta; counts[kind] += 1
-        total += sum(os.path.getsize(meta[f]) for f in ('file', 'mid', 'thumb'))
-keep = set(v[k][f] for v in C['slots'].values() for k in ('photo', 'art') if k in v for f in ('file', 'mid', 'thumb'))
+        total += sum(os.path.getsize(meta[f]) for f in ('file', 'mid', 'thumb', 'grid'))
+keep = set(v[k][f] for v in C['slots'].values() for k in ('photo', 'art') if k in v for f in ('file', 'mid', 'thumb', 'grid'))
 for f in glob.glob('assets/img/web/*.webp'):
     if f not in keep: os.remove(f)
 json.dump(C, open('assets/img/credits.json', 'w'), indent=1, ensure_ascii=False)
