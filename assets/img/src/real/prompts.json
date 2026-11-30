@@ -1,0 +1,257 @@
+{
+ "wing-quincy": {
+  "n": 6,
+  "date": "2026-11-29",
+  "prompt": "A candlelit library alcove in a stone vault beneath a lake: green underwater light through a round leaded window, a silver serpent-shaped candleholder, tall stacks of old leather books, a wand resting across an open book."
+ },
+ "wing-staci": {
+  "n": 7,
+  "date": "2026-11-29",
+  "prompt": "A warm, low-ceilinged cellar common room beside a kitchen: round wooden door, honey-gold lamplight, potted plants and drying herbs hanging from the beams, a copper teapot, a yellow-and-black striped scarf over a chair, a wand on the windowsill."
+ },
+ "wing-baby": {
+  "n": 8,
+  "date": "2026-11-29",
+  "prompt": "A cosy nursery in a castle tower at night: a wooden cradle with a knitted blanket, a mobile of paper stars and tiny broomsticks, a small pointed hat on a peg, moonlight through a leaded window. No books."
+ },
+ "day1": {
+  "n": 1,
+  "date": "2026-11-29",
+  "prompt": "A pastel Italian harbour village at dusk: fishing boats moored along a curved quay, lantern light reflected on still water, a small piazza with café umbrellas, a bell tower."
+ },
+ "day2": {
+  "n": 2,
+  "date": "2026-11-29",
+  "prompt": "A snow-roofed Scottish highland village street in early morning mist, steep gables and crooked chimneys, warm glowing shop windows, a many-towered castle on a crag high above the rooftops."
+ },
+ "day3": {
+  "n": 3,
+  "date": "2026-11-29",
+  "prompt": "A narrow, crooked cobbled market street in old London with leaning shopfronts and bay windows stacked with curiosities, iron shop signs hanging on chains, and a great pale dragon statue perched on the roof of a white marble bank at the end of the street."
+ },
+ "day4": {
+  "n": 4,
+  "date": "2026-11-29",
+  "prompt": "A hidden quarter of 1920s Paris at blue hour: wrought-iron street lamps, café awnings, Art Deco façades with gilded ironwork, and at the end of the square a grand government building whose doorway glows with green firelight."
+ },
+ "day5": {
+  "n": 5,
+  "date": "2026-11-29",
+  "prompt": "A vintage red steam locomotive crossing a curved stone viaduct over a highland glen at golden hour, steam trailing back over the carriages."
+ },
+ "land-hogsmeade": {
+  "n": 9,
+  "date": "2026-11-29",
+  "prompt": "A vast many-towered castle on a rocky crag above a dark lake and pine forest, wide daytime view from across the water."
+ },
+ "land-diagon": {
+  "n": 10,
+  "date": "2026-11-29",
+  "prompt": "A grand white marble wizarding bank with crooked columns at the end of a cobbled street, a pale dragon coiled on its domed roof."
+ },
+ "land-ministry": {
+  "n": 11,
+  "date": "2026-11-29",
+  "prompt": "A monumental Art Deco ministry atrium with dark green glazed tiles, golden arches and rows of tall fireplaces glowing green."
+ },
+ "fly": {
+  "n": 12,
+  "date": "2026-11-29",
+  "prompt": "View from an aeroplane window over a sea of morning clouds, the wing tip catching the sun."
+ },
+ "portofino-hotel": {
+  "n": 13,
+  "date": "2026-11-29",
+  "prompt": "A grand pastel Italian waterfront hotel with shuttered windows and terracotta roofs around a small harbour, bright midday."
+ },
+ "portofino-harbor": {
+  "n": 14,
+  "date": "2026-11-29",
+  "prompt": "A harbourside piazza at sunset, café tables and strings of lanterns, small boats rocking on golden water."
+ },
+ "mama-dellas": {
+  "n": 15,
+  "date": "2026-11-29",
+  "prompt": "A cosy trattoria table: a wide bowl of hand-rolled pasta, a carafe of red wine, a candle, patterned wallpaper behind."
+ },
+ "early-entry": {
+  "n": 16,
+  "date": "2026-11-29",
+  "prompt": "Tall iron park gates beside a stone lighthouse at first light, lamps still lit, an empty path leading in."
+ },
+ "hagrids": {
+  "n": 17,
+  "date": "2026-11-29",
+  "prompt": "An old enchanted motorbike with a sidecar parked beside mossy castle ruins at the edge of a dark forest."
+ },
+ "forbidden-journey": {
+  "n": 18,
+  "date": "2026-11-29",
+  "prompt": "Looking up at towering castle gates flanked by stone pillars topped with winged boars, the castle rising steeply behind."
+ },
+ "ollivanders": {
+  "n": 19,
+  "date": "2026-11-29",
+  "prompt": "The inside of a narrow wand shop: thousands of slim boxes stacked floor to ceiling, a rolling ladder, one lamp on a dusty counter."
+ },
+ "three-broomsticks": {
+  "n": 20,
+  "date": "2026-11-29",
+  "prompt": "A timber-beamed country inn hall with iron chandeliers, long tables and three broomsticks crossed above a great fireplace."
+ },
+ "pool": {
+  "n": 21,
+  "date": "2026-11-29",
+  "prompt": "A quiet resort swimming pool edged with striped umbrellas and cypress trees in drowsy afternoon sun."
+ },
+ "hotel-dinner": {
+  "n": 22,
+  "date": "2026-11-29",
+  "prompt": "A wood-fired pizza on a wooden board on an outdoor table in an Italian piazza at early evening."
+ },
+ "castle-night": {
+  "n": 23,
+  "date": "2026-11-29",
+  "prompt": "A great castle at night, its towers washed in coloured light and sparks, seen from a village street below."
+ },
+ "london-waterfront": {
+  "n": 24,
+  "date": "2026-11-29",
+  "prompt": "A tall, narrow, purple triple-decker bus parked on a foggy London street beside Georgian townhouses and a gas lamp."
+ },
+ "gringotts": {
+  "n": 25,
+  "date": "2026-11-29",
+  "prompt": "A long marble banking hall under huge crystal chandeliers, high clerks' desks down both sides with brass scales and ledgers."
+ },
+ "knockturn": {
+  "n": 26,
+  "date": "2026-11-29",
+  "prompt": "A dark, narrow alley of sinister shops under a permanent night sky, crooked lanterns, a hanging sign shaped like a skeletal hand."
+ },
+ "leaky-cauldron": {
+  "n": 27,
+  "date": "2026-11-29",
+  "prompt": "A shabby, welcoming old pub interior with a huge fireplace, blackened beams and a cauldron-shaped sign by the door."
+ },
+ "hogwarts-express": {
+  "n": 28,
+  "date": "2026-11-29",
+  "prompt": "A red steam locomotive waiting at a brick railway platform under an iron-and-glass roof, steam curling round a luggage trolley."
+ },
+ "dragon": {
+  "n": 29,
+  "date": "2026-11-29",
+  "prompt": "A pale dragon on a bank rooftop breathing a plume of fire into the dusk above a crooked street."
+ },
+ "toothsome": {
+  "n": 30,
+  "date": "2026-11-29",
+  "prompt": "A fantastical steampunk chocolate factory with tall brass smokestacks and riveted pipes beside a canal at twilight."
+ },
+ "epic-entrance": {
+  "n": 31,
+  "date": "2026-11-29",
+  "prompt": "A monumental celestial gateway tower of brass rings and astrolabe gears at the entrance to a great garden park, dawn."
+ },
+ "battle-ministry": {
+  "n": 32,
+  "date": "2026-11-29",
+  "prompt": "A row of tall arched fireplaces burning with green flame in a vast dark-tiled government hall, a brass lift cage beyond."
+ },
+ "place-cachee": {
+  "n": 33,
+  "date": "2026-11-29",
+  "prompt": "A hidden Paris square in the 1920s: striped café awnings, wrought-iron balconies, a Métro-style entrance arch and a circus poster column without text."
+ },
+ "cirque-arcanus": {
+  "n": 34,
+  "date": "2026-11-29",
+  "prompt": "A magical circus big top striped in midnight blue and gold, lanterns strung outside, the silhouette of a great bird above."
+ },
+ "quiet-hour": {
+  "n": 35,
+  "date": "2026-11-29",
+  "prompt": "A pram parked in dappled shade under plane trees beside a park bench, a blanket and a picnic basket."
+ },
+ "other-world": {
+  "n": 36,
+  "date": "2026-11-29",
+  "prompt": "A Viking village of carved wooden longhouses on sea cliffs with small dragons wheeling in the sky."
+ },
+ "celestial-park": {
+  "n": 37,
+  "date": "2026-11-29",
+  "prompt": "Illuminated fountains and star-patterned gardens at dusk, a great carousel of constellations glowing in the distance."
+ },
+ "breakfast": {
+  "n": 38,
+  "date": "2026-11-29",
+  "prompt": "A small café table in morning light: two espresso cups, a basket of pastries, a folded newspaper without text, harbour behind."
+ },
+ "checkout": {
+  "n": 39,
+  "date": "2026-11-29",
+  "prompt": "Worn leather trunks and suitcases stacked on a brass hotel luggage cart in a marble lobby."
+ },
+ "butterbeer": {
+  "n": 40,
+  "date": "2026-11-29",
+  "prompt": "A frothy mug of golden butterscotch drink on a barrel-top beside a red wooden street cart."
+ },
+ "owl-post": {
+  "n": 41,
+  "date": "2026-11-29",
+  "prompt": "A village post office with owls roosting in the rafters, pigeonholes of parcels and a brass stamp on the counter."
+ },
+ "fly-home": {
+  "n": 42,
+  "date": "2026-11-29",
+  "prompt": "An aeroplane wing against a deep orange sunset above the clouds, seen from the window."
+ },
+ "borgin-burkes": {
+  "n": 43,
+  "date": "2026-11-29",
+  "prompt": "A dim curiosity shop of dark antiques: a tall black lacquered cabinet, skulls, a withered hand on a cushion, dusty glass cases."
+ },
+ "shopfronts": {
+  "n": 44,
+  "date": "2026-11-29",
+  "prompt": "Crooked wizarding shop windows: brass telescopes and globes in one, self-writing quills and ink bottles in the next."
+ },
+ "spell-spot": {
+  "n": 45,
+  "date": "2026-11-29",
+  "prompt": "A hand holding a slender wooden wand, pointing at a shop window where a feather floats; a brass medallion set in the cobbles."
+ },
+ "hogs-head": {
+  "n": 46,
+  "date": "2026-11-29",
+  "prompt": "A rough village tavern bar with a boar's head mounted behind it, barrels, pewter tankards and a single lantern."
+ },
+ "florean": {
+  "n": 47,
+  "date": "2026-11-29",
+  "prompt": "A cheerful ice-cream parlour with a striped awning and a tall swirled cone on the counter."
+ },
+ "weasleys": {
+  "n": 48,
+  "date": "2026-11-29",
+  "prompt": "A riotous orange joke-shop front several storeys tall, its windows crammed with fireworks, tricks and toys, a top hat tipping on the roof."
+ },
+ "madam-malkins": {
+  "n": 49,
+  "date": "2026-11-29",
+  "prompt": "A robe-maker's shop: dark robes on wooden mannequins, bolts of cloth, striped scarves and a tape measure floating in mid-air."
+ },
+ "hippogriff": {
+  "n": 50,
+  "date": "2026-11-29",
+  "prompt": "A proud hippogriff, half eagle and half horse, standing in a pumpkin patch beside a small round stone hut."
+ },
+ "stroller": {
+  "n": 51,
+  "date": "2026-11-29",
+  "prompt": "A parent seen from behind pushing a pram along a cobbled village street towards a distant castle."
+ }
+}

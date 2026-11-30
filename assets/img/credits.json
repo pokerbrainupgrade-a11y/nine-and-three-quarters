@@ -898,7 +898,19 @@
     "pulled": "2026-11-29",
     "caption": "The Gringotts dragon over Diagon Alley at night with a burst of fire at its mouth."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/dragon-art.webp",
+    "mid": "assets/img/web/dragon-art-m.webp",
+    "thumb": "assets/img/web/dragon-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #29",
+    "pulled": "2026-11-29",
+    "caption": "Diagon after dark"
+   }
   },
   "toothsome": {
    "title": "Toothsome Chocolate Emporium",
@@ -921,7 +933,19 @@
     "pulled": "2026-11-29",
     "caption": "The steampunk factory facade and smokestacks of Toothsome Chocolate Emporium at CityWalk Orlando."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/toothsome-art.webp",
+    "mid": "assets/img/web/toothsome-art-m.webp",
+    "thumb": "assets/img/web/toothsome-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #30",
+    "pulled": "2026-11-29",
+    "caption": "Toothsome Chocolate Emporium"
+   }
   },
   "epic-entrance": {
    "title": "To Epic Universe",
@@ -944,7 +968,19 @@
     "pulled": "2026-11-29",
     "caption": "The Chronos tower and entry arch at the front gate of Epic Universe."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/epic-entrance-art.webp",
+    "mid": "assets/img/web/epic-entrance-art-m.webp",
+    "thumb": "assets/img/web/epic-entrance-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #31",
+    "pulled": "2026-11-29",
+    "caption": "To Epic Universe"
+   }
   },
   "battle-ministry": {
    "title": "Harry Potter and the Battle at the Ministry",
@@ -967,7 +1003,19 @@
     "pulled": "2026-11-29",
     "caption": "The Ministry of Magic atrium with its golden statue and tiled arch, at the Battle at the Ministry attraction in Epic Universe."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/battle-ministry-art.webp",
+    "mid": "assets/img/web/battle-ministry-art-m.webp",
+    "thumb": "assets/img/web/battle-ministry-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #32",
+    "pulled": "2026-11-29",
+    "caption": "Harry Potter and the Battle at the Ministry"
+   }
   },
   "place-cachee": {
    "title": "Wander Place Cachée",
@@ -990,7 +1038,19 @@
     "pulled": "2026-11-29",
     "caption": "An Art Nouveau Paris facade with wrought-iron balconies above the Metrofloo entrance in the Ministry of Magic land, Epic Universe."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/place-cachee-art.webp",
+    "mid": "assets/img/web/place-cachee-art-m.webp",
+    "thumb": "assets/img/web/place-cachee-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #33",
+    "pulled": "2026-11-29",
+    "caption": "Wander Place Cachée"
+   }
   },
   "cirque-arcanus": {
    "title": "Le Cirque Arcanus",
@@ -1013,7 +1073,19 @@
     "pulled": "2026-11-29",
     "caption": "The Le Cirque Arcanus pre-show tent with its marquee and string lights at Epic Universe."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/cirque-arcanus-art.webp",
+    "mid": "assets/img/web/cirque-arcanus-art-m.webp",
+    "thumb": "assets/img/web/cirque-arcanus-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #34",
+    "pulled": "2026-11-29",
+    "caption": "Le Cirque Arcanus"
+   }
   },
   "quiet-hour": {
    "title": "Lunch & a quiet hour",
@@ -1036,7 +1108,19 @@
     "pulled": "2026-11-29",
     "caption": "A covered baby stroller parked beside a stone bench and climbing plants in a sunlit courtyard."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/quiet-hour-art.webp",
+    "mid": "assets/img/web/quiet-hour-art-m.webp",
+    "thumb": "assets/img/web/quiet-hour-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #35",
+    "pulled": "2026-11-29",
+    "caption": "Lunch & a quiet hour"
+   }
   },
   "other-world": {
    "title": "One more world",
@@ -1059,7 +1143,19 @@
     "pulled": "2026-11-29",
     "caption": "Super Nintendo World at Epic Universe seen from above, with Bowser's castle and Mushroom Kingdom scenery."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/other-world-art.webp",
+    "mid": "assets/img/web/other-world-art-m.webp",
+    "thumb": "assets/img/web/other-world-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #36",
+    "pulled": "2026-11-29",
+    "caption": "One more world"
+   }
   },
   "celestial-park": {
    "title": "Celestial Park at dusk",
@@ -1082,7 +1178,19 @@
     "pulled": "2026-11-29",
     "caption": "Celestial Park at Epic Universe with the Constellation Carousel dome, fountains and gardens in daylight."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/celestial-park-art.webp",
+    "mid": "assets/img/web/celestial-park-art-m.webp",
+    "thumb": "assets/img/web/celestial-park-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #37",
+    "pulled": "2026-11-29",
+    "caption": "Celestial Park at dusk"
+   }
   },
   "breakfast": {
    "title": "Slow breakfast on the piazza",
@@ -1105,7 +1213,19 @@
     "pulled": "2026-11-29",
     "caption": "A cappuccino and a croissant on an outdoor cafe table in soft morning light."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/breakfast-art.webp",
+    "mid": "assets/img/web/breakfast-art-m.webp",
+    "thumb": "assets/img/web/breakfast-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #38",
+    "pulled": "2026-11-29",
+    "caption": "Slow breakfast on the piazza"
+   }
   },
   "checkout": {
    "title": "Check out, bags held",
@@ -1128,7 +1248,19 @@
     "pulled": "2026-11-29",
     "caption": "A stack of vintage leather suitcases with old travel stickers."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/checkout-art.webp",
+    "mid": "assets/img/web/checkout-art-m.webp",
+    "thumb": "assets/img/web/checkout-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #39",
+    "pulled": "2026-11-29",
+    "caption": "Check out, bags held"
+   }
   },
   "butterbeer": {
    "title": "One last Butterbeer",
@@ -1151,7 +1283,19 @@
     "pulled": "2026-11-29",
     "caption": "A hand raises a cup of Butterbeer in front of the red Butterbeer barrel cart in Hogsmeade."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/butterbeer-art.webp",
+    "mid": "assets/img/web/butterbeer-art-m.webp",
+    "thumb": "assets/img/web/butterbeer-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #40",
+    "pulled": "2026-11-29",
+    "caption": "One last Butterbeer"
+   }
   },
   "owl-post": {
    "title": "Owl Post",
@@ -1174,7 +1318,19 @@
     "pulled": "2026-11-29",
     "caption": "The lamplit bay window of the Owl Post in Hogsmeade, filled with parcels."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/owl-post-art.webp",
+    "mid": "assets/img/web/owl-post-art-m.webp",
+    "thumb": "assets/img/web/owl-post-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #41",
+    "pulled": "2026-11-29",
+    "caption": "Owl Post"
+   }
   },
   "fly-home": {
    "title": "To MCO and home",
@@ -1197,7 +1353,19 @@
     "pulled": "2026-11-29",
     "caption": "An airplane wing glowing orange and pink at sunset, seen from the window."
    },
-   "pick": "photo"
+   "pick": "photo",
+   "art": {
+    "file": "assets/img/web/fly-home-art.webp",
+    "mid": "assets/img/web/fly-home-art-m.webp",
+    "thumb": "assets/img/web/fly-home-art-t.webp",
+    "w": 800,
+    "h": 533,
+    "mw": 640,
+    "mh": 427,
+    "credit": "AI art, ChatGPT, prompt #42",
+    "pulled": "2026-11-29",
+    "caption": "To MCO and home"
+   }
   },
   "borgin-burkes": {
    "title": "The Vanishing Cabinet in Borgin and Burkes",

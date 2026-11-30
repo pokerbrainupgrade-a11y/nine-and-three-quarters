@@ -8,8 +8,8 @@ date it was pulled; the Gallery reads its credit lines from that file.
   Commons API on 2026-11-29) and Unsplash (3, Unsplash License). Originals in `assets/img/src/stock/`. Shown in the
   app with a sepia tone and a cropped frame (changes permitted by all of these licenses). Nothing was taken from
   Universal, Warner Bros, fan sites, news sites or Google Images.
-- **Art (28):** generated with Google Gemini from the prompts in `design/image-prompts.md`; no characters, actor
-  likenesses, film stills, crests or logos. Originals and captures in `assets/img/src/gemini/`.
+- **Art (42):** 28 generated with Google Gemini and 14 with ChatGPT, from the prompts in `design/image-prompts.md`; no characters, actor
+  likenesses, film stills, crests or logos. Originals and captures in `assets/img/src/gemini/` and `assets/img/src/chatgpt/`.
 
 ## Crests and icon
 The house crests, the unsorted crest and the 9¾ wax-seal icon are original SVG/CSS drawings made for this app.

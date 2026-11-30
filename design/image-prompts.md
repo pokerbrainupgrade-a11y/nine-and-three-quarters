@@ -98,3 +98,19 @@ Status column: queued → done / regenerated / dropped.
 - Stopped at #29 (dragon): Gemini said "I can create more images as soon as your limit resets. Check your usage in Settings." Banner: limit resets 7:28 PM. 23 prompts stay queued above.
 - Chrome blocked Gemini downloads after scripted clicks, so #9–#28 were saved as screen captures (1038×681, inside the paper border) rather than full-size originals. Full-size versions remain in the Gemini chat "Castle on a Crag".
 - No stock photo was uploaded to Gemini as a reference; every prompt was written from the scene description.
+
+### Pass 2b — ChatGPT (2026-11-29)
+Q asked for ChatGPT to cover what Gemini's limit left. 14 of the 23 queued prompts were generated there in the
+engraved style lock (#29–#42: dragon … fly-home, 1536×1024 downloads in `assets/img/src/chatgpt/`), then the run
+was stopped. Still without art: borgin-burkes, shopfronts, spell-spot, hogs-head, florean, weasleys,
+madam-malkins, hippogriff, stroller. ChatGPT's rendering is warmer and more painterly than Gemini's engravings.
+
+## Pass 3 — realistic photographs (QUEUED, not started)
+Q's direction 2026-11-29: the AI pictures should look like real-life photographs, not drawings. To do when usage
+renews: regenerate all 51 slots from `assets/img/src/real/prompts.json` into `assets/img/src/real/<slot>.png`,
+then swap the pipeline to the version saved as `tools/images-realistic-pass.py.txt` (art from `src/real` only,
+credit "AI-generated image, <maker>, prompt #N"). New style lock:
+> Create a photorealistic image that looks like a real photograph taken on location with a full-frame camera:
+> natural light, true-to-life materials and textures, realistic depth of field, subtle film grain, warm slightly
+> muted colour grade. Not an illustration, drawing, painting or 3D render. Landscape 3:2, filling the frame.
+> No people's faces, no text, no lettering, no logos, no watermarks. Subject: <prompt>
