@@ -1,7 +1,7 @@
 /* Nine & Three-Quarters — app engine (Spellbook). Content lives in assets/data.js. */
 'use strict';
 (function () {
-var VERSION = '2.1.0';
+var VERSION = '2.1.1';
 var KEY = 'n34', OLD_KEY = 'hogwarts-companion-trackers';
 var TRK_SIZES = { bb: 4, worlds: 3, spells: 6, eggs: 6, baby: 6 };
 var IMG = { slots: {} }; // loaded at boot from assets/img/credits.json: files, captions, credits per slot id
@@ -428,7 +428,7 @@ function boot() {
   arrival();
   var go = function () { route(); };
   // Pictures are described in one file; the app still opens (with fallback tiles) if it can't be read.
-  fetch('assets/img/credits.json').then(function (r) { return r.json(); }).then(function (j) { if (j && j.slots) IMG = j; }).catch(function () {}).then(go);
+  fetch('assets/img/credits.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (j) { if (j && j.slots) IMG = j; }).catch(function () {}).then(go);
   setInterval(function () { var r = (location.hash || '#/today').split('/')[1] || 'today'; if (r === 'today' && !document.hidden) route(true); }, 60000);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

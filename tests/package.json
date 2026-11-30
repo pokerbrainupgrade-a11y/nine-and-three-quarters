@@ -3,7 +3,7 @@
   "private": true,
   "description": "Playwright + Lighthouse checks for Nine & Three-Quarters. Not shipped; the app itself has no build.",
   "scripts": {
-    "test": "node e2e.js && node upgrade.js",
+    "test": "node e2e.js && node upgrade.js && node upgrade2.js",
     "lighthouse": "node lighthouse.js",
     "shots": "node shots.js"
   },

@@ -2,9 +2,9 @@
    Bump VERSION on every release: a new name makes phones install the new files and drop the old cache.
    Pages: network first, cache fallback. Code (js/css/json): served from cache, refreshed in the background.
    Fonts and images: cache first. Everything in SHELL is stored on first visit, so the app works with no signal. */
-var VERSION = 'n34-v2.1.0';
+var VERSION = 'n34-v2.1.1';
 var SHELL = [
-  './', './index.html', './assets/app.js', './assets/data.js', './assets/app.css', './manifest.webmanifest', './assets/img/credits.json',
+  './', './index.html', './assets/app.js?v=2.1.1', './assets/data.js?v=2.1.1', './assets/app.css?v=2.1.1', './manifest.webmanifest', './assets/img/credits.json?v=2.1.1',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './assets/fonts/almendra-400-normal.woff2', './assets/fonts/almendra-400-italic.woff2', './assets/fonts/almendra-700-normal.woff2',
   './assets/fonts/crimson-pro-400-normal.woff2', './assets/fonts/crimson-pro-400-italic.woff2', './assets/fonts/crimson-pro-500-normal.woff2',
@@ -26,7 +26,8 @@ function pictures() {
 self.addEventListener('install', function (e) {
   self.skipWaiting();
   e.waitUntil(caches.open(VERSION).then(function (c) {
-    return c.addAll(SHELL).then(pictures).then(function (list) {
+    // cache:'reload' = ask the server, not the browser's 10-minute HTTP cache, so an update is never built from stale files
+    return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: 'reload' }); })).then(pictures).then(function (list) {
       // one failed picture must not block the install
       return Promise.all(list.map(function (u) { return c.add(u).catch(function () {}); }));
     });
