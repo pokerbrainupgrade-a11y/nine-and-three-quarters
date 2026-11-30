@@ -102,20 +102,35 @@ async function settle(p, ms = 400) { await p.waitForLoadState('load'); await p.w
     // Arrival transition must be skipped entirely under reduced motion.
     const c2 = await browser.newContext({ ...SIZES.iphone, timezoneId: PHX, serviceWorkers: 'block', reducedMotion: 'reduce' }); const p2 = await c2.newPage();
     await p2.goto(BASE); await settle(p2, 300); const arr = await p2.locator('[data-testid="arrival"]').count();
-    check('reduced motion = no animation', 'motion ignores prefers-reduced-motion', !Object.keys(bad).length && arr === 0, { bad, arrivalShown: arr });
+    // Reduced motion: the wall still shows, nothing animates while it waits, and the tap is a soft fade with no brick movement.
+    const idle = await p2.evaluate(() => document.getAnimations().length);
+    await p2.click('[data-testid="arrival"]'); await p2.waitForTimeout(120);
+    const moving = await p2.evaluate(() => [...document.querySelectorAll('#arrival .bk')].filter(b => getComputedStyle(b).transform !== 'none' || getComputedStyle(b).animationName !== 'none').length);
+    await p2.waitForTimeout(700); const left = await p2.locator('[data-testid="arrival"]').count();
+    check('reduced motion = no animation', 'motion ignores prefers-reduced-motion', !Object.keys(bad).length && arr === 1 && idle === 0 && moving === 0 && left === 0, { bad, wallShown: arr, animationsWhileWaiting: idle, bricksMovingAfterTap: moving, wallLeft: left });
     await c.close(); await c2.close();
   });
 
-  // 6. Arrival transition: once per session and skippable. Catches: it blocking the app every open, or trapping the user.
-  await section('arrival', 'arrival once per session, skippable', async () => {
+  // 6. Brick doorway. Catches: the wall opening by itself, a tap not starting it, a second tap not skipping,
+  // the wall coming back in the same session, too many bricks for a phone.
+  await section('arrival', 'brick doorway', async () => {
     const c = await browser.newContext({ ...SIZES.iphone, timezoneId: PHX, serviceWorkers: 'block' }); const p = await c.newPage();
+    const errs = []; p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE); await settle(p, 300);
-    const shown = await p.locator('[data-testid="arrival"]').count();
-    await p.click('[data-testid="arrival"]'); await p.waitForTimeout(700);
-    const gone = await p.locator('[data-testid="arrival"]').count();
-    await p.reload(); await settle(p, 300); const again = await p.locator('[data-testid="arrival"]').count();
-    check('arrival once per session, skippable', 'barrier transition unskippable or shown every load', shown === 1 && gone === 0 && again === 0, { shown, gone, again });
-    await c.close();
+    const w = await p.evaluate(() => ({ shown: document.querySelectorAll('[data-testid="arrival"]').length, bricks: document.querySelectorAll('#arrival .bk').length, arch: document.querySelectorAll('#arrival .bk.a').length, home: !!document.querySelector('[data-route="today"]') }));
+    await p.waitForTimeout(6400); // nobody taps: the hint brightens, the wall stays shut
+    const waited = await p.evaluate(() => { const a = document.getElementById('arrival'); return { stillShut: !!a && !a.classList.contains('open'), nudged: !!a && a.classList.contains('nudge') }; });
+    await p.mouse.click(150, 600); await p.waitForTimeout(350);
+    const opening = await p.evaluate(() => ({ open: document.getElementById('arrival').classList.contains('open'), folding: [...document.querySelectorAll('#arrival .bk.a')].filter(b => getComputedStyle(b).transform !== 'none').length, othersStill: [...document.querySelectorAll('#arrival .bk:not(.a)')].every(b => getComputedStyle(b).transform === 'none') }));
+    await p.mouse.click(150, 600); await p.waitForTimeout(450); // second tap skips to the end
+    const skipped = await p.locator('[data-testid="arrival"]').count();
+    await p.reload(); await settle(p, 400); const again = await p.locator('[data-testid="arrival"]').count();
+    // Left alone after one tap, a fresh session runs to the end and clears itself.
+    const c2 = await browser.newContext({ ...SIZES.iphone, timezoneId: PHX, serviceWorkers: 'block' }); const q = await c2.newPage(); await q.goto(BASE); await settle(q, 300);
+    await q.mouse.click(200, 500); await q.waitForTimeout(4200); const ended = await q.locator('[data-testid="arrival"]').count();
+    const ok = w.shown === 1 && w.home && w.bricks > 100 && w.bricks <= 160 && w.arch > 20 && waited.stillShut && waited.nudged && opening.open && opening.folding > 0 && opening.othersStill && skipped === 0 && again === 0 && ended === 0 && errs.length === 0;
+    check('brick doorway: waits, opens on tap, second tap skips, once per session', 'wall opens by itself, ignores taps, traps the user, or returns in the same session', ok, { ...w, ...waited, ...opening, goneAfterSecondTap: skipped === 0, shownAgain: again, clearedItself: ended === 0, errs: errs.slice(0, 3) });
+    await c.close(); await c2.close();
   });
 
   // 7. Tap targets. Catches: controls under 44px on the phone.
@@ -167,7 +182,7 @@ async function settle(p, ms = 400) { await p.waitForLoadState('load'); await p.w
       return { linked: ids.length, unknown, nocredit, empty };
     });
     // The app hides a failed picture behind a fallback tile, so ask for every file by name too.
-    const missing = await p.evaluate(async () => { const out = []; for (const [k, s] of Object.entries(window.N34.images().slots)) for (const kind of ['photo', 'art']) if (s[kind]) for (const f of ['file', 'mid', 'thumb']) { const r = await fetch(s[kind][f], { method: 'HEAD' }).catch(() => null); if (!r || !r.ok) out.push(s[kind][f]); } return out; });
+    const missing = await p.evaluate(async () => { const out = []; for (const [k, s] of Object.entries(window.N34.images().slots)) for (const kind of ['photo', 'art']) if (s[kind]) for (const f of ['file', 'mid', 'thumb', 'grid']) { const r = await fetch(s[kind][f], { method: 'HEAD' }).catch(() => null); if (!r || !r.ok) out.push(s[kind][f]); } return out; });
     const tiles = await p.evaluate(() => document.querySelectorAll('#view .nopic').length); data.missing = missing; data.fallbackTilesOnLastPage = tiles;
     check('pictures: none broken, every slot known and credited', 'broken images or uncredited pictures', bad.length === 0 && data.unknown.length === 0 && data.nocredit.length === 0 && missing.length === 0, { broken: bad.slice(0, 5), ...data });
     await c.close();

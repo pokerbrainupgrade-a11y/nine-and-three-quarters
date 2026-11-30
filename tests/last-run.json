@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T01:18:16.857Z",
+  "at": "2026-11-30T02:49:44.899Z",
   "passed": 14,
   "failed": 0,
   "results": [
@@ -89,17 +89,30 @@
       "ok": true,
       "detail": {
         "bad": {},
-        "arrivalShown": 0
+        "wallShown": 1,
+        "animationsWhileWaiting": 0,
+        "bricksMovingAfterTap": 0,
+        "wallLeft": 0
       }
     },
     {
-      "name": "arrival once per session, skippable",
-      "catches": "barrier transition unskippable or shown every load",
+      "name": "brick doorway: waits, opens on tap, second tap skips, once per session",
+      "catches": "wall opens by itself, ignores taps, traps the user, or returns in the same session",
       "ok": true,
       "detail": {
         "shown": 1,
-        "gone": 0,
-        "again": 0
+        "bricks": 143,
+        "arch": 52,
+        "home": true,
+        "stillShut": true,
+        "nudged": true,
+        "open": true,
+        "folding": 52,
+        "othersStill": true,
+        "goneAfterSecondTap": true,
+        "shownAgain": 0,
+        "clearedItself": true,
+        "errs": []
       }
     },
     {
