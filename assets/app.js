@@ -1,7 +1,7 @@
 /* Nine & Three-Quarters — app engine (Spellbook). Content lives in assets/data.js. */
 'use strict';
 (function () {
-var VERSION = '2.1.1';
+var VERSION = '2.2.0';
 var KEY = 'n34', OLD_KEY = 'hogwarts-companion-trackers';
 var TRK_SIZES = { bb: 4, worlds: 3, spells: 6, eggs: 6, baby: 6 };
 var IMG = { slots: {} }; // loaded at boot from assets/img/credits.json: files, captions, credits per slot id
@@ -257,7 +257,7 @@ function notFound() { return top('#/today', 'Today') + '<div class="dh"><h1>Page
 /* ---------- gallery ---------- */
 var G = { mode: 'all' }, V = { list: [], i: 0, from: null };
 var GMODES = [['all', 'All'], ['day', 'By day'], ['land', 'By land'], ['photo', 'Photos'], ['art', 'Art']];
-function gTile(c) { return '<button type="button" class="gt" data-act="view" data-scope="g" data-key="' + c.key + '" aria-label="' + (c.k === 'art' ? 'Art: ' : 'Photo: ') + esc(c.v.caption || c.s.title) + '"><img class="' + c.k + '" src="' + esc(c.v.thumb) + '" alt="" width="400" height="400" loading="lazy" decoding="async">' + (c.k === 'art' ? '<span class="badge">Art</span>' : '') + '</button>'; }
+function gTile(c, i) { var first = i < 6, top = i < 15; /* the first screen loads at once (two rows with priority); the rest as you scroll */ return '<button type="button" class="gt" data-act="view" data-scope="g" data-key="' + c.key + '" aria-label="' + (c.k === 'art' ? 'Art: ' : 'Photo: ') + esc(c.v.caption || c.s.title) + '"><img class="' + c.k + '" src="' + esc(c.v.grid || c.v.thumb) + '" alt="" width="240" height="240" ' + (first ? 'fetchpriority="high"' : top ? '' : 'loading="lazy"') + ' decoding="async">' + (c.k === 'art' ? '<span class="badge">Art</span>' : '') + '</button>'; }
 function gGroups() {
   var all = allPics(), m = G.mode;
   if (m === 'photo' || m === 'art') return [{ t: '', items: all.filter(function (c) { return c.k === m; }) }];
@@ -270,7 +270,8 @@ function galleryHTML() {
   var h = top('#/today', 'Today') + '<div class="dh"><div class="kick">The plates & photographs</div><h1 class="ink">Gallery</h1></div>'
     + '<p class="lede">' + (n ? n + ' pictures. Tap one to open it; swipe to turn the page.' : 'No pictures yet.') + '</p>'
     + '<div class="chips" role="group" aria-label="Filter pictures">' + GMODES.map(function (m) { return '<button type="button" class="chip" data-act="gmode" data-m="' + m[0] + '" aria-pressed="' + (G.mode === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div>';
-  groups.forEach(function (g) { h += (g.t ? '<h2 class="gh">' + esc(g.t) + '</h2>' : '') + '<div class="grid">' + g.items.map(gTile).join('') + '</div>'; });
+  var seen = 0;
+  groups.forEach(function (g) { h += (g.t ? '<h2 class="gh">' + esc(g.t) + '</h2>' : '') + '<div class="grid">' + g.items.map(function (it) { return gTile(it, seen++); }).join('') + '</div>'; });
   if (n && !groups.length) h += '<p class="lede">Nothing under this filter yet.</p>';
   return h;
 }
@@ -406,18 +407,55 @@ var magic = (function () {
   }, running: function () { return !!raf; } };
 })();
 
-/* ---------- arrival: through the barrier, once per session, skippable ---------- */
+/* ---------- arrival: a brick wall that opens into a doorway ----------
+   Once per session and once per day. Never opens by itself. Bricks move with transform and opacity only.
+   Takes: quick (~2.2 s) and grand (~3.5 s); ?take= picks one, ?barrier=demo replays it without marking it seen. */
+var TAKES = { quick: { brick: 520, ripple: 640, pushAt: 900, push: 1300 }, grand: { brick: 760, ripple: 1250, pushAt: 1750, push: 1750 } };
+var TAKE = 'grand';
+function dayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 function arrival() {
-  var seen = false; try { seen = sessionStorage.getItem('n34-arrived') === '1'; sessionStorage.setItem('n34-arrived', '1'); } catch (e) {}
-  if (seen || rm() || /[?&]noarrive=1/.test(location.search)) return;
-  var el = document.createElement('div'); el.id = 'arrival'; el.setAttribute('data-testid', 'arrival'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Step through the barrier (tap to skip)');
-  el.innerHTML = '<div class="half"></div><div class="half"></div><div class="msg"><b>Platform<br>Nine &amp;<br>Three-Quarters</b><span>Walk straight at the wall. Don’t stop.</span></div>';
+  var q = location.search, demo = /[?&]barrier=demo/.test(q), seen = false;
+  try { seen = sessionStorage.getItem('n34-arrived') === '1' || localStorage.getItem('n34-arrived-day') === dayKey(); } catch (e) {}
+  if ((seen && !demo) || /[?&]noarrive=1/.test(q)) return;
+  var tk = TAKES[(/[?&]take=(quick|grand)/.exec(q) || [])[1] || TAKE], still = rm();
+  var W = window.innerWidth, H = window.innerHeight;
+  // Brick grid from the screen size: 5 across on a phone (about 145 bricks), more on a wide screen.
+  var cols = Math.max(5, Math.round(W / 112)), bw = W / cols, bh = Math.round(bw * 0.42), rows = Math.ceil(H / bh);
+  // The archway: a tall opening with a round top, sized to the screen. A brick belongs to it if its centre is inside,
+  // which leaves the edge as stepped brick rather than a clean cut.
+  var aw = Math.min(W * 0.66, H * 0.44), cx = W / 2, top = H - Math.min(H * 0.74, aw * 2.05), r = aw / 2;
+  function inArch(x, y) { if (y < top) return false; if (y >= top + r) return Math.abs(x - cx) <= r; var dx = x - cx, dy = y - (top + r); return dx * dx + dy * dy <= r * r; }
+  var TONES = ['#853f27', '#793722', '#7d3a24', '#8c452b', '#74331f'], seed = 7, html = '', bricks = [];
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var ry = 0; ry < rows; ry++) {
+    var off = ry % 2 ? -bw / 2 : 0, n = cols + (ry % 2 ? 1 : 0);
+    for (var c = 0; c < n; c++) {
+      var x = off + c * bw, y = ry * bh, mx = x + bw / 2, my = y + bh / 2, arch = inArch(mx, my);
+      bricks.push({ mx: mx, my: my, arch: arch });
+      html += '<i class="bk' + (arch ? ' a' : '') + (mx < cx ? ' l' : ' r') + '" style="left:' + x.toFixed(1) + 'px;top:' + y + 'px;width:' + (bw + 0.6).toFixed(1) + 'px;height:' + (bh + 0.6) + 'px;background-color:' + TONES[Math.floor(rnd() * TONES.length)] + '"></i>';
+    }
+  }
+  var el = document.createElement('div'); el.id = 'arrival'; el.setAttribute('data-testid', 'arrival'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'A brick wall. Tap the wall to step through');
+  el.style.setProperty('--bd', tk.brick + 'ms'); el.style.setProperty('--pa', tk.pushAt + 'ms'); el.style.setProperty('--pd', tk.push + 'ms'); el.style.setProperty('--T', (tk.pushAt + tk.push) + 'ms');
+  el.innerHTML = '<div class="glow" style="background:radial-gradient(ellipse ' + (aw * 0.9).toFixed(0) + 'px ' + ((H - top) * 0.75).toFixed(0) + 'px at ' + cx.toFixed(0) + 'px ' + (top + (H - top) * 0.55).toFixed(0) + 'px, rgba(255,214,140,.9), rgba(255,190,110,.35) 55%, transparent 75%)"></div>'
+    + '<div class="wall" style="transform-origin:' + cx.toFixed(0) + 'px ' + (top + (H - top) * 0.6).toFixed(0) + 'px">' + html + '</div><span class="hint" style="top:' + Math.round(top + (H - top) * 0.42) + 'px">Tap the wall</span>';
   document.body.appendChild(el);
-  var t1, t2;
-  function done() { clearTimeout(t1); clearTimeout(t2); if (el.parentNode) el.parentNode.removeChild(el); }
-  function skip() { clearTimeout(t1); el.classList.add('skip'); t2 = setTimeout(done, 260); }
-  el.addEventListener('click', skip); el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') skip(); });
-  t1 = setTimeout(function () { el.classList.add('go'); t2 = setTimeout(done, 1400); }, 900);
+  var state = 'wall', tEnd, tNudge = setTimeout(function () { el.classList.add('nudge'); }, 6000); // brighter hint, never auto-open
+  function done() { clearTimeout(tEnd); clearTimeout(tNudge); if (el.parentNode) el.parentNode.removeChild(el); }
+  function finish() { state = 'done'; el.classList.add('skip'); tEnd = setTimeout(done, still ? 460 : 200); }
+  /* The one tap handler. Attach a sound here later: it runs exactly once, on the tap that opens the wall. */
+  function openBarrier(x, y) {
+    state = 'opening'; clearTimeout(tNudge);
+    if (!demo) { try { sessionStorage.setItem('n34-arrived', '1'); localStorage.setItem('n34-arrived-day', dayKey()); } catch (e) {} }
+    if (still) { finish(); return; } // reduced motion: no brick movement, a soft fade
+    var far = 1, k; for (k = 0; k < bricks.length; k++) if (bricks[k].arch) far = Math.max(far, Math.hypot(bricks[k].mx - x, bricks[k].my - y));
+    var nodes = el.querySelectorAll('.bk');
+    for (k = 0; k < bricks.length; k++) if (bricks[k].arch) nodes[k].style.animationDelay = Math.round(Math.hypot(bricks[k].mx - x, bricks[k].my - y) / far * tk.ripple) + 'ms'; // nearest the tap goes first
+    el.classList.add('open'); tEnd = setTimeout(done, tk.pushAt + tk.push + 60);
+  }
+  function tap(e) { if (state === 'wall') openBarrier(e && e.clientX != null ? e.clientX : cx, e && e.clientY != null ? e.clientY : H * 0.6); else if (state === 'opening') finish(); /* second tap skips to the end */ }
+  el.addEventListener('click', tap);
+  el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(null); } else if (e.key === 'Escape') finish(); });
 }
 
 /* ---------- boot ---------- */

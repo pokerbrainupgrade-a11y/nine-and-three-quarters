@@ -2,9 +2,9 @@
    Bump VERSION on every release: a new name makes phones install the new files and drop the old cache.
    Pages: network first, cache fallback. Code (js/css/json): served from cache, refreshed in the background.
    Fonts and images: cache first. Everything in SHELL is stored on first visit, so the app works with no signal. */
-var VERSION = 'n34-v2.1.1';
+var VERSION = 'n34-v2.2.0';
 var SHELL = [
-  './', './index.html', './assets/app.js?v=2.1.1', './assets/data.js?v=2.1.1', './assets/app.css?v=2.1.1', './manifest.webmanifest', './assets/img/credits.json?v=2.1.1',
+  './', './index.html', './assets/app.js?v=2.2.0', './assets/data.js?v=2.2.0', './assets/app.css?v=2.2.0', './manifest.webmanifest', './assets/img/credits.json?v=2.2.0',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png',
   './assets/fonts/almendra-400-normal.woff2', './assets/fonts/almendra-400-italic.woff2', './assets/fonts/almendra-700-normal.woff2',
   './assets/fonts/crimson-pro-400-normal.woff2', './assets/fonts/crimson-pro-400-italic.woff2', './assets/fonts/crimson-pro-500-normal.woff2',
@@ -17,7 +17,7 @@ function pictures() {
     var out = [];
     Object.keys(j.slots).forEach(function (id) {
       var s = j.slots[id], k = s.pick && s[s.pick] ? s.pick : s.photo ? 'photo' : s.art ? 'art' : null;
-      ['photo', 'art'].forEach(function (x) { if (s[x]) out.push('./' + s[x].thumb); });
+      ['photo', 'art'].forEach(function (x) { if (s[x]) { out.push('./' + s[x].thumb); if (s[x].grid) out.push('./' + s[x].grid); } });
       if (k) out.push('./' + s[k].mid);
     });
     return out;
