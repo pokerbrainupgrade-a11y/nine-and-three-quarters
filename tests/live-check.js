@@ -14,13 +14,15 @@ function chromePath() { const c = path.join(os.homedir(), 'Library/Caches/ms-pla
   await p.waitForTimeout(3000);
   out.version = await p.evaluate(() => window.N34 && window.N34.version);
   await p.screenshot({ path: path.join(OUT, '2-today-iphone.png') });
-  for (const [n, h] of [['3-day2', '#/day/2'], ['4-wing-baby', '#/wing/baby'], ['5-trackers', '#/trackers']]) { await p.goto(URL + h); await p.waitForTimeout(1200); await p.screenshot({ path: path.join(OUT, n + '-iphone.png') }); }
+  for (const [n, h] of [['3-day2', '#/day/2'], ['4-wing-baby', '#/wing/baby'], ['5-trackers', '#/trackers'], ['6-gallery', '#/gallery']]) { await p.goto(URL + h); await p.waitForTimeout(1200); await p.screenshot({ path: path.join(OUT, n + '-iphone.png') }); }
+  await p.click('.gt >> nth=2'); await p.waitForTimeout(1500); out.viewer = await p.evaluate(() => { const i = document.querySelector('[data-testid="vimg"]'); return !!i && i.naturalWidth > 0 && document.querySelector('[data-testid="vcredit"]').innerText.length > 8; }); await p.screenshot({ path: path.join(OUT, '7-viewer-iphone.png') });
+  out.pictures = await p.evaluate(() => Object.keys(window.N34.images().slots).length);
   out.webkitErrors = errs; await w.close();
   const b = await chromium.launch({ executablePath: fs.existsSync(chromium.executablePath()) ? undefined : chromePath() });
   const cc = await b.newContext({ viewport: { width: 393, height: 852 } }); await cc.addInitScript(() => sessionStorage.setItem('n34-arrived', '1')); const q = await cc.newPage();
   await q.goto(URL); await q.evaluate(() => navigator.serviceWorker.ready); await q.waitForTimeout(2500); await q.reload(); await q.waitForTimeout(1000);
   await cc.setOffline(true); const off = {};
-  for (const h of ['#/today', '#/day/3', '#/wing/staci', '#/trackers']) { try { await q.goto(URL + h); await q.reload(); await q.waitForTimeout(800); off[h] = await q.evaluate(() => !!document.querySelector('[data-route]') && [...document.images].every(i => !i.complete || i.naturalWidth > 0)); } catch (e) { off[h] = 'FAIL ' + e.message.split('\n')[0]; } }
+  for (const h of ['#/today', '#/day/3', '#/wing/staci', '#/gallery', '#/trackers']) { try { await q.goto(URL + h); await q.reload(); await q.waitForTimeout(800); off[h] = await q.evaluate(() => !!document.querySelector('[data-route]') && [...document.images].every(i => !i.complete || i.naturalWidth > 0)); } catch (e) { off[h] = 'FAIL ' + e.message.split('\n')[0]; } }
   out.offline = off; out.cache = await q.evaluate(async () => (await caches.keys()).join()); await b.close();
   console.log(JSON.stringify(out, null, 1));
 })().catch(e => { console.error(e); process.exit(1); });
